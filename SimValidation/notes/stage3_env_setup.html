@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jetson Torch Setup</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="t()">Light / dark</button>
+<main>
+<h1>Jetson torch fix + zsgMPPI copy</h1>
+<p class="sub">AdaptiveSafeMPPI · session 3 · 2026-11-19 · back to <a href="stage3_gpu_plan.html">Stage 3 plan</a></p>
+
+<div class="callout ok"><b>Done.</b> CUDA torch now runs in a <b>new venv</b>, <code>~/Xinlei/venvs/asmppi</code>. The VAE + value net
+<b>reproduce the README and Stage 1 metrics exactly</b> on the Orin GPU. zsgMPPI's <code>mppi.py</code>/<code>scout.py</code> are copied into
+<code>SimValidation/mppi/</code> and run there next to torch. Your <code>~/.local</code> torch is untouched.</div>
+
+<h2>1 · Virtual environment</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>Path</td><td><code>~/Xinlei/venvs/asmppi</code> (created with <code>--system-site-packages --without-pip</code>)</td></tr>
+<tr><td>torch</td><td><mark>2.1.0a0+41361538.nv23.06</mark>, NVIDIA JetPack 5.1.2 wheel, CUDA 11.4, cuDNN 8.6, device “Orin”. Wheel kept in <code>~/Xinlei/venvs/wheels/</code></td></tr>
+<tr><td>Everything else</td><td>Inherited: numpy 1.23.5, matplotlib, pycuda, jinja2 (from <code>~/.local</code>), scipy 1.3.3 (system), and the ROS paths from <code>PYTHONPATH</code></td></tr>
+<tr><td>Shadowing</td><td>The venv's site-packages comes <b>before</b> <code>~/.local</code> on <code>sys.path</code>, so the CUDA torch wins inside the venv. The CPU torch still loads outside it</td></tr>
+<tr><td>pip</td><td><span class="tag warn">note</span> <code>python3.8-venv</code>/ensurepip isn't installed (it would need sudo), so the venv has no pip of its own. Use <code>~/Xinlei/venvs/asmppi/bin/python -m pip install …</code> (system pip 20.0.2); it installs into the venv</td></tr>
+</table></div>
+<pre>source ~/Xinlei/venvs/asmppi/bin/activate      # or call ~/Xinlei/venvs/asmppi/bin/python directly
+python -c "import torch; print(torch.cuda.is_available())"   # True</pre>
+
+<h2>2 · Model tests</h2>
+<h3>2.1 <code>AdaptiveSF/run_example.py</code></h3>
+<div class="tw"><table>
+<tr><th>Run</th><th>Result</th></tr>
+<tr><td>Old CPU torch (<code>~/.local</code>)</td><td><span class="tag bad">segfault</span> in <code>Conv2d</code>; with mkldnn off, <code>Linear</code> fails instead</td></tr>
+<tr><td>venv, <code>--device cuda:0</code></td><td><span class="tag ok">pass</span> All 75 accuracy numbers in <code>metrics.json</code> <b>identical</b> to <code>expected_output/</code>: mean value err 4.76 cm, boundary 2.46 cm, false-safe 0.06 % (true SDF); 1.11 / 1.00 cm, 0.46 % (decoded SDF)</td></tr>
+<tr><td>venv, <code>--device cpu</code></td><td><span class="tag ok">pass</span> Same numbers. The NVIDIA wheel's CPU path works too</td></tr>
+</table></div>
+
+<h3>2.2 Stage 1 <code>s1_check_value_function.py --device cuda</code></h3>
+<p><span class="tag ok">pass</span> Every accuracy metric matches the Mac/MPS run to float precision, e.g. 85.7 % / 53.3 % ego-safe, 0 bound violations, 0.1075 % certain-false-safe,
+VAE boundary err 3.844 cm. Only timing differs. The committed <code>results/stage1/</code> files were <b>restored</b> afterwards (git clean).</p>
+
+<h3>2.3 Warm GPU timings (what Stage 4 will call every tick)</h3>
+<div class="grid">
+<div class="stat"><div class="l">VAE encode, 1 window</div><div class="big">4.1 ms</div></div>
+<div class="stat"><div class="l">V + ∇V at the ego state</div><div class="big">4.5 ms</div></div>
+<div class="stat"><div class="l">V + ∇V at 2,496 states</div><div class="big">7.2 ms</div></div>
+<div class="stat"><div class="l">Full 100×100×36 grid</div><div class="big">0.29 s</div><div class="l">Mac MPS: 0.32 s</div></div>
+</div>
+<p>Single calls are dominated by launch latency (~4 ms), so evaluating V for <mark>all MPPI samples costs almost the same as for one state</mark>. That's useful later.</p>
+
+<h3>2.4 torch + PyCUDA in one process</h3>
+<p><span class="tag ok">pass</span> torch creates the CUDA primary context; PyCUDA attaches with <code>retain_primary_context().push()</code> (zsgMPPI's pattern), and GPU arrays and kernels work alongside the loaded models.</p>
+
+<h2>3 · zsgMPPI copied</h2>
+<div class="tw"><table>
+<tr><th>File</th><th>Note</th></tr>
+<tr><td><code>SimValidation/mppi/mppi.py</code></td><td>Verbatim (md5 <code>1e96bd16…</code>). Runs in the venv with CUDA torch loaded: <b>24.0 ms/tick</b> at K = 2,496, N = 300, same as the original</td></tr>
+<tr><td><code>SimValidation/mppi/scout.py</code></td><td>Verbatim (md5 <code>ca6bbc24…</code>). Reference only</td></tr>
+<tr><td><code>SimValidation/mppi/__init__.py</code>, <code>PROVENANCE.md</code></td><td>Package marker; source path, date, md5s, role of each file</td></tr>
+</table></div>
+<div class="callout"><b>Suggestion.</b> If you allow git, the first commit of <code>mppi/</code> should be this verbatim copy, so every later Stage 3 change appears as a clean diff against your original.</div>
+
+<h2>4 · Still open (your call)</h2>
+<div class="q"><b class="n">Q3.</b> Clamp mode for our controllers (zsgMPPI clip vs. repo 0.6× quirk only for the reproduction).</div>
+<div class="q"><b class="n">Q4.</b> Git: commit / push policy.</div>
+<p>Next, once you decide: <b>Step 1</b> of the plan (batched PyCUDA core on top of the copied <code>mppi.py</code>).</p>
+</main>
+<script>
+function t(){var r=document.documentElement,d=r.getAttribute('data-theme');
+var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+</body>
+</html>

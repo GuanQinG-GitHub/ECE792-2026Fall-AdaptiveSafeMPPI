@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 3 GPU Plan</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="t()">Light / dark</button>
+<main>
+<h1>Stage 3 on the Jetson: background, findings, and plan</h1>
+<p class="sub">AdaptiveSafeMPPI · session 3 · 2026-11-19 · <mark>for review, no Stage 3 code written yet</mark></p>
+
+<div class="callout ok"><b>Summary.</b> The repo is cloned to <code>/home/indro/Xinlei/AdaptiveSafeMPPI</code>. This machine is a
+<b>Jetson AGX Orin</b> (JetPack 5.1.2, CUDA 11.4, sm_87, Python 3.8). <b>PyCUDA works</b>. <code>~/zsgMPPI_ws/zsgMPPI/mppi.py</code> is
+a Jetson-tested PyCUDA port of the same log-MPPI_ros core, so I'll build Stage 3 on it.
+<span class="tag bad">blocker</span> The installed <b>torch is a CPU-only aarch64 build and crashes</b> in the VAE/value net, so the AdaptiveSF models don't run here yet.</div>
+
+<h2 style="margin-top:18px">Status &amp; decisions</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Repo cloned to <code>~/Xinlei/AdaptiveSafeMPPI</code></td><td><span class="tag ok">done</span></td></tr>
+<tr><td>Step 0 · CUDA torch venv <code>~/Xinlei/venvs/asmppi</code>, VAE/VF re-tested</td><td><span class="tag ok">done</span> README + Stage 1 metrics match exactly (<a href="stage3_env_setup.html">report</a>)</td></tr>
+<tr><td>zsgMPPI <code>mppi.py</code>/<code>scout.py</code> copied to <code>SimValidation/mppi/</code></td><td><span class="tag ok">done</span></td></tr>
+<tr><td>Step 1 · batched PyCUDA core</td><td><span class="tag info">next</span></td></tr>
+</table></div>
+<div class="q"><span class="tag ok">Q1 resolved</span> venv + NVIDIA JetPack wheel. &nbsp;<span class="tag ok">Q2 resolved</span> copy zsgMPPI into the repo.<br>
+<span class="tag ok">Q3 resolved</span> <b>hard clip</b> for all controllers: u = clip(u+du), du := u − U. The repo's 0.6× quirk is optional only, not the default.<br>
+<span class="tag ok">Q4 resolved</span> after each step I <b>ask you whether to commit</b>; no commits or pushes without your yes.</div>
+<div class="q"><b class="n">Pending for you:</b> commit Steps 0 and Q2 now? Proposed commit: the venv setup notes plus the verbatim <code>SimValidation/mppi/</code> copy and these two notes pages. Nothing is committed yet.</div>
+
+<h2>1 · Project background (what I learned)</h2>
+<div class="card">
+<p><b>Goal.</b> Validate a <i>latent-conditioned HJ safety filter</i>: a 5 m ego SDF window goes through the VAE to a 64-d latent <code>z</code>, and the
+SIREN value net gives <code>V(x,y,θ; z)</code> (V &gt; 0 means safe for 6 s under bounded disturbance, Dubins car v∈[0,1], ω∈[−1,1], r = 0.25 m). It runs in closed loop with a goal-seeking
+nominal MPPI, compared against a log-MPPI collision baseline.</p>
+<div class="tw"><table>
+<tr><th>Stage</th><th>Status</th><th>Content</th></tr>
+<tr><td>1 · Static forest + VF check</td><td><span class="tag ok">done</span></td><td>50×50 m forest (900 obstacles), sensing, VF check at 100 poses: 0/100 poses violate V ≤ SDF−r, 0.11 % certainly-false-safe states (at concave corners) → filter margin ε ≈ 5–10 cm in Stage 4.</td></tr>
+<tr><td>2 · Dynamic env.</td><td><span class="tag warn">planned</span></td><td>Design open (snapshot / reachable-set inflation / swept volume).</td></tr>
+<tr><td>3 · MPPI + log-MPPI baseline</td><td><span class="tag info">next</span></td><td>(a) reproduce log-MPPI_ros Table II (PyCUDA), (b) nominal MPPI + log-MPPI baseline on our forest, with mp4s.</td></tr>
+<tr><td>4–6</td><td><span class="tag warn">planned</span></td><td>Closed-loop filter (V, ∇V each tick), batch experiments, animations.</td></tr>
+</table></div>
+<p>Key Stage 3 user decisions already made (from <code>notes/stage3_plan.md</code>): <b>baseline = log-MPPI only</b>, <b>same 5 m ego window</b> as the SF, <b>50 Hz</b>, horizon 6 s, K = 2496,
+<b>PyCUDA</b> for sampling with tasks batched over <code>blockIdx.y</code>, and <b>mp4s</b> for every result.</p>
+</div>
+
+<h2>2 · This machine</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Found</th><th>Status</th></tr>
+<tr><td>Hardware</td><td>Jetson AGX Orin, 12 ARM cores, 61 GB unified memory, GPU sm_87</td><td><span class="tag ok">ok</span></td></tr>
+<tr><td>CUDA / nvcc</td><td>11.4 (JetPack 5.1.2 / L4T R35.4.1)</td><td><span class="tag ok">ok</span></td></tr>
+<tr><td>PyCUDA, jinja2</td><td>pycuda 2025.1 runs on the GPU; jinja2 3.1.6</td><td><span class="tag ok">ok</span></td></tr>
+<tr><td>numpy / scipy / matplotlib / ffmpeg</td><td>1.23.5 / <mark>1.3.3 (old)</mark> / 3.7.5 / present</td><td><span class="tag ok">ok</span> (scipy 1.3 has <code>savgol_filter(mode='mirror')</code>)</td></tr>
+<tr><td>torch</td><td>2.1.0 <b>CPU-only</b> pip wheel in <code>~/.local</code>; <code>torch.cuda.is_available() = False</code></td><td><span class="tag bad">broken</span></td></tr>
+<tr><td><code>AdaptiveSF/run_example.py</code></td><td><b>Segfault</b> in <code>Conv2d</code> (oneDNN). With <code>mkldnn</code> disabled, conv passes but <code>Linear</code> fails with <i>“could not create a primitive descriptor for a matmul primitive”</i></td><td><span class="tag bad">blocked</span></td></tr>
+</table></div>
+<div class="callout bad"><b>Fix needed (Step 0).</b> Install NVIDIA's JetPack 5.1.2 PyTorch wheel (<code>torch-2.1.0a0+41361538.nv23.06-cp38</code>, CUDA-enabled). I'll put it in a
+<b>venv with <code>--system-site-packages</code></b> so your <code>~/.local</code> torch and other projects (the ROS 2 / zsgMPPI work) stay untouched.
+Stage 3 itself only needs the models for the world/sensing side, but Stage 4 needs V and ∇V every tick, so this has to work anyway.</div>
+
+<h2>3 · What I learned from <code>~/zsgMPPI_ws/zsgMPPI</code></h2>
+<p><code>mppi.py</code> (your PyCUDA <code>MPPI_Controller</code>) + <code>scout.py</code> (Jinja CUDA kinematics/cost) + ROS 2 nodes (vanilla and zero-sum-game MPPI on the Scout Mini, 20 Hz, local costmap topic).</p>
+
+<h3>3.1 Measured on this Orin (your <code>mppi.py</code>, unmodified, single task)</h3>
+<div class="grid">
+<div class="stat"><div class="l">K 12,480 × N 40 (your real runs, 20 Hz)</div><div class="big">19 ms</div><div class="l">median tick from saved <code>t_history</code></div></div>
+<div class="stat"><div class="l">K 2,496 × N 300 (Stage 3 size, 50 Hz)</div><div class="big">24 ms</div><div class="l">of which 4 ms noise gen + download</div></div>
+<div class="stat"><div class="l">K 9,984 × N 300</div><div class="big">53 ms</div><div class="l">of which 10 ms noise round trip</div></div>
+</div>
+<p>Simulation runs offline, so 50 Hz real time isn't required. But <mark>10 trials × 4 configs run one at a time would cost ≈ 24 ms × ~8,000 ticks × 40 ≈ 2 h</mark>. Batching over tasks on the GPU should cut that several times over.</p>
+
+<h3>3.2 Reuse vs. change</h3>
+<div class="tw"><table>
+<tr><th>Piece in zsgMPPI</th><th>Plan</th></tr>
+<tr><td><code>_ensure_cuda_context()</code> with <b>retain_primary_context</b> and atexit cleanup</td><td><span class="tag ok">reuse</span> It shares the CUDA primary context with torch, which lets PyCUDA kernels and the torch value net run in one process (needed in Stage 4).</td></tr>
+<tr><td>Jinja composition: headers + policy + <code>kinematics()</code> + <code>get_state_cost()</code> + rollout kernel; params via <code>mod.get_global</code> / <code>memcpy_dtod</code></td><td><span class="tag ok">reuse</span> Same structure. Kinematics/cost become small template modules: <code>unicycle</code>, <code>goal_cost</code>, <code>crash_repo</code> (4-point Jackal), <code>crash_egowindow</code> (ours).</td></tr>
+<tr><td>Clamp then <b>du := clamp(u+du) − u</b>; kernel writes the executed <code>u+du</code> back so the update is Σw(u+du)</td><td><span class="tag ok">reuse</span> as our default (<code>clip</code>). It keeps the importance weights consistent with the executed controls. <span class="tag info">add</span> a <code>repo_quirk</code> switch (|u|&gt;max → 0.6·max) for the faithful Table II reproduction.</td></tr>
+<tr><td>Noise-free sample 0; logs <code>nominal_sequence</code>, best sample, <code>optimal_control_sequence</code></td><td><span class="tag ok">reuse</span> These are exactly what the mp4s need (sampled rollouts, optimal trajectory).</td></tr>
+<tr><td>Collision-level <code>min_cost</code> → stop + <code>reset_controls()</code></td><td><span class="tag ok">reuse</span> as an option for the baseline, logged as an “emergency stop” event.</td></tr>
+<tr><td>Noise: <code>gen_normal</code> on GPU → <b>download → scale on CPU → upload</b></td><td><span class="tag warn">change</span> Generate and scale on GPU, and add <b>NLN</b> noise (normal × exp(lognormal), which log-MPPI needs). zsgMPPI only has Gaussian.</td></tr>
+<tr><td>Softmax weights + weighted sum on CPU over a [K, N·2] matrix</td><td><span class="tag warn">change</span> Move to a GPU reduction kernel per task, so only U[B,N,2] and costs[B,K] come back.</td></tr>
+<tr><td>Single task; <code>obstacle_grid</code> is one fixed <code>__device__</code> array; <code>U_d</code> in constant memory</td><td><span class="tag warn">change</span> Add a task axis on <code>blockIdx.y</code>: U, state, target and costmap become [B, …] global arrays (64 KB of constant memory can't hold B×300×2 floats plus grids).</td></tr>
+<tr><td>Scout model: 4-state (x, y, v, ψ), acceleration input, 16-point square footprint, terminal weight 100</td><td><span class="tag bad">don't use</span> for Stage 3. The value function and log-MPPI_ros both use a <b>3-state velocity-input unicycle</b>. I'll keep the 16-point footprint idea in mind for a square robot.</td></tr>
+<tr><td>CPU-side <code>rollout_optimal_trajectory</code>, matplotlib per-tick plots → mp4</td><td><span class="tag ok">reuse idea</span> but render from logged arrays after the run, with no per-tick plotting inside the loop.</td></tr>
+</table></div>
+
+<h2>4 · Proposed plan (step by step)</h2>
+<p>New code goes in <code>SimValidation/mppi/</code> + <code>SimValidation/scripts/s3*.py</code>; results go in <code>results/stage3/</code>. Each step ends with a check you can review.</p>
+<ol class="steps">
+<li><b>Step 0 · Environment.</b> Create the venv (<code>~/Xinlei/venvs/asmppi</code>, system site-packages) and install the JetPack torch wheel. Re-run <code>AdaptiveSF/run_example.py --device cuda:0</code>
+and Stage 1 <code>s1_check_value_function.py --device cuda</code>.
+<br><span class="tag ok">check</span> The metrics match the README table (env_01: 4.80 / 3.16 cm …). Torch and PyCUDA run in one process via the primary context.</li>
+<li><b>Step 1 · <code>mppi/gpu_mppi.py</code>: batched PyCUDA MPPI.</b> Start from your <code>mppi.py</code> (credited). Add a [B] task axis, on-GPU <code>normal</code>/<code>nln</code> noise, an on-GPU weighted update,
+an SG filter (scipy coeffs as a conv), the shift, and the clamp mode switch. Configs: <code>REPO_MPPI</code>, <code>REPO_LOGMPPI</code>, <code>OURS_NOMINAL</code>, <code>OURS_BASELINE</code>.
+<br><span class="tag ok">check</span> <code>python -m mppi.selftest</code>: B = 1 matches your <code>MPPI_Controller</code> to float tolerance with the same noise; SG matches scipy to 1e-5; NLN std matches theory; an empty world reaches a 20 m goal; ms/tick vs. B.</li>
+<li><b>Step 2 · Costs (CUDA modules).</b> <code>goal_cost</code> (repo weights, <code>without_heading</code>), <code>crash_repo</code> (4 footprint points ±0.22 m on a robot-centred 240×240 inflated grid, +1e7),
+<code>crash_egowindow</code> (5 m window SDF ≤ r + 0.10 m → +1e7; out-of-window points are free).</li>
+<li><b>Step 3 · Gazebo forests.</b> Clone log-MPPI_ros into <code>SimValidation/external/</code> (gitignored; commit hash recorded). Parse <code>forest0/1.world</code> + <code>Tree*.dae</code> into a
+convex hull of the 0.3–0.7 m slice, as <code>World</code> polygons (fallback: trunk circles).
+<br><span class="tag ok">check</span> A map figure with 250 / 500 trees and the waypoints.</li>
+<li><b>Step 4 · <code>simenv/robot.py</code>.</b> Unicycle plant (disturbance off), collision checks (Jackal rectangle for the repro, disc for ours), episode bookkeeping.</li>
+<li><b>Step 5 · <code>s3a_reproduce_logmppi.py</code>.</b> {forest0, forest1} × {MPPI, log-MPPI} × 10 trials, batched B = 10. Outputs: paper-vs-ours table, trajectory plots, timing, and
+<b>4 mp4s</b> (world + trail, costmap inset, grey sampled rollouts, optimal trajectory, waypoints).
+<br><span class="tag ok">check</span> Same ordering as the paper (log-MPPI ≤ MPPI crashes, forest1 worse) and l<sub>av</sub> within ~5 %.</li>
+<li><b>Step 6 · <code>s3b_nominal_and_baseline.py</code>.</b> Our forest seed 0, 50 saved start/goal tasks (<code>worlds/forest_seed0_tasks.json</code>), nominal vs. log-MPPI baseline, metrics + mp4s with the 5 m window.</li>
+<li><b>Step 7 · Hub.</b> Fix the Mac-only paths in <code>index.html</code>, add the Stage 3 section and a session-3 log entry; the top-level README gets the Jetson setup (venv, mkldnn issue).</li>
+</ol>
+<div class="callout warn"><b>Stop points.</b> I'll pause for your review after <b>Step 1</b> (core + timing), after <b>Step 5</b> (reproduction table + mp4s), and after <b>Step 6</b>, each time with a page like this one.</div>
+
+<h2>5 · Decisions for you</h2>
+<div class="q"><span class="tag ok">resolved</span> <b>venv + CUDA wheel, done</b> (see <a href="stage3_env_setup.html">setup report</a>). <b class="n">Q1.</b> <b>torch install</b>: a venv with the NVIDIA JetPack wheel <mark>(recommended)</mark>, or replace the broken CPU torch in <code>~/.local</code> directly? (It also needs internet access to <code>developer.download.nvidia.com</code>.)</div>
+<div class="q"><span class="tag ok">resolved</span> <b>copied</b> to <code>SimValidation/mppi/</code>. <b class="n">Q2.</b> <b>Reuse of zsgMPPI code</b>: copy <code>mppi.py</code> into <code>SimValidation/mppi/</code> and extend it there <mark>(recommended: self-contained repo)</mark>, or import it from <code>~/zsgMPPI_ws</code>?</div>
+<div class="q"><b class="n">Q3.</b> <b>Clamp for our controllers</b>: zsgMPPI-style clip with du redefinition <mark>(recommended)</mark>; repo 0.6× quirk only for the Table II reproduction. OK?</div>
+<div class="q"><b class="n">Q4.</b> <b>Git</b>: should I commit locally after each step and push to GitHub at the stop points, or leave all git operations to you?</div>
+
+<h2>6 · Viewing these pages</h2>
+<pre># on your local machine
+ssh -N -L 8765:localhost:8765 indro@&lt;jetson-host&gt;
+# then open
+http://localhost:8765/notes/stage3_gpu_plan.html     (this page)
+http://localhost:8765/index.html                      (project hub)</pre>
+</main>
+<script>
+function t(){var r=document.documentElement,d=r.getAttribute('data-theme');
+var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+</body>
+</html>
