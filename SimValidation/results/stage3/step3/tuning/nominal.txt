@@ -1,0 +1,6 @@
+nominal_none_task0: collision  t=2.8s  path=2.5m  min clr=-0.007m  ctrl 13.8 ms  sense 0.0 ms  wall 2s
+/home/indro/Xinlei/AdaptiveSafeMPPI/SimValidation/mppi/mppi.py:306: UserWarning: The CUDA compiler succeeded, but said the following:
+kernel.cu(83): warning: variable "std_n" was set but never used
+
+
+  SourceModule(rollout_kernel)

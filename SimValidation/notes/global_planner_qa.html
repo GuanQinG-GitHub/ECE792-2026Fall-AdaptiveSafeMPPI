@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Planner Q&amp;A</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8; --route:#e08a00; --obs:#55595f;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+  --route:#ffb54d; --obs:#8a9099;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+  --route:#ffb54d; --obs:#8a9099;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+h4{font-size:.98rem;margin:18px 0 4px;color:var(--accent)}
+details summary{cursor:pointer}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.5}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+ol.steps>li{margin:8px 0}
+svg text{font-family:system-ui,sans-serif}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Global planner: what log-MPPI_ros does, and how our carrot works</h1>
+<p class="sub">Stage 3 follow-up Q&amp;A · 2026-11-19 · no ROS code run</p>
+
+<h2>Status and decisions for you</h2>
+<div class="card">
+  <p><span class="tag ok">done</span> Stage 3 Steps 1–3: log-MPPI working in the forest. No disturbance: <b>5/5 goals, 0 collisions</b>.
+     <span class="tag ok">committed</span> Committed on 2026-11-28, push pending (videos and run logs kept out of git).</p>
+  <p><span class="tag info">this page</span> answers your planner questions. <span class="tag warn">changed</span> <code>mppi/route.py</code> (los_check flag, default off), <code>mppi/sim.py</code> (separate carrot / MPPI timing), <code>scripts/s3_forest_runs.py</code> (<code>--los-check</code>, <code>--lookahead</code>).</p>
+</div>
+<div class="callout ok"><b>Update (same day): line-of-sight check removed, as you asked.</b> <code>Route(..., los_check=False)</code> is now the default; the old behaviour is still available with <code>--los-check</code>. Results with no disturbance, K = 2496 samples:
+<div class="tw"><table>
+<tr><th>Carrot rule</th><th>Goals</th><th>Collisions</th><th>Min clearance</th><th>MPPI time / step (median, p95)</th></tr>
+<tr><td>Old: 3 m lookahead + line-of-sight check (Stage 3 final)</td><td>5/5</td><td>0</td><td>0.098 m</td><td>12–15 ms*</td></tr>
+<tr><td>3 m lookahead, no check</td><td><span class="tag bad">4/5</span></td><td>1 (task 1, at 9.8 s)</td><td>—</td><td>14.5 ms, 15.5 ms</td></tr>
+<tr><td><mark>1.5 m lookahead, no check</mark></td><td><span class="tag ok">5/5</span></td><td>0</td><td>0.081 m</td><td>14.3 ms, 15.3 ms</td></tr>
+</table></div>
+<p><b>Why task 1 failed at 3 m:</b> right after the start the route bends around an obstacle. The point 3 m ahead is on the far side, and the straight line to it passes 0.44 m <i>inside</i> that obstacle. The 5·distance² pull toward the carrot then beats the flat 1e7 obstacle cost (every sample near the obstacle pays the same penalty), so the robot crept into it. With 1.5 m the carrot stays on the near side of bends.</p>
+<p><b>Timing:</b> each control step takes about 14–15 ms for MPPI alone (p95 ≈ 15.5 ms), on top of about 2 ms for sensing. The carrot without the check takes 0.08 ms. That is well inside the 20 ms budget at 50 Hz. *The old numbers also included the carrot with the check.</p></div>
+<div class="card"><h3 style="margin-top:0">What exactly is the "lookahead"?</h3>
+<p><b>Lookahead L = a distance measured along the global route (arc length), starting from the route point closest to the robot.</b> The carrot is the route point that lies L metres further along the route.</p>
+<pre>every control step (50 Hz):
+  1. q      = route point closest to the robot     (searched forward only)
+  2. carrot = route point at  s(q) + L             (s = distance travelled along the route)
+  3. MPPI target = carrot                          (cost 5·dx² + 5·dy² + 60·heading_err²)</pre>
+<ul>
+<li>It is <b>not</b> the straight-line distance from the robot. On a bend the carrot is closer than L in a straight line. When the robot is off the route, it can be a bit farther.</li>
+<li>It is <b>not</b> time and <b>not</b> MPPI's horizon. MPPI still predicts 6 s ahead, up to 6 m at 1 m/s. L only sets <i>where</i> the target point is.</li>
+<li>The robot never reaches the carrot. As the robot moves, q moves and the carrot moves with it, always L ahead, until it stops at the goal.</li>
+<li><mark>Bigger L</mark> = smoother and faster, but on a bend the carrot can be behind an obstacle, which is what happened on task 1 with L = 3 m. <mark>Smaller L</mark> = the carrot hugs the route and stays on the near side of bends, but it follows the route's grid corners more closely.</li>
+</ul>
+<p>Example: the route goes 1 m north, then turns east. The robot is at the start, and L = 1.5 m. The carrot is 0.5 m east of the corner. The straight-line distance to it is √(1² + 0.5²) ≈ 1.12 m.</p></div>
+<div class="callout ok"><b>Done: L = 2 m, no line-of-sight check, is now the default.</b> All 15 log-MPPI runs were re-run, and the maps, videos and <a href="stage3_report.html">Stage 3 report</a> were updated. No disturbance: <b>5/5 goals, 0 collisions</b> (closest approach 0.077 m). Random: <b>5/5 goals</b> (0.052 m). Empirical adversarial: <b>4/5 collide</b>, task 2 reaches the goal at 0.010 m. MPPI ≈ 14 ms median, 15 ms p95 per step.</div>
+<div class="q" style="opacity:.6"><b class="n">G2 (answered: you chose L = 2 m).</b> Use 1.5 m lookahead without the line-of-sight check as the new default? If yes, I re-run the random and adversarial disturbance cases (about 10 min) and update the Stage 3 report, maps and videos. <mark>Recommendation: yes.</mark></div>
+<div class="q" style="opacity:.6"><b class="n">G1 (answered):</b> keep the position-only Dijkstra route. Carrot changed to L = 2 m with no line-of-sight check (your choice). Section 2b describes the current rule.</div>
+<div class="q"><b class="n">D1–D4</b> from the Stage 3 report are still open: accept the design changes, commit Steps 1–3, how to handle the videos (my suggestion: re-encode to about 15 MB), and push. See <a href="stage3_report.html">stage3_report.html</a>.</div>
+
+<h2 id="repo">1. Does log-MPPI_ros use a global planner?</h2>
+<div class="callout ok"><b>No.</b> No global path is ever computed or used. The forest demo is a list of <b>sparse waypoints</b> sent one at a time, and log-MPPI drives straight toward the current waypoint using only a rolling local costmap.</div>
+
+<h3>What the repo actually does (checked in the code)</h3>
+<div class="tw"><table>
+<tr><th>Piece</th><th>What it does</th><th>Where</th></tr>
+<tr><td>Mission</td><td>5 waypoints across the 50 × 50 m forest, e.g. <code>wp: 20 20 45</code> → <code>wp: -18 2 0</code> → <code>wp: 20 -21 90</code> … Consecutive waypoints are <mark>about 28–40 m apart</mark>, in a straight line.</td><td><code>mission_control/missions/forest0.txt</code></td></tr>
+<tr><td>Who receives them</td><td><code>mission_control</code> sends each waypoint to an action server <i>named</i> <code>move_base</code>. That server is actually the MPPI node (<code>mppi_control_node.py</code> registers the action). The ROS navigation stack's planners are not in the loop.</td><td><code>mission_control.py:72</code>, <code>mppi_control_node.py:86</code></td></tr>
+<tr><td>The real <code>move_base</code></td><td>It is launched, but <b>only as a costmap server</b>. MPPI subscribes to <code>move_base/local_costmap/costmap</code> and never reads a global plan. Its <code>cmd_vel</code> is remapped away so it can't drive the robot.</td><td><code>costmap_launcher.launch</code>, <code>mppi_launcher.launch:46</code>, <code>control.launch</code> (twist_mux remap)</td></tr>
+<tr><td>MPPI target</td><td>The waypoint itself. Heading target = bearing to the waypoint, weight 60, until within 0.4 m. That is the same "bearing" rule we use.</td><td><code>mppi_control_node.py:380–402</code></td></tr>
+<tr><td>Failure handling</td><td>If a waypoint isn't reached within <code>command_timeout</code> = 360 s, the simulation is reset and the waypoint is <b>skipped</b>. Failures are expected and counted, not prevented.</td><td><code>mission_control/README.md</code></td></tr>
+</table></div>
+
+<h3>Why it gets away without a planner, and why we can't</h3>
+<div class="tw"><table>
+<tr><th></th><th>log-MPPI_ros forest demo</th><th>Our forest_seed0</th></tr>
+<tr><td>Obstacle density</td><td>0.1 or 0.2 trees/m², round trunks</td><td><mark>0.36 obstacles/m²</mark> (900 in 2500 m²): trunks, rocks, bushes, logs, boxes; gaps down to 0.15 m</td></tr>
+<tr><td>Local map seen by MPPI</td><td><mark>12 × 12 m</mark> rolling costmap (6 m each side), lidar range 8 m</td><td>5 × 5 m ego window (2.5 m each side)</td></tr>
+<tr><td>Speed limits</td><td>v ≤ 2 m/s, |ω| ≤ 1.5 rad/s (sim params)</td><td>v ∈ [0, 1], ω ∈ [−1, 1] (from the value function training). No reversing.</td></tr>
+<tr><td>Map memory</td><td>The costmap keeps marked obstacles while they are in the 12 m window</td><td>None: each step sees only the current 5 m window</td></tr>
+<tr><td>What happens in a dead end</td><td>Timeout → skip the waypoint</td><td>Without a route: <span class="tag bad">all 20 early runs collided or stalled</span></td></tr>
+</table></div>
+<p>The repo's demo works without a planner because a sparse forest with round trunks has almost no dead-end pockets, and a 6 m view shows a way around early. Our forest is about twice as dense, has concave clusters (rocks and logs), and we see only 2.5 m ahead without reversing. So straight-at-the-goal gets trapped. This is a property of the task, not a bug in log-MPPI.</p>
+
+<h2>2. How the carrot is set at run time, and the exact MPPI cost</h2>
+
+<h3 id="route">2a. Offline, once per task: position-only route</h3>
+<p>Yes, this is exactly the kind of planner you describe: <b>no dynamics, no heading, just (x, y)</b>. It is a grid shortest path. Code: <code>mppi/route.py</code>, class <code>Route</code>.</p>
+<ol class="steps">
+<li><b>Map.</b> The global SDF of the known world on a 5 cm grid (cached in <code>worlds/forest_seed0_sdf50mm.npz</code>).</li>
+<li><b>Allowed cells.</b> Cells with clearance SDF &gt; <code>min_sdf</code> = <b>0.40 m</b>. That is robot radius 0.25 m + MPPI inflation 0.10 m + 0.05 m slack, so the route never asks MPPI to go where its own obstacle cost forbids.</li>
+<li><b>Edge cost.</b> 8-connected graph. Edge length × the average of the two cells' factor <code>fac = 1 + 3·clip((0.80 − SDF)/(0.80 − 0.40), 0, 1)</code>. That is 1 in open space (SDF ≥ 0.8 m) and rises to 4 at the 0.40 m limit, so <mark>the route prefers wide gaps</mark>.</li>
+<li><b>Search.</b> Dijkstra (<code>scipy.sparse.csgraph</code>) from the goal cell, then follow predecessors back to the start cell. The result is a polyline <code>points</code> (start, grid cells, goal) with arc length <code>s</code>.</li>
+</ol>
+
+<h3 id="carrot">2b. Online, every control step (50 Hz): how the carrot is computed</h3>
+<p class="sub">Current rule (default since 2026-11-19): <b>L = 2 m, no line-of-sight check</b>. Code: <code>Route.carrot(p)</code> in <code>mppi/route.py</code>, called from <code>mppi/sim.py</code>.</p>
+
+<h4>What the route looks like in memory</h4>
+<p>From 2a, the route is an ordered list of points P<sub>0</sub>, P<sub>1</sub>, …, P<sub>M</sub>:</p>
+<ul>
+<li>P<sub>0</sub> = the exact start (x, y), and P<sub>M</sub> = the exact goal (x, y).</li>
+<li>In between are centres of 5 cm grid cells, so neighbours are 5 cm apart (straight step) or 7.07 cm apart (diagonal step).</li>
+<li>For each point we precompute its <b>arc length</b> s<sub>i</sub> = the distance travelled <i>along the route</i> from P<sub>0</sub> to P<sub>i</sub>. So s<sub>0</sub> = 0 and s<sub>M</sub> = route length (e.g. 43.3 m and M = 760 for task 1).</li>
+<li>One integer is remembered between steps: the <b>progress index</b> i<sub>prog</sub>. It starts at 0.</li>
+</ul>
+
+<h4>The four things done at every control step</h4>
+<p>Input: the robot's current position p = (x, y), measured at this step. The robot's heading is not used to pick the carrot.</p>
+<ol class="steps">
+<li><b>Search window (forward only).</b> Consider only the route points from the current i<sub>prog</sub> up to the first point whose arc length is more than <b>4 m</b> beyond s<sub>prog</sub>:
+<pre>candidates = { P_i :  i_prog ≤ i  and  s_i ≤ s_prog + 4 m (plus one point) }</pre>
+Points <i>behind</i> the progress index are never considered. This keeps the robot from "snapping back" to an earlier part of the route that loops near it. The 4 m cap keeps it from jumping ahead to a later part of the route that happens to pass close by.</li>
+<li><b>Closest point = new progress.</b> Among the candidates, take the one with the smallest straight-line (Euclidean) distance to p:
+<pre>i_prog ← argmin_{i in candidates} ‖P_i − p‖        (q = P_{i_prog} = "where the robot is on the route")</pre>
+Since the search starts at the old i<sub>prog</sub>, the index can only stay the same or increase. <mark>Progress never goes backwards.</mark> The robot may be off the route (up to ~0.4 m in our runs), and q is then its projection onto the route.</li>
+<li><b>Walk L = 2 m along the route.</b> The carrot index is the first route point whose arc length is at least s<sub>prog</sub> + L, capped at the goal:
+<pre>i_c = min( first i with s_i ≥ s_prog + 2.0 m ,  M )        carrot c = P_{i_c}</pre>
+Because points are 5–7 cm apart, the carrot is between 2.00 and 2.07 m of route ahead of q. Within the last 2 m, i<sub>c</sub> = M, so the carrot is the goal itself.</li>
+<li><b>Hand it to MPPI.</b> <code>cost_params</code> builds the target from c and the robot's current pose (x<sub>0</sub>, y<sub>0</sub>):
+<pre>target position = (c_x, c_y)
+target heading  ψ_c = atan2(c_y − y₀, c_x − x₀)     (bearing robot → carrot; weight 60)
+                 → only when ‖c − p‖ ≤ 0.4 m: ψ_c = goal heading, weight 2</pre>
+Both stay <b>fixed for all 300 steps of every rollout</b> at this control step. The next step (20 ms later) repeats 1–4 from the new position.</li>
+</ol>
+<p>Cost: ~0.08 ms per step on the CPU (a slice, an argmin, a binary search).</p>
+
+<svg viewBox="0 0 760 270" width="100%" role="img" aria-label="carrot computed as the point 2 m of arc length ahead of the closest route point">
+  <path d="M30,220 C120,225 190,215 250,180 S360,90 450,80 S640,95 735,50" fill="none" stroke="var(--route)" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M236,188 C300,150 330,110 360,98 S420,82 452,80" fill="none" stroke="var(--ok)" stroke-width="6" opacity=".55"/>
+  <circle cx="340" cy="190" r="26" fill="var(--obs)"/>
+  <circle cx="225" cy="232" r="14" fill="var(--accent)"/>
+  <text x="196" y="262" font-size="13" fill="var(--fg)">robot p</text>
+  <line x1="225" y1="232" x2="236" y2="188" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <circle cx="236" cy="188" r="6" fill="var(--fg)"/>
+  <text x="150" y="176" font-size="12" fill="var(--fg)">q = closest route point</text>
+  <text x="150" y="160" font-size="12" fill="var(--muted)">(step 2, new progress)</text>
+  <text x="300" y="72" font-size="13" fill="var(--ok)">L = 2 m measured along the route (step 3)</text>
+  <circle cx="452" cy="80" r="9" fill="var(--route)" stroke="var(--fg)" stroke-width="1.5"/>
+  <text x="466" y="76" font-size="13" fill="var(--fg)">carrot c</text>
+  <line x1="225" y1="232" x2="452" y2="80" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="372" y="150" font-size="12" fill="var(--accent)">bearing ψ_c (step 4)</text>
+  <text x="560" y="214" font-size="12" fill="var(--muted)">orange dashed = global route</text>
+  <text x="560" y="232" font-size="12" fill="var(--muted)">green = the 2 m of route walked</text>
+  <text x="560" y="250" font-size="12" fill="var(--muted)">grey = obstacle</text>
+</svg>
+<p class="sub">Note in the sketch: the straight line robot → carrot can pass close to an obstacle on a bend. That is fine, because the carrot only sets the <i>pull</i>. MPPI's obstacle cost decides the actual path. With L = 3 m the pull was strong enough to drag the robot into the obstacle on task 1. With L = 2 m it is not.</p>
+
+<h4>Real numbers: task 1, no disturbance (from the run log)</h4>
+<div class="tw"><table>
+<tr><th>time</th><th>robot p (x, y)</th><th>q = closest route pt (index, s)</th><th>robot ↔ route</th><th>carrot (index, s)</th><th>route ahead</th><th>straight-line p → c</th><th>bearing ψ_c</th></tr>
+<tr><td>0 s</td><td>(30.31, 19.65)</td><td>#0, 0.00 m</td><td>0.00 m</td><td>#35, 2.04 m → (29.58, 21.33)</td><td>2.04 m</td><td>1.83 m</td><td>113.7°</td></tr>
+<tr><td>10 s</td><td>(32.80, 26.63)</td><td>#175, 10.06 m</td><td><mark>0.42 m</mark></td><td>#213, 12.10 m → (33.38, 28.53)</td><td>2.05 m</td><td>1.98 m</td><td>73.2°</td></tr>
+<tr><td>20 s</td><td>(38.81, 32.44)</td><td>#354, 20.19 m</td><td>0.21 m</td><td>#388, 22.20 m → (39.98, 33.53)</td><td>2.01 m</td><td>1.59 m</td><td>43.1°</td></tr>
+</table></div>
+<p>"Route ahead" is always ~2 m, by construction. The straight-line distance differs: shorter on bends (0 s, 20 s), and it changes when the robot is off the route (10 s, 0.42 m to the side while passing an obstacle).</p>
+
+<details class="card"><summary><b>Old rule (before 2026-11-19), kept as an option <code>--los-check</code></b></summary>
+<p>Steps 1–2 are the same. Step 3 used L = 3 m, then walked back from that point toward q (every 2nd route point) and took the first point whose straight segment from the robot kept the <b>global</b> SDF &gt; 0.35 m. If none qualified, it used P<sub>prog+1</sub>. You asked to remove this because it uses the global map inside the loop. Without it, 3 m collided on task 1, so L was reduced to 2 m.</p></details>
+
+<h3 id="cost">2c. The MPPI cost (what each of the K = 2496 samples is scored by)</h3>
+<p>Each step MPPI gets the target <code>c</code> = carrot. With the robot's current pose (x<sub>0</sub>, y<sub>0</sub>), <code>cost_params</code> (<code>mppi/configs.py:89</code>) sets</p>
+<pre>targets = (c_x, c_y, ψ_c, –)      ψ_c = atan2(c_y − y₀, c_x − x₀)   (bearing robot → carrot, fixed over the horizon)
+weights = (5, 5, 60, 0)          (within 0.4 m of the target: ψ_c = goal heading, weight 2)</pre>
+<p>Then for sample k with controls u<sub>t</sub> + δu<sub>t</sub> (clipped to v ∈ [0,1], ω ∈ [−1,1]), rolled out with the unicycle for N = 300 steps of dt = 0.02 s (6 s):</p>
+<pre>S_k = dt · Σ_{t=1..300} [  5(x_t − c_x)² + 5(y_t − c_y)²                     ← distance to carrot
+                         + 60 · wrap(θ_t − ψ_c)²                            ← face the carrot
+                         + 1e7 · 1[ SDF_window(x_t, y_t) ≤ 0.25 + 0.10 ]    ← log-MPPI_ros obstacle cost
+                         + ½(1 − 1/ν)·δuᵀRδu + δuᵀR u + ½ uᵀR u ]           ← MPPI control cost
+       (state part capped at max_cost; no terminal cost; ν = 1200, R = λ/σ = 0.169/(0.045, 0.047))</pre>
+<ul>
+<li><code>SDF_window</code> is the signed distance from the <b>sensed 5 m ego window</b> (nearest 5 cm cell). Outside the window it counts as free (10 m), like the repo.</li>
+<li>The obstacle term is the repo's flat, non-terminal indicator. We use <code>crash_model="repo"</code>, not the absorbing variant we tried.</li>
+<li>The weights are then <code>w_k ∝ exp(−(S_k − min S)/λ)</code>. The new control is u + Σ w_k δu_k, smoothed with Savitzky–Golay (51, 3), hard-clipped, and the first control is applied.</li>
+</ul>
+<div class="callout"><b>What the route contributes:</b> only <i>where</i> <code>c</code> is. It does not add a path-following term. MPPI is free to leave the route, and it does, to keep clear of obstacles in the window. The carrot just says "the next 3 m of free space is this way".</div>
+
+<h2>3. Options for the global planner (for G1)</h2>
+<div class="tw"><table>
+<tr><th>Option</th><th>What changes</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>A. Keep as is</b> <span class="tag ok">recommended</span></td><td>Nothing</td><td>Already a position-only planner. 5/5 goals with no disturbance. Simple to explain. Carrot logic is ~20 lines.</td><td>None known. The old global-map line-of-sight check is gone (now: L = 2 m, no check)</td></tr>
+<tr><td>B. Repo style: sparse waypoints</td><td>Pick waypoints on the route every few metres. MPPI aims at the current waypoint and switches within 0.4 m.</td><td>Closest to how log-MPPI_ros is driven</td><td>Waypoint switching causes jerks. Still needs our route underneath, because our forest has dead ends.</td></tr>
+<tr><td>C. LOS check on the window only</td><td colspan="3"><i>Superseded: you removed the check entirely.</i></td></tr>
+<tr><td>D. Path-tracking cost</td><td>Replace the point target with a distance-to-route term inside the MPPI cost</td><td>Smoother tracking</td><td>Changes log-MPPI's cost, so it is less "log-MPPI as published". Needs the route on the GPU.</td></tr>
+</table></div>
+<p>For Stage 4 (safety filter) the planner choice matters little, because the same route + carrot feeds both log-MPPI alone and log-MPPI + value function, so the comparison stays fair.</p>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,1 @@
+wrote /home/indro/Xinlei/AdaptiveSafeMPPI/SimValidation/results/stage3/step3/videos/log_mppi_adversarial_task0.mp4

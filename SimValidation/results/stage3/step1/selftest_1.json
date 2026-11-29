@@ -1,0 +1,35 @@
+{
+ "T1": {
+  "test": "T1 nothing broken",
+  "cases": [
+   {
+    "test": "T1 nothing broken",
+    "lambda_": 0.05,
+    "effective_samples": 1.0,
+    "max_abs_diff_u": 0.0,
+    "max_abs_diff_U": 0.0,
+    "min_cost_rel_diff": 0.0,
+    "passed": true
+   },
+   {
+    "test": "T1 nothing broken",
+    "lambda_": 5.0,
+    "effective_samples": 1.0123464511926692,
+    "max_abs_diff_u": 1.1920928955078125e-07,
+    "max_abs_diff_U": 1.1920928955078125e-07,
+    "min_cost_rel_diff": 0.0,
+    "passed": true
+   },
+   {
+    "test": "T1 nothing broken",
+    "lambda_": 500.0,
+    "effective_samples": 110.55311249641431,
+    "max_abs_diff_u": 1.1920928955078125e-07,
+    "max_abs_diff_U": 3.8743019104003906e-07,
+    "min_cost_rel_diff": 0.0,
+    "passed": true
+   }
+  ],
+  "passed": true
+ }
+}

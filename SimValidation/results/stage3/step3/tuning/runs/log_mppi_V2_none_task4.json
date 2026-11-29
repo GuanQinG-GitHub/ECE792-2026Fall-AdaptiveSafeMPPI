@@ -1,0 +1,33 @@
+{
+ "outcome": "collision",
+ "time_s": 24.28,
+ "path_length_m": 3.2557177875020304,
+ "straight_line_m": 33.230960636316,
+ "mean_speed": 0.13409051843089145,
+ "min_clearance_m": -0.005453794449760074,
+ "n_emergency_stops": 0,
+ "v_range": [
+  0.0,
+  0.9556176066398621
+ ],
+ "w_range": [
+  -0.974969744682312,
+  0.5387243628501892
+ ],
+ "ms_ctrl_median": 11.498689651489258,
+ "ms_ctrl_p95": 16.451001167297363,
+ "ms_sense_median": 1.3936758041381836,
+ "disturbance": "none",
+ "controller": "log-MPPI",
+ "task": 4,
+ "wall_s": 19.344852924346924,
+ "seed": 0,
+ "overrides": {
+  "brake_fraction": 0.2
+ },
+ "tag": "_V2",
+ "collision_xy": [
+  41.62156264493318,
+  8.915996595193612
+ ]
+}

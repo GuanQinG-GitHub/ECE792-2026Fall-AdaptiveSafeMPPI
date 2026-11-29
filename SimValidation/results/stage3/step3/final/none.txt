@@ -1,0 +1,5 @@
+log_mppi_none_task0: goal  t=86.0s  path=72.0m  min clr=0.106m  ctrl 12.9 ms  sense 2.0 ms  wall 76s
+log_mppi_none_task1: goal  t=44.5s  path=37.5m  min clr=0.110m  ctrl 12.3 ms  sense 2.0 ms  wall 38s
+log_mppi_none_task2: goal  t=47.4s  path=38.0m  min clr=0.098m  ctrl 14.6 ms  sense 2.2 ms  wall 46s
+log_mppi_none_task3: goal  t=53.2s  path=41.8m  min clr=0.102m  ctrl 14.5 ms  sense 2.1 ms  wall 51s
+log_mppi_none_task4: goal  t=63.3s  path=43.0m  min clr=0.101m  ctrl 14.7 ms  sense 2.1 ms  wall 62s

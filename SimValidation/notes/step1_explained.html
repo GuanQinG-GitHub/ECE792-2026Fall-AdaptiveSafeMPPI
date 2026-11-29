@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Step 1 Explained</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="t()">Light / dark</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<div class="callout warn"><b>Superseded</b> by <a href="stage3_plan_v2.html">Stage 3 plan v2</a> (2026-11-19): no paper reproduction, no batching.</div>
+<h1>Step 1 explained: what I will do next</h1>
+<p class="sub">AdaptiveSafeMPPI · Stage 3 · 2026-11-19 · full roadmap: <a href="stage3_gpu_plan.html">Stage 3 plan</a></p>
+
+<h2 style="margin-top:18px">Status &amp; decisions</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Setup step: CUDA torch venv + verbatim zsgMPPI copy</td><td><span class="tag ok">committed</span> <code>0d3de4b</code>, local only, <b>not pushed</b></td></tr>
+<tr><td>Step 1: GPU controller for many robots at once</td><td><span class="tag info">waiting for your OK</span></td></tr>
+</table></div>
+<div class="q"><b class="n">D1.</b> Is the Step 1 description below what you want? Reply <b>“go”</b> and I'll do it, or tell me what to change.</div>
+<div class="q"><b class="n">D3 (new).</b> Batch many robots per GPU call, or skip batching for now? See <a href="#d3">section 0</a>.</div>
+<div class="q"><b class="n">D2.</b> Push <code>0d3de4b</code> to GitHub now, or keep it local for now?</div>
+
+<h2 id="d3">0 · Where “40 trials” comes from, and is batching worth it?</h2>
+<div class="card">
+<p><b>The 40 runs are the paper's experiment (Step 5).</b> Table II of the log-MPPI paper runs each method <b>10 times</b> in each forest and reports how many of the 10 crash.
+To compare our crash counts with theirs, we need the same layout:</p>
+<p style="text-align:center;font-size:1.1rem"><b>2 forests</b> × <b>2 methods</b> (MPPI, log-MPPI) × <b>10 trials</b> = <mark><b>40 runs</b></mark></p>
+<p>Each run is a long mission, not a short hop. Our controller makes one decision every 20 ms of robot time (50 Hz), and each decision costs ~24 ms of computer time:</p>
+<div class="tw"><table>
+<tr><th>Experiment</th><th>Runs</th><th>Path per run</th><th>Robot time per run</th><th>Control steps per run</th><th>Computer time, one robot at a time</th></tr>
+<tr><td>Forest #1 (Step 5)</td><td>2 × 10 = 20</td><td>~158 m</td><td>~105 s (at ~1.5 m/s)</td><td>~5,300</td><td>20 × 5,300 × 24 ms ≈ <b>42 min</b></td></tr>
+<tr><td>Forest #2 (Step 5)</td><td>2 × 10 = 20</td><td>~75 m</td><td>~60 s</td><td>~3,000</td><td>≈ <b>24 min</b></td></tr>
+<tr><td>Our forest (Step 6)</td><td>2 controllers × 50 tasks = 100</td><td>30–60 m</td><td>~60 s (v ≤ 1 m/s)</td><td>~3,000</td><td>≈ <b>2 h</b></td></tr>
+</table></div>
+<p><span class="tag warn">correction</span> My earlier “≈ 2 h” for the 40 runs was too high. The table gives <b>~1 h + simulator overhead</b> for Step 5, plus ~2 h for Step 6. A full pass is roughly <b>3–4 hours</b>,
+and every parameter change (λ, noise, margin…) means another pass. Stage 5 later adds several worlds and seeds on top of that.</p>
+<p><b>With batching</b> (10 robots per GPU call), the same pass should take roughly 20–40 min. My guess is ~5× faster; test T6 will measure it.</p>
+</div>
+<div class="q"><b class="n">D3.</b> Batching is a <b>speed-up, not a requirement</b>. Options:
+<br>(a) <b>Do it in Step 1</b> <mark>(my recommendation)</mark>: about half of Step 1's work, and it pays off every time we re-run experiments;
+<br>(b) <b>Skip it for now</b>: keep one robot per call, run experiments in the background (a few hours each), and add batching later only if it becomes painful.</div>
+
+<h2>1 · Step 1 in one sentence</h2>
+<div class="callout ok" style="font-size:1.05rem">Change your <code>mppi.py</code> from <b>controlling one robot at a time</b> to <b>controlling 10+ simulated robots at the same time on the GPU</b>, and add the <b>log-MPPI noise</b>. Then check with tests that it still gives the same answers as your original.</div>
+
+<h2>2 · Why this is needed</h2>
+<ul>
+<li><b>Speed.</b> Steps 5–6 run many trials: 2 forests × 2 methods × 10 trials, then 50 tasks in our forest. Your controller takes 24 ms per control step for one robot, so running trials one by one ≈ <mark>2 hours</mark>. Running 10 robots in one GPU call should bring that down to minutes.</li>
+<li><b>Missing feature.</b> The log-MPPI baseline samples controls with “normal × log-normal” (NLN) noise. Your <code>mppi.py</code> only has normal noise.</li>
+<li><b>Different robot model.</b> <code>scout.py</code> is a 4-state model driven by <i>acceleration</i>. Our safety value function and the log-MPPI paper both use a 3-state unicycle driven by <i>velocity</i> (v, ω).</li>
+</ul>
+
+<h2>3 · Exactly what changes</h2>
+<div class="tw"><table>
+<tr><th>#</th><th>Today (your <code>mppi.py</code>)</th><th>After Step 1</th></tr>
+<tr><td>1</td><td>One robot: one state, one goal, one control sequence</td><td><b>B robots</b> in one call (B = 10 typical), each with its own state, goal and control sequence. The GPU runs B × 2,496 sampled trajectories together.</td></tr>
+<tr><td>2</td><td>Normal noise made on GPU, copied to CPU, scaled, copied back</td><td><b>Normal or NLN</b> noise, made and scaled <b>on the GPU</b> (no copies)</td></tr>
+<tr><td>3</td><td>Weighting of the 2,496 samples + averaging done on CPU</td><td>Done <b>on the GPU</b>; only the new control sequences come back</td></tr>
+<tr><td>4</td><td>Scout model: (x, y, v, yaw), input = acceleration</td><td><b>Unicycle</b>: (x, y, θ), input = (v, ω), the model used by the value function</td></tr>
+<tr><td>5</td><td>Hard clip with fixed limits ±2 m/s, ±0.5 rad/s in the kernel</td><td>Same hard clip (your decision Q3), but the <b>limits are settings</b> (ours: v ∈ [0, 1], ω ∈ [−1, 1])</td></tr>
+<tr><td>6</td><td>Goal cost + costmap crash cost</td><td><b>Goal cost only</b> in Step 1. Obstacle costs are Step 2</td></tr>
+</table></div>
+<div class="callout warn"><b>Not in Step 1:</b> obstacles, forests, the 5 m window, videos. Those are Steps 2–6.</div>
+
+<h3>Four ready-made settings (from <code>notes/stage3_plan.md</code>)</h3>
+<div class="tw"><table>
+<tr><th>Name</th><th>Used for</th><th>Noise</th><th>std (v, ω)</th><th>λ</th><th>Limits</th></tr>
+<tr><td><code>REPO_MPPI</code></td><td>paper reproduction</td><td>normal</td><td>0.152, 0.166</td><td>0.572</td><td>|v| ≤ 2, |ω| ≤ 1.5</td></tr>
+<tr><td><code>REPO_LOGMPPI</code></td><td>paper reproduction</td><td>NLN</td><td>0.045, 0.047</td><td>0.169</td><td>|v| ≤ 2, |ω| ≤ 1.5</td></tr>
+<tr><td><code>OURS_NOMINAL</code></td><td>our forest, goal only</td><td>normal</td><td>0.152, 0.166</td><td>0.572</td><td>v ∈ [0, 1], ω ∈ [−1, 1]</td></tr>
+<tr><td><code>OURS_BASELINE</code></td><td>our forest, log-MPPI</td><td>NLN</td><td>0.045, 0.047</td><td>0.169</td><td>v ∈ [0, 1], ω ∈ [−1, 1]</td></tr>
+</table></div>
+<p>All four: 50 Hz, 6 s horizon (300 steps), 2,496 samples per robot, Savitzky–Golay smoothing (51, 3), hard clip.</p>
+
+<h2>4 · Files</h2>
+<div class="tw"><table>
+<tr><th>File</th><th>What</th></tr>
+<tr><td><code>SimValidation/mppi/mppi.py</code></td><td><b>Edited in place</b>, so <code>git diff</code> shows exactly what I changed in your code</td></tr>
+<tr><td><code>SimValidation/mppi/unicycle.py</code></td><td>New: unicycle model + goal cost (CUDA snippets), replacing <code>scout.py</code> for our use</td></tr>
+<tr><td><code>SimValidation/mppi/configs.py</code></td><td>New: the four settings above</td></tr>
+<tr><td><code>SimValidation/mppi/selftest.py</code></td><td>New: the tests below, run with one command</td></tr>
+<tr><td><code>SimValidation/results/stage3/step1/</code></td><td>Test output: numbers (JSON), trajectory plot, timing plot</td></tr>
+</table></div>
+
+<h2>5 · How I'll check it (you'll see every result)</h2>
+<div class="tw"><table>
+<tr><th>Test</th><th>What it checks</th><th>Pass if</th></tr>
+<tr><td>T1 · same as original</td><td>1 robot, same random noise: the new code vs your unchanged <code>mppi.py</code> (from git)</td><td>controls agree to ~1e-4</td></tr>
+<tr><td>T2 · batching is honest</td><td>10 robots together vs the same 10 run one by one</td><td>identical results</td></tr>
+<tr><td>T3 · smoothing</td><td>GPU Savitzky–Golay vs <code>scipy.signal.savgol_filter</code></td><td>diff &lt; 1e-5</td></tr>
+<tr><td>T4 · NLN noise</td><td>sample mean/std of the new noise vs the formula</td><td>within 1 %</td></tr>
+<tr><td>T5 · it drives</td><td>10 robots in an empty world, goals 20 m away in 10 directions, for each of the 4 settings</td><td>all reach the goal (&lt; 0.3 m); plot of the paths</td></tr>
+<tr><td>T6 · speed</td><td>ms per control step for B = 1, 5, 10, 20, 50 robots</td><td>B = 10 clearly faster than 10 × 24 ms = 240 ms</td></tr>
+</table></div>
+
+<h2>6 · What you get at the end</h2>
+<ol>
+<li>A report page like this one: the status/decision block at the top, then the test table (pass/fail), the path plot and the timing plot.</li>
+<li>A question: <b>commit Step 1?</b> (with the proposed message and file list).</li>
+</ol>
+<p>I'll only stop before then if something blocks me (e.g. a test fails in a way that needs your choice).</p>
+
+<h2>7 · After Step 1 (one line each)</h2>
+<ul>
+<li><b>Step 2</b>: obstacle cost for the GPU: the paper's 4-point robot check on a local map, and ours on the 5 m window.</li>
+<li><b>Step 3</b>: load the paper's two Gazebo forests (250 and 500 trees) into our simulator.</li>
+<li><b>Step 4</b>: the simulated robot: moving it, collision detection, trial bookkeeping.</li>
+<li><b>Step 5</b>: reproduce the paper's Table II (crash counts, path lengths) + 4 videos → <b>review stop</b>.</li>
+<li><b>Step 6</b>: nominal MPPI vs log-MPPI baseline in our forest, 50 tasks + videos → <b>review stop</b>.</li>
+<li><b>Step 7</b>: update the project hub page.</li>
+</ul>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main>
+<script>
+function t(){var r=document.documentElement,d=r.getAttribute('data-theme');
+var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+</body>
+</html>

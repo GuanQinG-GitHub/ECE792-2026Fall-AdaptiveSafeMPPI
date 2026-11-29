@@ -1,0 +1,5 @@
+log_mppi_random_task0: goal  t=85.2s  path=72.3m  min clr=0.064m  ctrl 13.0 ms  sense 2.0 ms  wall 75s
+log_mppi_random_task1: goal  t=44.0s  path=37.5m  min clr=0.020m  ctrl 12.6 ms  sense 2.0 ms  wall 38s
+log_mppi_random_task2: goal  t=47.7s  path=38.2m  min clr=0.096m  ctrl 14.6 ms  sense 2.2 ms  wall 46s
+log_mppi_random_task3: goal  t=53.5s  path=42.2m  min clr=0.066m  ctrl 14.4 ms  sense 2.1 ms  wall 51s
+log_mppi_random_task4: goal  t=52.8s  path=39.6m  min clr=0.071m  ctrl 14.8 ms  sense 2.2 ms  wall 52s

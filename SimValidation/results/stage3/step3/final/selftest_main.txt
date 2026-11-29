@@ -1,0 +1,23 @@
+{'test': 'T1 nothing broken', 'lambda_': 0.05, 'effective_samples': 1.0, 'max_abs_diff_u': 0.0, 'max_abs_diff_U': 0.0, 'min_cost_rel_diff': 0.0, 'passed': True}
+{'test': 'T1 nothing broken', 'lambda_': 5.0, 'effective_samples': 1.000262294822941, 'max_abs_diff_u': 0.0, 'max_abs_diff_U': 5.960464477539063e-08, 'min_cost_rel_diff': 0.0, 'passed': True}
+{'test': 'T1 nothing broken', 'lambda_': 500.0, 'effective_samples': 145.8510861648153, 'max_abs_diff_u': 1.1920928955078125e-07, 'max_abs_diff_U': 2.980232238769531e-07, 'min_cost_rel_diff': 0.0, 'passed': True}
+{'test': 'T2 log-MPPI noise', 'LN_mu_sigma': [1.0232665395472176, 0.22201443899863768], 'LN_mean': 2.85221100128451, 'LN_mean_theory': 2.8516898406392475, 'du_std': [0.1315351786936104, 0.13730961020233012], 'du_std_theory': [0.13152795840201972, 0.1373736454421095], 'du_mean': [-0.00012392403570886862, -0.00011397815353657354], 'passed': True}
+  log-MPPI      goal     0 deg: goal      22.2 s  path  19.7 m  v[0.08,1.00] w[-0.25,0.20]  25.6 ms
+  log-MPPI      goal    45 deg: goal      22.5 s  path  19.9 m  v[0.07,1.00] w[-0.28,0.65]  26.1 ms
+  log-MPPI      goal    90 deg: goal      22.9 s  path  20.2 m  v[0.04,0.99] w[-0.59,0.98]  23.9 ms
+  log-MPPI      goal   135 deg: goal      23.8 s  path  20.5 m  v[0.03,1.00] w[-0.80,0.99]  17.2 ms
+  log-MPPI      goal   180 deg: goal      24.7 s  path  20.6 m  v[0.00,1.00] w[-0.16,1.00]  16.0 ms
+  log-MPPI      goal   225 deg: goal      23.7 s  path  20.5 m  v[0.05,1.00] w[-0.98,0.75]  15.6 ms
+  log-MPPI      goal   270 deg: goal      23.0 s  path  20.2 m  v[0.04,1.00] w[-0.98,0.56]  14.5 ms
+  log-MPPI      goal   315 deg: goal      22.4 s  path  19.8 m  v[0.05,0.99] w[-0.67,0.28]  14.5 ms
+  nominal MPPI  goal     0 deg: goal      23.0 s  path  19.7 m  v[0.11,1.00] w[-0.20,0.22]  9.3 ms
+  nominal MPPI  goal    45 deg: goal      23.1 s  path  19.8 m  v[0.08,1.00] w[-0.25,0.82]  9.3 ms
+  nominal MPPI  goal    90 deg: goal      23.7 s  path  20.2 m  v[0.07,1.00] w[-0.43,0.95]  9.3 ms
+  nominal MPPI  goal   135 deg: goal      24.6 s  path  20.5 m  v[0.03,0.99] w[-0.62,0.97]  9.2 ms
+  nominal MPPI  goal   180 deg: goal      25.5 s  path  20.7 m  v[0.00,0.99] w[-0.98,0.24]  9.2 ms
+  nominal MPPI  goal   225 deg: goal      24.6 s  path  20.4 m  v[0.06,1.00] w[-0.97,0.61]  9.3 ms
+  nominal MPPI  goal   270 deg: goal      23.8 s  path  20.2 m  v[0.10,1.00] w[-0.94,0.43]  9.2 ms
+  nominal MPPI  goal   315 deg: goal      23.2 s  path  19.8 m  v[0.10,1.00] w[-0.76,0.26]  9.3 ms
+{'T3': {'test': 'T3 bounds', 'v_range': [0.0, 1.0], 'w_range': [-1.0, 1.0], 'passed': True}, 'T5': {'test': 'T5 speed', 'ms_per_step_median': {'log-MPPI': 16.5635347366333, 'nominal MPPI': 9.251952171325684}, 'ms_original_zsgMPPI': 24.0, 'passed': True}}
+T4 passed: True
+all passed: True

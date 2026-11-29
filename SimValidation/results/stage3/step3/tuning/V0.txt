@@ -1,0 +1,5 @@
+log_mppi_V0_none_task0: collision  t=24.6s  path=22.3m  min clr=-0.013m  ctrl 15.9 ms  sense 1.4 ms  wall 24s
+log_mppi_V0_none_task1: collision  t=7.7s  path=1.2m  min clr=-0.003m  ctrl 17.2 ms  sense 1.4 ms  wall 8s
+log_mppi_V0_none_task2: collision  t=6.4s  path=5.6m  min clr=-0.005m  ctrl 15.9 ms  sense 1.6 ms  wall 6s
+log_mppi_V0_none_task3: collision  t=31.7s  path=29.2m  min clr=-0.017m  ctrl 16.0 ms  sense 1.4 ms  wall 31s
+log_mppi_V0_none_task4: collision  t=4.1s  path=3.3m  min clr=-0.005m  ctrl 15.9 ms  sense 1.4 ms  wall 4s

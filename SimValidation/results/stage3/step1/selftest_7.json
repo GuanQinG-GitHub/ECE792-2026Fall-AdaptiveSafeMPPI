@@ -1,0 +1,28 @@
+{
+ "T7": {
+  "test": "T7 one obstacle",
+  "summary": {
+   "outcome": "goal",
+   "time_s": 14.120000000000001,
+   "path_length_m": 11.913758837878705,
+   "straight_line_m": 12.0,
+   "mean_speed": 0.8437506259120895,
+   "min_clearance_m": 0.13049420004592194,
+   "n_emergency_stops": 0,
+   "v_range": [
+    0.07996407151222229,
+    1.0
+   ],
+   "w_range": [
+    -0.42337921261787415,
+    0.5182862281799316
+   ],
+   "ms_ctrl_median": 11.56926155090332,
+   "ms_ctrl_p95": 13.954758644104004,
+   "ms_sense_median": 0.7621049880981445,
+   "disturbance": "none",
+   "controller": "log-MPPI"
+  },
+  "passed": true
+ }
+}

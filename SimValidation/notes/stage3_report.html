@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 3 Report</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="t()">Light / dark</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 3 report: a working log-MPPI controller (Steps 1–3)</h1>
+<p class="sub">AdaptiveSafeMPPI · 2026-11-19 · plan: <a href="stage3_plan_v2.html">Stage 3 plan v2</a></p>
+
+<h2 style="margin-top:18px">Status &amp; decisions</h2>
+<div class="tw"><table>
+<tr><th>Step</th><th>Status</th><th>Result</th></tr>
+<tr><td>1 · log-MPPI core (NLN noise, unicycle, hard clip v∈[0,1], ω∈[−1,1])</td><td><span class="tag ok">done</span></td><td>All tests pass. Matches your original <code>mppi.py</code> to ~1e-7. <b>17 ms/step</b> (was 24 ms)</td></tr>
+<tr><td>2 · obstacle cost on the 5 m ego window + simulator</td><td><span class="tag ok">done</span></td><td>GPU grid lookup verified at 168k points; drives around a single obstacle</td></tr>
+<tr><td>3 · our forest, 5 tasks, disturbances, videos</td><td><span class="tag ok">done</span></td><td><b>No disturbance: 5/5 goal, 0 collisions.</b> Random disturbance: 5/5 goal. Empirical adversarial disturbance: 4/5 collide (as you expected; task 2 squeaks through at 0.010 m)</td></tr>
+<tr><td>4 · project hub update</td><td><span class="tag ok">hub done</span></td><td>Hub updated 2026-11-28; top-level <code>README.md</code> still open</td></tr>
+<tr><td>Git</td><td><span class="tag warn">committed, push pending</span></td><td>Committed 2026-11-28; this machine has no GitHub login; videos and run logs kept out of git</td></tr>
+</table></div>
+
+<div class="callout ok"><b>All decisions answered on 2026-11-28.</b> D1: Stage 3 result and design accepted (carrot rule later changed to L = 2 m, no line-of-sight check). D2: committed without large files. D3: videos left out of git. D4: push approved, but still pending because this machine has no GitHub login. Wording: the push-toward-the-nearest-obstacle disturbance is called “empirical adversarial”; “worst case” is reserved for the disturbance verified from the value function.</div>
+
+<h2 id="step1">1 · Step 1: log-MPPI core</h2>
+<div class="callout ok"><b>Control bounds check (your condition).</b> The value-network checkpoint (<code>value_net_16000env.pt → info.dynamics</code>) says v ∈ [0, 1] m/s, ω ∈ [−1, 1] rad/s, disturbance box (0.1, 0.1, 0.1). The controller uses exactly these limits as a hard clip.</div>
+<div class="tw"><table>
+<tr><th>Test</th><th>Result</th><th></th></tr>
+<tr><td>T1 · nothing broken (your Scout model, normal noise, same random numbers)</td><td>max |ΔU| = 0.0e+00 / 6.0e-08 / 3.0e-07 at λ = 0.05 / 5 / 500</td><td><span class="tag ok">pass</span></td></tr>
+<tr><td>T2 · log-MPPI noise statistics</td><td>du std (0.1315, 0.1373) vs theory (0.1315, 0.1374)</td><td><span class="tag ok">pass</span></td></tr>
+<tr><td>T3 · bounds on every executed sample</td><td>v ∈ [0.00, 1.00], ω ∈ [-1.00, 1.00]</td><td><span class="tag ok">pass</span></td></tr>
+<tr><td>T4 · empty world, goals 20 m away in 8 directions, log-MPPI + nominal</td><td>16/16 reached (&lt; 0.3 m)</td><td><span class="tag ok">pass</span></td></tr>
+<tr><td>T5 · speed (K = 2,496, N = 300)</td><td>log-MPPI 16.6 ms, nominal 9.3 ms per step (your original: 24 ms); measured with 9 videos rendering at the same time. Alone: ~11 ms</td><td><span class="tag ok">pass</span></td></tr>
+</table></div>
+<p>What changed in your <code>mppi.py</code> (<code>git diff 0d3de4b -- SimValidation/mppi/mppi.py</code>): NLN noise option; noise made and scaled on the GPU; weighted update on the GPU; clip limits as settings; a seedable RNG; a clip after smoothing; optional braking samples (off).
+Side observation: at zsgMPPI's λ = 0.05 the effective number of samples is 1.0, so the update is essentially the single best sample.</p>
+<p><img src="../results/stage3/step1/paths.png" style="width:100%;border-radius:8px" alt="paths"></p>
+<p><img src="../results/stage3/step1/controls.png" style="width:100%;border-radius:8px" alt="controls"></p>
+
+<h2 id="step2">2 · Step 2: obstacles + simulator</h2>
+<div class="tw"><table>
+<tr><th>Test</th><th>Result</th><th></th></tr>
+<tr><td>T6 · GPU window lookup vs CPU grid vs exact world</td><td>242,791 points: GPU≠CPU at 1 point (float rounding); wrong side of the margin: <b>0</b> of 167,912 interior points; 1,660 near the window edge, where obstacles just outside the window are not sensed (intended: unknown = free)</td><td><span class="tag ok">pass</span></td></tr>
+<tr><td>T7 · one 1 m obstacle on the straight line</td><td>goal in 14.1 s, min clearance 0.122 m (margin 0.10 m)</td><td><span class="tag ok">pass</span></td></tr>
+</table></div>
+<p><img src="../results/stage3/step2/one_obstacle.png" style="width:100%;border-radius:8px" alt="one obstacle"></p>
+
+<h2 id="design">3 · Design changes needed to make it work (for D1)</h2>
+<div class="tw"><table>
+<tr><th>#</th><th>Change</th><th>Why (evidence)</th></tr>
+<tr><td>1</td><td><b>Global route + carrot.</b> A shortest path computed once on the known map (Dijkstra on 5 cm cells, clearance ≥ 0.40 m, prefers wider gaps). MPPI's target is the route point <b>L = 2 m further along the route</b> (arc length) than the route point closest to the robot. No line-of-sight check (removed 2026-11-19 at your request). Obstacle avoidance is still done by log-MPPI from the 5 m window only. <i>Nominal MPPI does not use it</i> (it ignores obstacles).</td>
+<td>Aiming straight at the goal: <b>all 20 tuning runs collided or timed out</b>. This forest has gaps narrower than the robot and dead ends. The robot sees 2.5 m ahead, walks into a pocket, can't reverse (v ≥ 0), and grazes an obstacle while trying to turn. With the route: 5/5 goals.</td></tr>
+<tr><td>2</td><td><b>Heading toward the target</b> (log-MPPI_ros “with heading” mode, weight 60) instead of their default “without heading”.</td>
+<td>With “without heading” and v ≥ 0, a goal behind the robot is a left/right tie and the robot never moves (T4 timed out at 135° and 180°). The repo needs no turn there because its robot can reverse.</td></tr>
+<tr><td>3</td><td><b>No emergency-stop reset</b> (zsgMPPI's “if every sample crashes: stop + reset plan”), kept as an option.</td>
+<td>It made the robot stall in front of an obstacle (T7 timed out with 22 resets) because the plan is wiped before it can commit to a side.</td></tr>
+<tr><td>4</td><td><b>Clip after smoothing.</b></td><td>The Savitzky–Golay filter overshot the bound (v = 1.01).</td></tr>
+<tr><td>5</td><td><b>Fast sensing</b> from a 1 cm raster of the world instead of evaluating the exact shapes.</td><td>43× faster (0.9 vs 38.9 ms); differs from exact sensing on 0.19 % of cells (boundary cells). Collisions are still judged on the exact geometry.</td></tr>
+</table></div>
+<p><b>Kept from log-MPPI_ros unchanged:</b> NLN noise and its parameters, λ, the control cost, the 1e7 crash cost when the rollout centre is within r + 0.10 m (their flat “repo” cost), Savitzky–Golay smoothing, the 50 Hz rate, the 6 s horizon, and 2,496 samples.
+<br><b>Explored and kept as options (off):</b> braking samples (made things slower, no safety gain), and a graded obstacle cost (soft margin + steep contact band + absorbing penetration). The graded cost behaved the same as the repo cost once the route was in place (5/5 goals in every disturbance case), so the default stays faithful to log-MPPI.</p>
+<div class="callout warn"><b>A real weakness of the log-MPPI cost I found along the way:</b> the 1e7 penalty is flat and doesn't end the rollout. Once the robot is already inside the 0.10 m margin, “drive straight through the obstacle” is cheaper than “stay or turn” (≈40 vs ≈290 penalised steps). That is how several no-route runs collided. It matters for the safety-filter comparison in Stage 4.</div>
+
+<h2 id="step3">4 · Step 3: forest results (final configuration)</h2>
+<p>World <code>forest_seed0</code> (50 × 50 m, 900 obstacles). 5 tasks: <code>worlds/forest_seed0_tasks.json</code> (task 0 = the world's own start/goal; the others are random, ≥ 30 m apart and reachable). A run ends on goal (&lt; 0.3 m), collision (true distance robot centre → obstacle ≤ 0.25 m), or timeout.
+Disturbance (simulator only, never inside MPPI's rollouts) uses the value function's box |d| ≤ (0.1 m/s, 0.1 m/s, 0.1 rad/s):
+<b>random</b> = uniform in the box, redrawn every 0.5 s; <b>empirical adversarial</b> = always at full strength toward the nearest obstacle (and turning toward it). This is a hand-made rule, <b>not</b> the worst-case disturbance verified from the value function.</p>
+<p><img src="../results/stage3/step3/maps.png?v=L2" style="width:100%;border-radius:8px" alt="maps"></p>
+<h3>No disturbance: 5/5 goal, 0 collisions</h3>
+<div class="tw"><table><tr><th>task</th><th>outcome</th><th>time s</th><th>path m</th><th>route m</th><th>straight m</th><th>mean v</th><th>min clearance m</th><th>MPPI ms/step med / p95</th></tr><tr><td>0</td><td><span class="tag ok">goal</span></td><td>80.1</td><td>72.1</td><td>82.6</td><td>62.2</td><td>0.90</td><td>+0.086</td><td>14.1 / 15.2</td></tr><tr><td>1</td><td><span class="tag ok">goal</span></td><td>42.9</td><td>37.5</td><td>43.3</td><td>32.6</td><td>0.88</td><td>+0.091</td><td>14.0 / 14.6</td></tr><tr><td>2</td><td><span class="tag ok">goal</span></td><td>43.0</td><td>38.1</td><td>45.0</td><td>32.0</td><td>0.88</td><td>+0.094</td><td>14.1 / 14.8</td></tr><tr><td>3</td><td><span class="tag ok">goal</span></td><td>47.4</td><td>41.9</td><td>48.6</td><td>38.9</td><td>0.88</td><td>+0.085</td><td>14.1 / 14.7</td></tr><tr><td>4</td><td><span class="tag ok">goal</span></td><td>47.0</td><td>39.7</td><td>45.1</td><td>33.2</td><td>0.84</td><td>+0.077</td><td>14.1 / 14.6</td></tr></table></div>
+<h3>Random disturbance: 5/5 goal, 0 collisions</h3>
+<div class="tw"><table><tr><th>task</th><th>outcome</th><th>time s</th><th>path m</th><th>route m</th><th>straight m</th><th>mean v</th><th>min clearance m</th><th>MPPI ms/step med / p95</th></tr><tr><td>0</td><td><span class="tag ok">goal</span></td><td>79.8</td><td>72.1</td><td>82.6</td><td>62.2</td><td>0.90</td><td>+0.062</td><td>13.9 / 14.6</td></tr><tr><td>1</td><td><span class="tag ok">goal</span></td><td>42.4</td><td>37.7</td><td>43.3</td><td>32.6</td><td>0.88</td><td>+0.076</td><td>14.3 / 15.1</td></tr><tr><td>2</td><td><span class="tag ok">goal</span></td><td>43.2</td><td>38.2</td><td>45.0</td><td>32.0</td><td>0.88</td><td>+0.065</td><td>14.0 / 14.7</td></tr><tr><td>3</td><td><span class="tag ok">goal</span></td><td>47.8</td><td>42.2</td><td>48.6</td><td>38.9</td><td>0.88</td><td>+0.066</td><td>13.9 / 14.4</td></tr><tr><td>4</td><td><span class="tag ok">goal</span></td><td>47.2</td><td>39.8</td><td>45.1</td><td>33.2</td><td>0.84</td><td>+0.052</td><td>14.0 / 14.7</td></tr></table></div>
+<h3>Empirical adversarial disturbance: 1/5 goal, 4 collisions</h3>
+<div class="tw"><table><tr><th>task</th><th>outcome</th><th>time s</th><th>path m</th><th>route m</th><th>straight m</th><th>mean v</th><th>min clearance m</th><th>MPPI ms/step med / p95</th></tr><tr><td>0</td><td><span class="tag bad">collision</span></td><td>35.4</td><td>31.9</td><td>82.6</td><td>62.2</td><td>0.91</td><td>-0.001</td><td>13.9 / 15.0</td></tr><tr><td>1</td><td><span class="tag bad">collision</span></td><td>13.2</td><td>10.8</td><td>43.3</td><td>32.6</td><td>0.82</td><td>-0.005</td><td>14.2 / 15.0</td></tr><tr><td>2</td><td><span class="tag ok">goal</span></td><td>57.4</td><td>40.3</td><td>45.0</td><td>32.0</td><td>0.73</td><td>+0.010</td><td>13.8 / 14.9</td></tr><tr><td>3</td><td><span class="tag bad">collision</span></td><td>15.9</td><td>13.9</td><td>48.6</td><td>38.9</td><td>0.89</td><td>-0.002</td><td>13.9 / 15.0</td></tr><tr><td>4</td><td><span class="tag bad">collision</span></td><td>6.2</td><td>2.2</td><td>45.1</td><td>33.2</td><td>0.28</td><td>-0.005</td><td>14.3 / 15.0</td></tr></table></div>
+<p>Why: MPPI plans as if there were no disturbance. A constant 0.1 m/s push toward the nearest obstacle eats the 0.10 m margin in ~1 s, and in this forest the robot is almost always near some obstacle.
+That is the gap a robust safety filter (Stage 4, using V from the value function trained with the same disturbance box) is meant to close.</p>
+<h3>Nominal MPPI (ignores obstacles), task 0</h3>
+<p><span class="tag bad">collision</span> after 2.8 s / 2.5 m, as expected. This is the controller the safety filter will wrap in Stage 4.</p>
+<p>Reproducibility: fixed seeds, so a re-run gives identical outcomes.</p>
+<div class="callout"><b>Update 2026-11-19:</b> all log-MPPI runs, maps and videos were regenerated with the new carrot rule (L = 2 m, no line-of-sight check). With the old rule (3 m + line-of-sight check), the results were 5/5, 5/5 and 0/5 goals. Without the check, L = 3 m collided on task 1 (the carrot ended up behind an obstacle at a bend), while 1.5 m and 2 m reach 5/5 with no disturbance. See <a href="global_planner_qa.html">global_planner_qa.html</a>. MPPI time per step is now reported without sensing or carrot: ~14 ms median, ~15 ms p95.</div>
+
+<h2 id="videos">5 · Videos</h2>
+<p>Left: local 10 m view (orange = global route and carrot, red = cells inside the planner's margin, grey = sampled paths, green = planned path, dashed = 5 m window). Right: whole map. Played at 2× speed.</p>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_none_task0.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, no disturbance, task 0 (world start → goal, 72 m)</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_none_task1.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, no disturbance, task 1</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_random_task1.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, random disturbance, task 1 (closest pass: 0.076 m)</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_adversarial_task1.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, empirical adversarial disturbance, task 1 → collision at 13.2 s</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_adversarial_task0.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, empirical adversarial disturbance, task 0 → collision at 35.4 s</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/log_mppi_adversarial_task2.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">log-MPPI, empirical adversarial disturbance, task 2 → reaches the goal, closest pass 0.010 m (the only run that survived this disturbance)</figcaption></figure>
+<figure class="card" style="margin:10px 0"><video controls preload="metadata" style="width:100%;border-radius:6px" src="../results/stage3/step3/videos/nominal_none_task0.mp4?v=L2"></video><figcaption style="color:var(--muted);font-size:.9rem">nominal MPPI (no obstacle cost), task 0 → collision at 2.8 s</figcaption></figure>
+<p>More videos (no disturbance, tasks 2–4): <code>results/stage3/step3/videos/</code>.</p>
+<p class="sub">The videos and run logs are not stored in git (decided 2026-11-28). On a fresh clone, re-run <code>scripts/s3_forest_runs.py</code> and then <code>scripts/s3_render_video.py</code> to recreate them.</p>
+
+<h2>6 · How to re-run</h2>
+<pre>cd ~/Xinlei/AdaptiveSafeMPPI/SimValidation
+P=~/Xinlei/venvs/asmppi/bin/python
+$P -m mppi.selftest                 # Step 1 tests (T1-T5)
+$P -m mppi.selftest --only 67       # Step 2 tests (T6, T7)
+$P scripts/s3_make_tasks.py --n 5   # tasks (already saved)
+$P scripts/s3_forest_runs.py --disturbance none|random|adversarial
+$P scripts/s3_forest_runs.py --controller nominal --tasks 0
+$P scripts/s3_summary.py
+$P scripts/s3_render_video.py log_mppi_none_task0</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main>
+<script>
+function t(){var r=document.documentElement,d=r.getAttribute('data-theme');
+var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+</body>
+</html>

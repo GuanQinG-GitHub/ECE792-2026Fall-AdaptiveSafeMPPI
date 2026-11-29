@@ -1,0 +1,34 @@
+{
+ "outcome": "goal",
+ "time_s": 77.48,
+ "path_length_m": 71.50104895517235,
+ "straight_line_m": 62.22539674441618,
+ "mean_speed": 0.9228323303455382,
+ "min_clearance_m": 0.07885958681541971,
+ "n_emergency_stops": 0,
+ "v_range": [
+  0.06850870698690414,
+  0.9983013868331909
+ ],
+ "w_range": [
+  -0.8748052716255188,
+  0.993831217288971
+ ],
+ "ms_ctrl_median": 14.578938484191895,
+ "ms_ctrl_p95": 15.571916103363037,
+ "ms_sense_median": 2.0182132720947266,
+ "ms_mppi_median": 14.499187469482422,
+ "ms_mppi_p95": 15.490615367889404,
+ "ms_carrot_median": 0.07915496826171875,
+ "ms_carrot_p95": 0.08654594421386719,
+ "disturbance": "none",
+ "controller": "log-MPPI",
+ "route_length_m": 82.6402632998187,
+ "task": 0,
+ "wall_s": 74.28223037719727,
+ "seed": 0,
+ "overrides": {},
+ "tag": "_nolos",
+ "route": true,
+ "collision_xy": null
+}

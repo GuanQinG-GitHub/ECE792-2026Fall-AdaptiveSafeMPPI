@@ -1,0 +1,5 @@
+log_mppi_I_adversarial_task0: collision  t=51.6s  path=31.7m  min clr=-0.003m  ctrl 17.4 ms  sense 2.0 ms  wall 58s
+log_mppi_I_adversarial_task1: collision  t=22.2s  path=16.5m  min clr=-0.005m  ctrl 16.5 ms  sense 2.0 ms  wall 25s
+log_mppi_I_adversarial_task2: collision  t=16.8s  path=10.1m  min clr=-0.003m  ctrl 17.7 ms  sense 2.1 ms  wall 20s
+log_mppi_I_adversarial_task3: collision  t=7.2s  path=4.6m  min clr=-0.000m  ctrl 17.0 ms  sense 2.1 ms  wall 9s
+log_mppi_I_adversarial_task4: collision  t=3.2s  path=0.7m  min clr=-0.002m  ctrl 16.6 ms  sense 2.1 ms  wall 4s

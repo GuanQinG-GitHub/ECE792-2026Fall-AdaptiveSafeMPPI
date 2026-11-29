@@ -1,0 +1,35 @@
+{
+ "outcome": "collision",
+ "time_s": 51.14,
+ "path_length_m": 36.24068408186572,
+ "straight_line_m": 62.22539674441618,
+ "mean_speed": 0.7189432176505279,
+ "min_clearance_m": -0.001067029244324974,
+ "n_emergency_stops": 0,
+ "v_range": [
+  0.015938695520162582,
+  1.0
+ ],
+ "w_range": [
+  -0.9964160919189453,
+  0.9244464039802551
+ ],
+ "ms_ctrl_median": 17.13705062866211,
+ "ms_ctrl_p95": 22.199726104736328,
+ "ms_sense_median": 2.0132064819335938,
+ "disturbance": "adversarial",
+ "controller": "log-MPPI",
+ "route_length_m": 82.6402632998187,
+ "task": 0,
+ "wall_s": 57.02216696739197,
+ "seed": 0,
+ "overrides": {
+  "crash_model": "repo"
+ },
+ "tag": "_J",
+ "route": true,
+ "collision_xy": [
+  30.36900495396066,
+  20.674742158364978
+ ]
+}

@@ -1,0 +1,1 @@
+nominal_none_task0: collision  t=2.8s  path=2.5m  min clr=-0.007m  ctrl 12.7 ms  sense 0.0 ms  wall 2s

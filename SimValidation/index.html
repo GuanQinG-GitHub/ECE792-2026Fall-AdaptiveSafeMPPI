@@ -51,6 +51,7 @@ pre code { background: none; padding: 0; }
 .pill { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
 .pill.review { background: var(--warn-soft); color: var(--warn); }
 .pill.done { background: var(--ok-soft); color: var(--ok); }
+.when-done { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
 .pill.todo { background: var(--todo-soft); color: var(--todo); }
 .callout { border-left: 3px solid var(--accent); background: var(--accent-soft); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; }
 .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
@@ -84,6 +85,7 @@ ol.q li, ul.tight li { margin-bottom: 6px; }
 <nav>
   <div class="t">Contents</div>
   <a href="#overview">Overview &amp; stages</a>
+  <a href="#reports">Workflow &amp; reports</a>
   <a href="#resume">Resume in a new session</a>
   <a href="#conventions">Conventions</a>
   <a href="#s1">Stage 1 · Static forest</a>
@@ -103,13 +105,19 @@ ol.q li, ul.tight li { margin-bottom: 6px; }
   <button class="themebtn" onclick="toggleTheme()">Light / dark</button>
   <h1>Adaptive safety filter: simulation validation</h1>
   <p>Hub for the multi-session validation of the latent-conditioned HJ safety filter in <code>AdaptiveSF/</code>.
-     Last updated 2026-11-19 (session 2).</p>
+     Last updated 2026-11-28.</p>
 </header>
 
 <p>Goal: build simulated environments, run the trained adaptive safety filter (SDF → VAE latent <i>z</i> → value network
 <i>V<sub>θ</sub>(x, z)</i>) in closed loop with a goal-seeking nominal controller that ignores obstacles, collect
 metrics, and render animations. Method: <code>AdaptiveSF/document/method.tex</code>; model details:
 <code>AdaptiveSF/README.md</code>.</p>
+
+<div class="card" id="status" style="margin:14px 0">
+<b>Current status (2026-11-28).</b> Stage 1 is done. Stage 3 steps 1–3 are done: log-MPPI runs on the Jetson GPU and drives through the forest (5/5 goals, 0 collisions with no disturbance). 
+<p style="margin:8px 0 0"><b>Stage 3 result accepted by the user on 2026-11-28</b> (D1 answered: yes). <b>Committed on 2026-11-28; push to GitHub pending</b> (this machine has no GitHub login). Videos and run logs are kept out of git. Open: the top-level <code>README.md</code> is not updated yet.</p>
+<p style="margin:8px 0 0"><b>Next:</b> Stage 4, the closed-loop safety filter around the controller.</p>
+</div>
 
 <div class="stages">
   <a class="stage" href="#s1"><div class="n">Stage 1 <span class="pill done">done</span></div>
@@ -118,32 +126,85 @@ metrics, and render animations. Method: <code>AdaptiveSF/document/method.tex</co
   <a class="stage" href="#s2"><div class="n">Stage 2 <span class="pill todo">planned</span></div>
     <div class="h">Dynamic environments</div>
     <div class="d">Moving obstacles; how they enter a value function trained on static SDFs is still to be decided.</div></a>
-  <a class="stage" href="#s3"><div class="n">Stage 3 <span class="pill review">planned, paused</span></div>
+  <a class="stage" href="#s3"><div class="n">Stage 3 <span class="pill done">steps 1–3 done</span></div>
     <div class="h">Nominal MPPI + log-MPPI baseline</div>
-    <div class="d">Reproduce log-MPPI_ros (PyCUDA), then nominal MPPI and the log-MPPI collision baseline in our forest, with mp4s. Continues on the GPU machine.</div></a>
-  <a class="stage" href="#s3"><div class="n">Stage 4 <span class="pill todo">planned</span></div>
+    <div class="d">log-MPPI on PyCUDA (Jetson GPU) with a global route, plus the nominal MPPI that ignores obstacles. 5 forest tasks, with mp4s.</div></a>
+  <a class="stage" href="#s4"><div class="n">Stage 4 <span class="pill review">next</span></div>
     <div class="h">Closed-loop safety filter</div>
     <div class="d">Least-restrictive / QP filter using V and ∇V at the ego state each tick.</div></a>
-  <a class="stage" href="#s3"><div class="n">Stage 5 <span class="pill todo">planned</span></div>
+  <a class="stage" href="#s4"><div class="n">Stage 5 <span class="pill todo">planned</span></div>
     <div class="h">Batch experiments &amp; metrics</div>
     <div class="d">Collision rate, goal reach, time, filter interventions, vs. baselines.</div></a>
-  <a class="stage" href="#s3"><div class="n">Stage 6 <span class="pill todo">planned</span></div>
+  <a class="stage" href="#s4"><div class="n">Stage 6 <span class="pill todo">planned</span></div>
     <div class="h">Animation rendering</div>
     <div class="d">World view and ego-window view with the live V = 0 set.</div></a>
 </div>
 
+<h2 id="reports">Workflow: steps of each stage</h2>
+<p>Every stage is listed with its high-level steps, each step's status with the date and time it was finished (Jetson clock), and a link to the detailed report where one exists. Read top to bottom to follow the project.</p>
+<h3>Stage 1 · Static forest world and value-function check <span class="pill done">done</span></h3>
+<div class="tablewrap"><table>
+<tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
+<tr><td>1a · Forest world</td><td>Generator for a 50 m × 50 m dense forest (900 obstacles of mixed shapes), saved as <code>forest_seed0</code></td><td><span class="pill done">done</span><div class="when-done">2026-11-18</div></td><td><a href="#s1-world">On this page: world generator</a></td></tr>
+<tr><td>1b · Value-function check</td><td>Sense the 5 m window at 100 random poses, encode it, and compare the safe set from the value network with the true geometry</td><td><span class="pill done">done</span><div class="when-done">2026-11-18</div></td><td><a href="#s1-vf">On this page: check</a> · <a href="#s1-findings">findings</a></td></tr>
+<tr><td>1c · Review</td><td>Stage accepted as is; a few questions deferred</td><td><span class="pill done">done</span><div class="when-done">2026-11-19</div></td><td><a href="#s1-questions">On this page: deferred notes</a></td></tr>
+</table></div>
+<h3>Stage 2 · Dynamic environments <span class="pill todo">planned</span></h3>
+<div class="tablewrap"><table>
+<tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
+<tr><td>Not broken into steps yet</td><td>Moving obstacles; how they enter a value function trained on static maps is still to be decided</td><td><span class="pill todo">planned</span></td><td><a href="#s2">On this page: ideas</a></td></tr>
+</table></div>
+<h3>Stage 3 · log-MPPI controller and nominal MPPI <span class="pill done">steps 1–3 done</span></h3>
+<div class="tablewrap"><table>
+<tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
+<tr><td>Plan</td><td>Scope reduced to a well-working log-MPPI in our forest (no paper reproduction)</td><td><span class="pill done">followed</span><div class="when-done">agreed 2026-11-19 17:09</div></td><td><a href="notes/stage3_plan_v2.html">Stage 3 plan v2</a></td></tr>
+<tr><td>0 · Setup on the Jetson</td><td>Virtual environment with CUDA torch, VAE re-tested, the PyCUDA MPPI (zsgMPPI) copied in unchanged</td><td><span class="pill done">done, committed</span><div class="when-done">2026-11-19 17:03</div></td><td><a href="notes/stage3_env_setup.html">Jetson environment setup</a></td></tr>
+<tr><td>1 · Controller core</td><td>log-MPPI noise, unicycle model, hard control limits matching the value function, self-tests</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 18:29</div></td><td><a href="notes/stage3_report.html#step1">Stage 3 report · Step 1</a></td></tr>
+<tr><td>2 · Obstacles</td><td>Obstacle cost from the sensed 5 m window on the GPU; one-obstacle test</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 18:29</div></td><td><a href="notes/stage3_report.html#step2">Stage 3 report · Step 2</a></td></tr>
+<tr><td>3 · Forest runs</td><td>Global route + carrot added; 5 tasks under three disturbance settings; maps and videos</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 18:24</div></td><td><a href="notes/stage3_report.html#design">Design changes</a> · <a href="notes/stage3_report.html#step3">results</a> · <a href="notes/stage3_report.html#videos">videos</a></td></tr>
+<tr><td>3b · Carrot rule</td><td>Checked how log-MPPI_ros handles long trips; line-of-sight check removed, lookahead L = 2 m; runs redone</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 22:03</div></td><td><a href="notes/global_planner_qa.html#repo">log-MPPI_ros planner</a> · <a href="notes/global_planner_qa.html#carrot">carrot rule</a> · <a href="notes/global_planner_qa.html#cost">MPPI cost</a></td></tr>
+<tr><td>4 · Hub and README</td><td>Hub page brought up to date; top-level <code>README.md</code> still to update</td><td><span class="pill review">hub done, README open</span><div class="when-done">hub: 2026-11-28</div></td><td>This page</td></tr>
+<tr><td>Commit and push</td><td>Steps 1–3b committed locally. <b>Push pending</b>: this machine has no GitHub login. Videos (about 60 MB) and run logs (304 MB) are kept out of git</td><td><span class="pill review">committed, push pending</span><div class="when-done">committed 2026-11-28 20:59</div></td><td><a href="notes/stage3_report.html">Stage 3 report</a></td></tr>
+</table></div>
+<h3>Stage 4 · Closed-loop safety filter <span class="pill review">next</span></h3>
+<div class="tablewrap"><table>
+<tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
+<tr><td>Not broken into steps yet</td><td>Wrap the controller with the value-function safety filter; test with the worst-case disturbance from the value function</td><td><span class="pill review">next</span></td><td><a href="#s4">On this page: outline</a></td></tr>
+</table></div>
+<h3>Stage 5 · Batch experiments and metrics <span class="pill todo">planned</span> &nbsp; Stage 6 · Animation <span class="pill todo">planned</span></h3>
+<div class="tablewrap"><table>
+<tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
+<tr><td>Not broken into steps yet</td><td>Stage 5: many tasks and seeds, collision rate, goal reach, interventions. Stage 6: world view and window view with the live safe set</td><td><span class="pill todo">planned</span></td><td><a href="#s4">On this page: outline</a></td></tr>
+</table></div>
+<p style="font-size:13px;color:var(--muted)">Older pages, superseded and kept for reference: <a href="notes/step1_explained.html">Step 1 explained</a> · <a href="notes/stage3_gpu_plan.html">Stage 3 GPU plan v1</a> · <a href="notes/stage3_plan.md">original Stage 3 plan (markdown)</a>.</p>
+
 <h2 id="resume">Resume in a new session</h2>
 <div class="callout">
-<p>Point the new session at this file: <em>“Read <code>SimValidation/index.html</code> and continue with stage N.”</em>
-Everything lives in <code>/Users/xinlei/Documents/ECE792_Project/SimValidation/</code>; the trained models are imported
-from the sibling <code>AdaptiveSF/</code> folder (no copies). Python on the Mac: the conda <code>base</code> env (torch 2.10, MPS). On the GPU machine: <code>git pull</code> from the GitHub repo and see the top-level <code>README.md</code>.</p>
+<p>Point the new session at this file: <em>“Read <code>SimValidation/index.html</code> and continue with stage N.”</em></p>
+<ul>
+<li><b>Machine:</b> Jetson AGX Orin (JetPack 5.1.2, CUDA 11.4, Python 3.8). Repo: <code>~/Xinlei/AdaptiveSafeMPPI</code>. Stage 1 was done on a Mac; work has continued on the Jetson since Stage 3.</li>
+<li><b>Python:</b> always use <code>~/Xinlei/venvs/asmppi/bin/python</code> (NVIDIA CUDA torch 2.1 + PyCUDA). The system CPU torch crashes. Setup notes: <a href="notes/stage3_env_setup.html">Jetson environment setup</a>.</li>
+<li><b>Rules:</b> never run ROS code without permission (a real robot is attached). Ask before every commit and push. Explain each step plainly before starting it.</li>
+<li><b>Viewing pages:</b> serve <code>SimValidation/</code> on port 8767 on the Jetson, then on the local machine run <code>ssh -N -L 8767:localhost:8767 indro@192.168.1.42</code> and open <code>http://localhost:8767/index.html</code>.</li>
+<li><b>Wording:</b> “worst-case disturbance” means only the one verified from the value function. The Stage 3 push toward the nearest obstacle is the “empirical adversarial” disturbance.</li>
+</ul>
 </div>
-<pre><code>cd /Users/xinlei/Documents/ECE792_Project/SimValidation
-python scripts/s1_generate_forest.py --seed 0            # world -> worlds/forest_seed0.json, map figure (≈3 s)
-python scripts/s1_check_value_function.py --n-stats 100  # SF pipeline at 100 random poses (≈45 s on MPS)
-python scripts/s1_inspect_pose.py --pose-id 20           # zoom into one pose of the check</code></pre>
-<p>Every stage should add its scripts as <code>scripts/sN_*.py</code>, write outputs to <code>results/stageN/</code>,
-and append a section plus a session-log entry here.</p>
+<pre><code>cd ~/Xinlei/AdaptiveSafeMPPI/SimValidation
+PY=~/Xinlei/venvs/asmppi/bin/python
+python3 -m http.server 8767 --bind 127.0.0.1 &amp;                 # page server for the SSH tunnel
+
+# Stage 1
+$PY scripts/s1_generate_forest.py --seed 0                      # world -> worlds/forest_seed0.json
+$PY scripts/s1_check_value_function.py --n-stats 100            # value-function check at 100 poses
+
+# Stage 3
+$PY -m mppi.selftest                                            # controller tests T1-T7 (--quick for a short run)
+$PY scripts/s3_forest_runs.py --controller log_mppi --disturbance none         # 5 tasks; also: random, adversarial
+$PY scripts/s3_forest_runs.py --controller nominal --disturbance none --tasks 0
+$PY scripts/s3_summary.py                                       # maps.png + summary.json
+$PY scripts/s3_render_video.py log_mppi_none_task0              # one mp4 from a run log</code></pre>
+<p>Every stage adds its scripts as <code>scripts/sN_*.py</code>, writes outputs to <code>results/stageN/</code>, gets a detailed
+report in <code>notes/</code>, and is tracked here: status card, stage section, file index and session log.</p>
 
 <h2 id="conventions">Conventions (fixed by the trained models)</h2>
 <div class="tablewrap"><table>
@@ -153,6 +214,7 @@ and append a section plus a session-log entry here.</p>
 <tr><td>Dynamics</td><td>Dubins car ẋ = v cos θ + d<sub>x</sub>, ẏ = v sin θ + d<sub>y</sub>, θ̇ = ω + d<sub>θ</sub>; v ∈ [0, 1] m/s, ω ∈ [−1, 1] rad/s, |d<sub>x</sub>|, |d<sub>y</sub>| ≤ 0.1 m/s, |d<sub>θ</sub>| ≤ 0.1 rad/s</td></tr>
 <tr><td>Sensing window</td><td>5 m × 5 m, 100 × 100 cells of 0.05 m, centred on the robot, +x along heading; arrays indexed <code>[ix, iy]</code></td></tr>
 <tr><td>SDF</td><td>Metres, + in free space, obstacles <b>not</b> inflated; everything outside the window counts as obstacle (closed border)</td></tr>
+<tr><td>Window in MPPI (Stage 3)</td><td>Same 5 m window, but with an <b>open border</b>: cells outside the window count as free, as in log-MPPI_ros. The planner blocks cells with SDF ≤ r + 0.10 m</td></tr>
 <tr><td>Value</td><td>V(x, y, θ; z) in metres, robust over a 6 s horizon, no discount. V &gt; 0 = safe; labels clipped at −0.25</td></tr>
 <tr><td>Heading slice</td><td>In the ego frame the robot is at (0, 0, 0); “θ = ego heading” means the θ = 0 slice</td></tr>
 </table></div>
@@ -273,20 +335,42 @@ need a mapping into the static window. Options: (a) snapshot SDF at each tick, r
 inflated by their reachable set over a short horizon; (c) swept-volume occupancy. Candidate scenarios: pedestrians on
 straight lines and random walks crossing the route; a few moving discs added to the static forest.</p>
 
-<h2 id="s3">Stage 3 · Nominal MPPI and log-MPPI baseline <span class="pill review">planned, paused</span></h2>
-<p>The full plan is in <code>notes/stage3_plan.md</code>. Work continues on an NVIDIA machine, because PyCUDA cannot run on the Mac (Apple M3 Pro, no CUDA).</p>
+<h2 id="s3">Stage 3 · log-MPPI controller and nominal MPPI <span class="pill done">steps 1–3 done</span></h2>
+<p>Scope (reduced on 2026-11-19, <a href="notes/stage3_plan_v2.html">plan v2</a>): a log-MPPI controller that works well in our forest, as the base for the safety filter. No reproduction of the log-MPPI paper tables, no multiple trials, no MPPI-vs-log-MPPI comparison. Full details: <a href="notes/stage3_report.html"><b>Stage 3 report</b></a> and <a href="notes/global_planner_qa.html"><b>global planner and carrot</b></a>.</p>
+
+<p>Steps, status and per-step reports: see <a href="#reports">Workflow</a> above.</p>
+
+<h3>Final design</h3>
 <ul>
-  <li><b>Reproduction first:</b> port the CUDA rollout kernel and settings of <a href="https://github.com/IhabMohamed/log-MPPI_ros">log-MPPI_ros</a> to PyCUDA. Re-run the paper's Table II on the repo's Gazebo forests: <code>forest0.world</code> has 250 trees and <code>forest1.world</code> has 500, with 10 trials each for MPPI and log-MPPI. The paper reports 2 vs 0 crashes and 7 vs 1 crashes, with l<sub>av</sub> of 158.7 / 157.9 m and 76.1 / 72.6 m. One mp4 per forest × method.</li>
-  <li><b>Our forest:</b>
-    <ul>
-      <li>Nominal MPPI ignores obstacles.</li>
-      <li>The baseline is log-MPPI with the repo's 1e7 crash penalty, applied on the <b>same 5 m ego window</b> the safety filter sees.</li>
-      <li>50 Hz control, 6 s horizon, v ∈ [0, 1], ω ∈ [−1, 1].</li>
-      <li>50 saved start/goal tasks, with mp4s.</li>
-    </ul></li>
+  <li><b>Controller:</b> log-MPPI on PyCUDA. 50 Hz, 6 s horizon (300 steps), 2496 samples, Savitzky–Golay smoothing, hard clip after smoothing. Cost per step: 5·(distance to target)² + 60·(heading error to the target bearing)² + 1e7 when within r + 0.10 m of a sensed obstacle + the MPPI control cost.</li>
+  <li><b>Global route:</b> shortest path over (x, y) only (Dijkstra on 5 cm cells, clearance ≥ 0.40 m, prefers wide gaps), computed once per task on the known map. log-MPPI_ros itself has no global planner; our forest is denser and has dead ends, so aiming straight at the goal failed in all 20 early runs.</li>
+  <li><b>Carrot (MPPI target):</b> every control step, find the route point closest to the robot (searching forward only), then take the point L = 2 m further along the route. No line-of-sight check.</li>
+  <li><b>Other changes from the copied code:</b> heading aims at the target; the emergency-stop reset is off (it froze the robot next to obstacles); sensing reads a 1 cm raster of the world (43× faster). Collisions are always judged on the exact geometry.</li>
+  <li><b>Nominal MPPI:</b> same controller without the obstacle cost and without the route. This is the controller the safety filter will wrap.</li>
 </ul>
 
-<h2 id="s4">Stages 4–6 · Closed loop, experiments, animation <span class="pill todo">planned</span></h2>
+<h3>Results (5 tasks, final setup)</h3>
+<div class="tablewrap"><table>
+<tr><th>Disturbance (simulator only)</th><th>Reached goal</th><th>Collisions</th><th>Closest approach</th></tr>
+<tr><td>None</td><td>5/5</td><td>0</td><td>0.077 m</td></tr>
+<tr><td>Random (uniform in the box, redrawn every 0.5 s)</td><td>5/5</td><td>0</td><td>0.052 m</td></tr>
+<tr><td>Empirical adversarial: maximum push toward the nearest obstacle. Files are named <code>adversarial</code>. This is <b>not</b> the verified worst case from the value function.</td><td>1/5</td><td>4</td><td>—</td></tr>
+<tr><td>Nominal MPPI, no disturbance, task 0</td><td>0/1</td><td>1 (at 2.8 s)</td><td>—</td></tr>
+</table></div>
+<figure>
+  <a href="results/stage3/step3/maps.png"><img src="results/stage3/step3/maps.png" alt="Trajectories of the 5 tasks under the three disturbance settings"></a>
+  <figcaption>log-MPPI trajectories for the 5 tasks under each disturbance setting (dotted = global route, x = collision). Panel titles use the file name “adversarial” for the empirical adversarial disturbance. Videos are in the <a href="notes/stage3_report.html">Stage 3 report</a>.</figcaption>
+</figure>
+
+<h3>Findings to carry into Stage 4</h3>
+<ul>
+  <li>log-MPPI's obstacle cost is flat and does not end a rollout. Once the robot is inside the 0.10 m margin, driving through the obstacle can score better than stopping.</li>
+  <li>With the empirical adversarial disturbance, log-MPPI collides on 4 of 5 tasks. This is the gap the safety filter is meant to close; the proper test uses the worst-case disturbance from the value function.</li>
+  <li>The value network uses a closed window border (outside = obstacle); MPPI uses an open border (outside = free). Stage 4 has to handle both views of the same window.</li>
+</ul>
+
+<h2 id="s4">Stages 4–6 · Closed loop, experiments, animation <span class="pill review">Stage 4 is next</span></h2>
+<p>Not started. Available from Stage 3: the nominal MPPI and log-MPPI controllers (<code>mppi/configs.py</code>), the simulator with disturbances (<code>mppi/sim.py</code>), 5 saved tasks, and the video renderer. The VAE and value network already run on the Jetson GPU.</p>
 <ul>
   <li><b>Stage 4, filter:</b> re-sense and re-encode <i>z</i> at a sensing rate; each control tick, evaluate V and ∇V at the ego state
       (in the frame of the last window); apply the least-restrictive switch or a QP / CBF-style filter. Open choices: ε margin,
@@ -306,12 +390,42 @@ straight lines and random walks crossing the route; a few moving discs added to 
 <tr><td><code>scripts/s1_check_value_function.py</code></td><td>Random-pose SF check, figures 2–4, <code>vf_metrics.json</code></td></tr>
 <tr><td><code>scripts/s1_inspect_pose.py</code></td><td>Detailed view of one pose (figure 5)</td></tr>
 <tr><td><code>worlds/forest_seed0.json</code></td><td>Saved world (shapes, start, goal, meta)</td></tr>
-<tr><td><code>notes/stage3_plan.md</code></td><td>Stage 3 plan: repo analysis, parameters, PyCUDA port, experiments, mp4s, GPU-machine setup</td></tr>
+<tr><td><code>mppi/mppi.py</code></td><td>PyCUDA MPPI controller (from zsgMPPI; extended with log-MPPI noise, control limits, GPU weighting). Origin: <code>mppi/PROVENANCE.md</code></td></tr>
+<tr><td><code>mppi/unicycle.py</code></td><td>Unicycle model, CUDA state cost with the window obstacle cost, numpy step and rollout</td></tr>
+<tr><td><code>mppi/configs.py</code></td><td>Control and disturbance bounds, <code>LOG_MPPI</code> and <code>NOMINAL_MPPI</code> settings, <code>make_controller</code>, <code>cost_params</code></td></tr>
+<tr><td><code>mppi/route.py</code></td><td>Global route (Dijkstra) and the carrot rule</td></tr>
+<tr><td><code>mppi/sim.py</code></td><td>Closed-loop episode runner, disturbances, fast raster sensing, logging</td></tr>
+<tr><td><code>mppi/selftest.py</code></td><td>Controller tests T1–T7</td></tr>
+<tr><td><code>mppi/scout.py</code></td><td>Unchanged copy of the zsgMPPI robot model, for reference only</td></tr>
+<tr><td><code>scripts/s3_make_tasks.py</code></td><td>Creates the 5 start/goal tasks → <code>worlds/forest_seed0_tasks.json</code></td></tr>
+<tr><td><code>scripts/s3_forest_runs.py</code></td><td>Runs a controller on the tasks (<code>--disturbance</code>, <code>--lookahead</code>, <code>--los-check</code>, <code>--no-route</code>)</td></tr>
+<tr><td><code>scripts/s3_summary.py</code>, <code>s3_render_video.py</code>, <code>s3_check_raster_sensor.py</code></td><td>Maps and summary table; mp4 from a run log; check of the fast sensing</td></tr>
+<tr><td><code>results/stage3/step1/</code>, <code>step2/</code></td><td>Self-test results and figures</td></tr>
+<tr><td><code>results/stage3/step3/</code></td><td><code>runs/</code> (one JSON per run), <code>videos/</code>, <code>maps.png</code>, <code>summary.json</code>, <code>tuning/</code>; <code>logs/</code> is large and not in git</td></tr>
+<tr><td><code>notes/</code></td><td>Detailed reports, linked per step under <a href="#reports">Workflow</a></td></tr>
+<tr><td><code>external/log-MPPI_ros/</code></td><td>Reference clone of the original repo; not in git, never run</td></tr>
 <tr><td><code>results/stage1/</code></td><td>Figures, <code>forest_seed0_stats.json</code>, <code>vf_metrics.json</code> (per-pose numbers and poses)</td></tr>
 </table></div>
 
 <h2 id="log">Session log</h2>
 <div class="log">
+  <div class="e"><div class="when">2026-11-28 · stage 3 accepted and committed</div>
+    The user accepted the Stage 3 result and design (global route, 2 m carrot). Wording fixed to “empirical adversarial” in all pages. Steps 1–3b committed; the push failed because this machine has no GitHub login; videos and run logs are kept out of git.</div>
+  <div class="e"><div class="when">2026-11-28 · hub maintenance</div>
+    Hub brought up to date: status card, links to all detailed reports, Stage 3 step tracker, file index. Wording rule recorded:
+    “worst case” only for the disturbance verified from the value function. The page server was restarted on port 8767.</div>
+  <div class="e"><div class="when">2026-11-19 · stage 3 · carrot follow-up</div>
+    Checked log-MPPI_ros: it has no global planner (sparse waypoints, 12 m local costmap). At the user's request the line-of-sight check
+    was removed and the lookahead set to L = 2 m. All 15 log-MPPI runs, the maps and the videos were regenerated.
+    Report: <a href="notes/global_planner_qa.html">global planner and carrot</a>.</div>
+  <div class="e"><div class="when">2026-11-19 · stage 3 · steps 1–3</div>
+    Scope reduced to a well-working log-MPPI. Control bounds checked against the value-network checkpoint. Built the controller core,
+    the window obstacle cost and the forest runs. Straight-at-the-goal failed in all 20 early runs, so a global route with a carrot was added.
+    Report: <a href="notes/stage3_report.html">Stage 3 report</a>. Committed on 2026-11-28.</div>
+  <div class="e"><div class="when">2026-11-19 · stage 3 · setup on the Jetson</div>
+    Repo cloned on the Jetson AGX Orin. The CPU torch crashed, so a virtual environment with the CUDA torch build was created and the VAE re-tested.
+    zsgMPPI copied into <code>mppi/</code>. Committed as <code>0d3de4b</code> (not pushed).
+    Notes: <a href="notes/stage3_env_setup.html">Jetson environment setup</a>.</div>
   <div class="e"><div class="when">2026-11-19 · session 2 · stage 3 (planning)</div>
     Analysed log-MPPI_ros: kernel, cost, noise, parameters and the Table II targets. Decisions: the baseline is log-MPPI only, it uses the
     5 m ego window, and control runs at 50 Hz. The user then asked for PyCUDA on a GPU and for mp4s, so work is paused to continue on an NVIDIA machine.

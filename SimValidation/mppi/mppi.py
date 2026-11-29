@@ -28,6 +28,7 @@ import pycuda.driver as cuda
 from pycuda.compiler import SourceModule
 from pycuda.curandom import XORWOWRandomNumberGenerator
 from pycuda import gpuarray
+from pycuda.elementwise import ElementwiseKernel
 
 logger = logging.getLogger(__name__)
 
@@ -123,7 +124,15 @@ class MPPI_Controller:
         policy_args: Optional[Tuple[Callable, str, Callable[[], dict]]] = None,     # Additional policy parameters
         block_dim: Tuple[int, int, int] = (32, 1, 1),  # CUDA block dimensions for parallel execution
         lambda_: float = 1.0,              # Temperature parameter for softmax cost weighting
-        cost_range: Tuple[float, float] = (-1e13, 1e13)  # Range for cost clipping
+        cost_range: Tuple[float, float] = (-1e13, 1e13),  # Range for cost clipping
+        # --- AdaptiveSafeMPPI additions (defaults reproduce the original zsgMPPI behaviour) ---
+        noise_type: str = "normal",        # "normal": du = std_n * N(0,1);  "nln": du = std_n * LN * N(0,1) (log-MPPI)
+        nln_params: Optional[Tuple[float, float]] = None,  # (mu, sigma) of the normal underlying LN = exp(N(mu, sigma))
+        u_min: Tuple[float, float] = (-2.0, -0.5),  # hard clip of u + du, per control channel
+        u_max: Tuple[float, float] = (2.0, 0.5),
+        seed: Optional[int] = None,        # seed for the GPU random generator (None = random)
+        brake_fraction: float = 0.0        # share of samples whose linear command is scaled by a fixed factor in
+                                           # (0, 1) ("braking samples"); 0 = original behaviour
     ):
         self.cuda_context = _ensure_cuda_context()
         self.state_dim = state_dim
@@ -145,7 +154,43 @@ class MPPI_Controller:
         self.nominal_sequence = np.zeros(self.num_timesteps * state_dim, dtype=np.float32)  # 1D Nominal trajectory
 
         # Initialize random number generator for exploration noise
-        self.generator = XORWOWRandomNumberGenerator()
+        if seed is None:
+            self.generator = XORWOWRandomNumberGenerator()
+        else:
+            _seeds = np.random.RandomState(seed).randint(1, 2**31 - 1, size=1 << 16).astype(np.int32)
+            self.generator = XORWOWRandomNumberGenerator(
+                seed_getter=lambda n: gpuarray.to_gpu(_seeds[:n] if n <= _seeds.size else
+                                                      np.resize(_seeds, n)))
+
+        # Noise distribution and control bounds (AdaptiveSafeMPPI additions)
+        if noise_type not in ("normal", "nln"):
+            raise ValueError("noise_type must be 'normal' or 'nln'")
+        if noise_type == "nln" and nln_params is None:
+            raise ValueError("noise_type='nln' needs nln_params=(mu, sigma)")
+        self.noise_type = noise_type
+        self.nln_params = nln_params
+        self.u_min = np.asarray(u_min, dtype=np.float32)
+        self.u_max = np.asarray(u_max, dtype=np.float32)
+        self.brake_fraction = float(brake_fraction)
+        self.noise_override = None   # tests only: dict(normal=gpuarray[, lognormal=gpuarray]) of raw samples
+        # Scale raw samples by std_n on the GPU (no host round trip); index i -> control channel i % control_dim
+        self._scale_normal = ElementwiseKernel(
+            "float *du, const float *z, const float *std, int cdim",
+            "du[i] = std[i % cdim] * z[i]", "scale_normal")
+        self._scale_nln = ElementwiseKernel(
+            "float *du, const float *z, const float *ln, const float *std, int cdim",
+            "du[i] = std[i % cdim] * ln[i] * z[i]", "scale_nln")
+        # Path-integral weighted average on the GPU: out[m] = sum_k w[k] * seqs[k, m]
+        self._weighted_sum = SourceModule("""
+        __global__ void weighted_sum(const float* seqs, const float* w, float* out, int K, int M)
+        {
+            int m = blockIdx.x * blockDim.x + threadIdx.x;
+            if (m >= M) return;
+            float acc = 0.0f;
+            for (int k = 0; k < K; k++) acc += w[k] * seqs[k * M + m];
+            out[m] = acc;
+        }
+        """).get_function("weighted_sum")
         # Generate random control variations for trajectory sampling
         # du_d = self.generator.gen_normal(
         #     self.num_samples * self.num_timesteps * control_dim,
@@ -380,25 +425,31 @@ class MPPI_Controller:
         """
         self.lambda_ = self.param_dict["lambda_"][0]
 
-        # Generate new random 1D array of control noise for this optimization step
-        du_1D = self.generator.gen_normal(
-            self.num_samples * self.num_timesteps * self.control_dim,
-            np.float32
-        ).get()
-
-        # reshape to the 1D control noise to a 3D array
-        self.du = du_1D.reshape(self.num_samples, self.num_timesteps, self.control_dim)
-
-        # scale the control noise by the standard deviation
-        self.du[:,:,0] *= std_n[0]
-        self.du[:,:,1] *= std_n[1]
+        # Generate the control noise for this optimization step, entirely on the GPU
+        # (zsgMPPI downloaded it, scaled it on the CPU and uploaded it again).
+        n_noise = self.num_samples * self.num_timesteps * self.control_dim
+        std_nd = self.on_gpu(std_n, dtype=np.float32)           # Noise standard deviations
+        if self.noise_override is not None:
+            z_d = self.noise_override["normal"]
+        else:
+            z_d = self.generator.gen_normal(n_noise, np.float32)
+        du_d = gpuarray.empty(n_noise, dtype=np.float32)       # Control variations [K, N, control_dim]
+        if self.noise_type == "normal":
+            self._scale_normal(du_d, z_d, std_nd, np.int32(self.control_dim))
+        else:
+            # log-MPPI (Mohamed et al.): du = std_n * LN * N(0,1), LN = exp(N(mu, sigma)) as in log-MPPI_ros
+            if self.noise_override is not None:
+                ln_d = self.noise_override["lognormal"]
+            else:
+                ln_d = self.generator.gen_log_normal(n_noise, np.float32,
+                                                     float(self.nln_params[0]), float(self.nln_params[1]))
+            self._scale_nln(du_d, z_d, ln_d, std_nd, np.int32(self.control_dim))
+        self.du_d = du_d
 
         self.control_filter = self.param_dict["control_filter"]
-        
+
         # Transfer all arrays to GPU memory for parallel computation
-        std_nd = self.on_gpu(std_n, dtype=np.float32)           # Noise standard deviations
         R_d = self.on_gpu(R, dtype=np.float32)                 # Control cost matrix
-        du_d = self.on_gpu(self.du, dtype=np.float32)          # Control variations
         state_d = self.on_gpu(state)                            # Initial state
         costs_d = gpuarray.zeros(self.num_samples, dtype=np.float32)  # Cost storage for later use
         nominal_sequence_d = gpuarray.zeros(self.num_timesteps *
@@ -440,18 +491,16 @@ class MPPI_Controller:
         
         # Retrieve results from GPU memory back to CPU
         costs = costs_d.get()  # Cost for each trajectory
+        self.last_costs = costs
 
-        sampled_control_sequences = du_d.get().reshape(
-            (self.num_samples, self.num_timesteps, self.control_dim)
-        )
+        # After the kernel, du_d holds the executed (clipped) controls u + du of every sample.
+        M = self.num_timesteps * self.control_dim
         best_sample_index = int(np.argmin(costs))
         self.best_sample_index = best_sample_index
         self.best_sample_cost = float(costs[best_sample_index])
-        self.best_sample_control_sequence = sampled_control_sequences[best_sample_index].copy()
+        self.best_sample_control_sequence = du_d[best_sample_index * M:(best_sample_index + 1) * M].get().reshape(
+            (self.num_timesteps, self.control_dim))
 
-        control_variations = sampled_control_sequences.reshape(
-            (self.num_samples, self.num_timesteps * self.control_dim)).T  # Control variations used
-        
         # Retrieve the nominal state sequence (driven by the noise-free control sequence) from GPU memory back to CPU
         self.nominal_sequence = nominal_sequence_d.get().reshape((self.num_timesteps, self.state_dim))
 
@@ -462,25 +511,24 @@ class MPPI_Controller:
         # Transform costs using softmax with temperature parameter lambda
         # Lower costs get higher weights, higher costs get lower weights
         transformed_costs = np.exp(-(1.0 / self.lambda_) *
-                                   (costs - cost_baseline))
+                                   (costs.astype(np.float64) - cost_baseline))
         normalizer = np.sum(transformed_costs)  # Sum for normalization
+        self.normalizer = float(normalizer)
+        weights_k = (transformed_costs / normalizer).astype(np.float32)  # Normalize to sum to 1
+        self.sample_weights = weights_k
 
-        # Normalize costs and compute weighted control update
-        costs = transformed_costs
-        # fail = self.numerical_check(costs, control_variations)  # Check for numerical issues
-        costs /= normalizer  # Normalize to sum to 1
-        
-        # Weight control variations by their corresponding costs
-        # each control variation is multiplied by its corresponding cost of the associatedtrajectory
-        # control_variation = nominal control + noise
-        control_variations *= costs
-        
-        # Sum weighted control variations to get the control update
-        # This is the path integral update: better trajectories contribute more to the final control
-        control_update = np.sum(control_variations, axis=1).reshape((self.num_timesteps, self.control_dim))
+        # Path-integral update on the GPU: control_update = sum_k w_k * (u + du)_k
+        w_d = gpuarray.to_gpu(weights_k)
+        update_d = gpuarray.empty(M, dtype=np.float32)
+        self._weighted_sum(du_d, w_d, update_d, np.int32(self.num_samples), np.int32(M),
+                           block=(256, 1, 1), grid=((M + 255) // 256, 1))
+        control_update = update_d.get().reshape((self.num_timesteps, self.control_dim))
         
         # Smooth the resulting control sequence by Savitsky Galoy filter
         control_update = self.savitsky_galoy(control_update)
+        # The SG filter can overshoot the hard clip slightly; keep the nominal sequence (and so the executed
+        # command U[0]) inside the bounds (AdaptiveSafeMPPI addition).
+        control_update = np.clip(control_update, self.u_min, self.u_max)
 
         # Update the control sequence if the update is numerically valid
         if np.isfinite(control_update).all():
@@ -619,17 +667,17 @@ class MPPI_Controller:
         """
         rollout_kernel_template = Template("""
         __device__ inline float clamp_linear(float val) {
-            // Pure clamp for linear channel (accel or linear vel)
-            const float L_MIN = -2.0f;
-            const float L_MAX =  2.0f;
+            // Pure clamp for linear channel (accel or linear vel); bounds are constructor settings
+            const float L_MIN = {{u_min0}}f;
+            const float L_MAX = {{u_max0}}f;
             // return min(max(val, L_MIN), L_MAX) with fast intrinsics
             return fminf(fmaxf(val, L_MIN), L_MAX);
         }
 
         __device__ inline float clamp_angular(float val) {
-            // Pure clamp for angular channel (omega)
-            const float W_MIN = -0.5f;
-            const float W_MAX =  0.5f;
+            // Pure clamp for angular channel (omega); bounds are constructor settings
+            const float W_MIN = {{u_min1}}f;
+            const float W_MAX = {{u_max1}}f;
             return fminf(fmaxf(val, W_MIN), W_MAX);
         }
         
@@ -721,6 +769,14 @@ class MPPI_Controller:
                 {
                     float u_raw = u[j] + du[j];
                     float u_clamped = (j == 0) ? clamp_linear(u_raw) : clamp_angular(u_raw);
+                    {% if brake_start < num_rollouts %}
+                    // braking samples (AdaptiveSafeMPPI): the last samples scale the linear command by
+                    // alpha in (0, 1), evenly spread over those samples, for the whole horizon
+                    int idx_b = blockDim.x*bdx + tdx;
+                    if (j == 0 && idx_b >= {{brake_start}}) {
+                        u_clamped *= ((float)(idx_b - {{brake_start}}) + 0.5f) / {{brake_count}}.0f;
+                    }
+                    {% endif %}
                     du[j] = u_clamped - u[j];  // effective (constrained) variation
                 }
 
@@ -783,4 +839,8 @@ class MPPI_Controller:
             max_cost=self.cost_range[1],                    # Maximum allowed cost
             min_cost=self.cost_range[0],                    # Minimum allowed cost
             lambda_=self.lambda_,                           # Temperature parameter
-            BLOCK_DIM_X=self.block_dim[0])                 # CUDA block dimension
+            BLOCK_DIM_X=self.block_dim[0],                 # CUDA block dimension
+            u_min0="%.6f" % self.u_min[0], u_max0="%.6f" % self.u_max[0],   # hard clip bounds
+            u_min1="%.6f" % self.u_min[1], u_max1="%.6f" % self.u_max[1],
+            brake_start=self.num_samples - int(round(self.brake_fraction * self.num_samples)),
+            brake_count=max(int(round(self.brake_fraction * self.num_samples)), 1))

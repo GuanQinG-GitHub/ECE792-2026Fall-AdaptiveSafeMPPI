@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 3 Plan v2</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<button id="tt" onclick="t()">Light / dark</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 3 plan v2: one working log-MPPI controller</h1>
+<p class="sub">AdaptiveSafeMPPI · 2026-11-19 · replaces <a href="stage3_gpu_plan.html">plan v1</a> and <a href="step1_explained.html">Step 1 explained</a></p>
+
+<h2 style="margin-top:18px">Status &amp; decisions</h2>
+<div class="tw"><table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Setup: CUDA torch venv + verbatim zsgMPPI copy</td><td><span class="tag ok">committed</span> <code>0d3de4b</code>, local only, not pushed</td></tr>
+<tr><td>Scope change: no paper reproduction, just a log-MPPI controller that works well</td><td><span class="tag ok">applied in this plan</span></td></tr>
+<tr><td>Step 1: log-MPPI core</td><td><span class="tag info">waiting for your “go”</span></td></tr>
+</table></div>
+<div class="q"><b class="n">D1.</b> Approve this v2 plan and start <b>Step 1</b>? Reply <b>“go”</b>, or tell me what to change.</div>
+<div class="q"><b class="n">D2.</b> Keep the <b>nominal (goal-only) MPPI</b>? It is the controller the safety filter will correct in Stage 4, and it costs almost nothing: the same code with the obstacle cost switched off. <mark>Recommended: keep.</mark></div>
+<div class="q"><b class="n">D3.</b> Push <code>0d3de4b</code> to GitHub now, or keep it local? (still open)</div>
+
+<h2>1 · What changed from v1</h2>
+<div class="tw"><table>
+<tr><th>v1 item</th><th>v2</th><th>Why</th></tr>
+<tr><td>Reproduce the paper's Table II (2 forests × 2 methods × 10 trials = 40 runs)</td><td><span class="tag bad">dropped</span></td><td>You only need a log-MPPI controller that works well</td></tr>
+<tr><td>Plain-MPPI vs log-MPPI comparison</td><td><span class="tag bad">dropped</span></td><td>Same</td></tr>
+<tr><td>Load the paper's Gazebo forests (250 / 500 trees)</td><td><span class="tag bad">dropped</span></td><td>Only needed for the reproduction; we test in our own forest</td></tr>
+<tr><td>Many robots per GPU call (batching)</td><td><span class="tag bad">dropped</span></td><td>Only a few runs now, so no speed problem</td></tr>
+<tr><td>50 start/goal tasks in our forest</td><td><span class="tag warn">reduced</span> to <b>5 tasks</b></td><td>Enough to show it works; large batches are Stage 5</td></tr>
+<tr><td>NLN (log-MPPI) noise, unicycle model, hard clip, obstacle cost on the 5 m window, videos</td><td><span class="tag ok">kept</span></td><td>That's the controller itself</td></tr>
+</table></div>
+<p>The plan shrinks from 7 steps to <b>4</b>.</p>
+
+<h2>2 · The 4 steps</h2>
+
+<div class="card">
+<h3 style="margin-top:4px">Step 1 · log-MPPI core <span class="tag info">next</span></h3>
+<p><b>In one sentence:</b> edit your <code>mppi.py</code> so it can sample <b>log-MPPI (NLN) noise</b> and drive our <b>unicycle robot</b> (input v, ω) toward a goal, with the hard clip v ∈ [0, 1], ω ∈ [−1, 1].</p>
+<div class="tw"><table>
+<tr><th>Today (your <code>mppi.py</code>)</th><th>After Step 1</th></tr>
+<tr><td>Normal noise only</td><td>Normal <b>or NLN</b> noise, chosen by a setting</td></tr>
+<tr><td>Noise made on GPU, copied to CPU, scaled, copied back (~4 ms)</td><td>Made and scaled on the GPU. Small cleanup; helps reach 50 Hz</td></tr>
+<tr><td>Scout model (x, y, v, yaw), acceleration input</td><td><b>Unicycle</b> (x, y, θ), input (v, ω), in a new file <code>unicycle.py</code>. <code>scout.py</code> still works</td></tr>
+<tr><td>Clip limits fixed in the kernel (±2, ±0.5)</td><td>Clip limits are settings</td></tr>
+</table></div>
+<p><b>Not in Step 1:</b> obstacles, the forest, videos.</p>
+<p><b>Settings</b> (start values from the log-MPPI repo): NLN noise std (0.045, 0.047), λ = 0.169, 50 Hz, 6 s horizon, 2,496 samples, smoothing (51, 3).
+Nominal MPPI (if D2 = keep): normal noise std (0.152, 0.166), λ = 0.572.</p>
+<p><b>Tests:</b></p>
+<ol>
+<li><b>Nothing broken:</b> with normal noise and <code>scout.py</code>, the edited code gives the same control as your original (same random numbers).</li>
+<li><b>Correct noise:</b> the NLN samples have the mean/std the formula predicts.</li>
+<li><b>It drives:</b> in an empty world the robot reaches goals 20 m away in 8 directions (&lt; 0.3 m), with a path plot.</li>
+<li><b>Speed:</b> ms per control step; the goal is under 20 ms (real-time at 50 Hz). Not strictly needed in simulation.</li>
+</ol>
+</div>
+
+<div class="card">
+<h3 style="margin-top:4px">Step 2 · obstacles + simulated robot</h3>
+<p><b>In one sentence:</b> add the obstacle cost that log-MPPI uses (a 1e7 penalty when a sampled path hits an obstacle), computed on the <b>same 5 m window around the robot</b> that the safety filter sees, plus a simple simulator loop.</p>
+<ul>
+<li>Each step the robot “senses” its 5 m window (code from Stage 1), the costmap goes to the GPU, and paths whose robot disc (r = 0.25 m + 0.10 m margin) touches an obstacle get the penalty.</li>
+<li>Simulator: move the robot with the chosen (v, ω), check for real collisions against the exact world, and record the path, speed and closest distance to obstacles.</li>
+</ul>
+<p><b>Test:</b> one short run past a single obstacle; it must go around it.</p>
+</div>
+
+<div class="card">
+<h3 style="margin-top:4px">Step 3 · run in our forest + videos <span class="tag warn">review stop</span></h3>
+<ul>
+<li>5 tasks in <code>forest_seed0</code>: the original start (3, 3) → goal (47, 47) plus 4 random start/goal pairs (≥ 30 m apart, reachable).</li>
+<li><b>“Works well” means:</b> reaches every goal, <b>no collisions</b>, smooth commands, and a reasonable time (close to path length / 1 m/s).</li>
+<li>If it doesn't, I tune λ, noise std and the safety margin and report what I changed.</li>
+<li>One <b>mp4</b> per task: the forest, the robot and its trail, the 5 m window, grey sampled paths, and the chosen path.</li>
+<li>If D2 = keep: one nominal-MPPI run on the main task, to show it ignores obstacles (the case Stage 4 will fix).</li>
+</ul>
+</div>
+
+<div class="card">
+<h3 style="margin-top:4px">Step 4 · update the project hub</h3>
+<p><code>index.html</code>: fix the Mac-only paths, add the Stage 3 section (settings, results, videos) and a session log. The top-level <code>README.md</code> gets the Jetson setup.</p>
+</div>
+
+<p>After <b>each</b> step I'll show you a short report (status and decisions at the top) and ask whether to commit.</p>
+
+<h2>3 · Reference code</h2>
+<p>I'll still clone <code>log-MPPI_ros</code> into <code>SimValidation/external/</code> (not committed; it's in <code>.gitignore</code>), but <b>only to read</b> its NLN noise and cost code, so our version matches it. Nothing from it runs.</p>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main>
+<script>
+function t(){var r=document.documentElement,d=r.getAttribute('data-theme');
+var dark=d? d==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+r.setAttribute('data-theme',dark?'light':'dark');}
+</script>
+</body>
+</html>

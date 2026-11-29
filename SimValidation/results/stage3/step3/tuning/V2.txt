@@ -1,0 +1,10 @@
+log_mppi_V2_none_task0: collision  t=30.0s  path=7.4m  min clr=-0.002m  ctrl 16.2 ms  sense 1.4 ms  wall 30s
+log_mppi_V2_none_task1: collision  t=17.0s  path=1.1m  min clr=-0.007m  ctrl 16.2 ms  sense 1.4 ms  wall 17s
+log_mppi_V2_none_task2: collision  t=16.5s  path=2.5m  min clr=-0.001m  ctrl 16.1 ms  sense 1.5 ms  wall 16s
+log_mppi_V2_none_task3: collision  t=16.8s  path=4.7m  min clr=-0.005m  ctrl 14.1 ms  sense 1.4 ms  wall 15s
+log_mppi_V2_none_task4: collision  t=24.3s  path=3.3m  min clr=-0.005m  ctrl 11.5 ms  sense 1.4 ms  wall 19s
+/home/indro/Xinlei/AdaptiveSafeMPPI/SimValidation/mppi/mppi.py:306: UserWarning: The CUDA compiler succeeded, but said the following:
+kernel.cu(102): warning: variable "std_n" was set but never used
+
+
+  SourceModule(rollout_kernel)
