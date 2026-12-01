@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Step 2 Report</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 2 report: LRSF in the closed loop</h1>
+<p class="sub">Finished 2026-11-29 17:44 · plan: <a href="stage4_plan.html#step2">Stage 4 plan, Step 2</a> · rules: collision at true SDF ≤ 0.25 m, LRSF applies the safe control when V ≤ +0.005 m</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">done</span> Step 2. LRSF is in the control loop and was tested on one obstacle and in open space.</p>
+<ul>
+<li><span class="tag bad">problem</span> <b>With the agreed threshold (+0.005 m), the nominal MPPI + LRSF collides under the worst-case disturbance</b> on a single obstacle, by 1 mm (Table 2, Figure 1, section 3).</li>
+<li><b>Cause: the filter acts one step too late.</b> At 0.94 m/s head-on, V falls by up to 0.043 m in a single 20 ms step, so it jumps from +0.025 m to −0.010 m without ever being seen between 0 and +0.005 m. The value function itself was right: it showed −0.010 m at the moment LRSF switched, and the safe control ended 0.001 m inside the level.</li>
+<li><b>Extra variant, not the agreed setting:</b> with a threshold of +0.05 m, larger than the one-step change of V, all six filtered runs are collision-free (Table 4, Figure 2).</li>
+<li><b>Open space:</b> LRSF never intervenes (Figure 3).</li>
+<li><b>Time per step:</b> about 22 ms with the nominal MPPI and 26 ms with log-MPPI (Table 5). No budget was enforced.</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> Nothing from Stage 4 is committed, as you asked.</p>
+</div>
+<div class="q"><b class="n">T1. What should the LRSF threshold rule be?</b>
+<ul>
+<li>(a) Keep V ≤ +0.005 m. It is not safe at 50 Hz and 1 m/s (shown here).</li>
+<li>(b) Raise ε above the one-step change of V, e.g. +0.05 m. Simple; makes the filter act about 5 cm earlier everywhere.</li>
+<li>(c) <mark>Keep a small ε but test one step ahead</mark>: apply the controller's command only if V + ∇V·f(u<sub>nom</sub>, d*)·Δt &gt; ε. This is the usual discrete-time form of a least-restrictive filter and costs nothing extra, since ∇V is already computed. My recommendation.</li>
+</ul>
+Step 3 is running with (a) as the main setting and (b) as a labelled extra, so you will have both for the forest.</div>
+
+<h2>1 · What was tested</h2>
+<p>One disc of radius 0.5 m at (6, 0) between the start (0, 0, heading +x) and the goal (12, 0). No global route. Three controllers: a constant command that drives straight at full speed, the nominal MPPI (no obstacle cost), and log-MPPI. LRSF: u = controller's command if V &gt; ε, else u_safe. V, ∇V, u_safe and d* all come from the window re-sensed at every step. Each run lasts at most 40 s.</p>
+
+<h2 id="main">2 · Results with the agreed threshold, ε = +0.005 m</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> One obstacle, LRSF threshold +0.005 m</p>
+<div class="tw"><table><tr><th>Controller</th><th>Filter</th><th>Disturbance</th><th>Outcome</th><th>Smallest true SDF − 0.25 m</th><th>Smallest V m</th><th>LRSF on</th><th>Switches</th><th>First LRSF action</th><th>Distance to contact then</th></tr><tr><td>Constant command (v = 1, ω = 0)</td><td>none</td><td>none</td><td><span class='tag bad'>collision</span> at 5.3 s</td><td>-0.010</td><td>-0.184</td><td>0.0 %</td><td>0</td><td>—</td><td>—</td></tr><tr><td>Constant command (v = 1, ω = 0)</td><td>LRSF</td><td>none</td><td><span class='tag warn'>no collision, goal not reached</span> at 40.0 s</td><td>+0.080</td><td>-0.029</td><td>2.9 %</td><td>20</td><td>5.04 s</td><td>0.210 m</td></tr><tr><td>Constant command (v = 1, ω = 0)</td><td>LRSF</td><td>worst case d*</td><td><span class='tag warn'>no collision, goal not reached</span> at 40.0 s</td><td>+0.041</td><td>-0.020</td><td>2.8 %</td><td>8</td><td>4.66 s</td><td>0.231 m</td></tr><tr><td>Nominal MPPI (ignores obstacles)</td><td>none</td><td>none</td><td><span class='tag bad'>collision</span> at 5.8 s</td><td>-0.010</td><td>-0.189</td><td>0.0 %</td><td>0</td><td>—</td><td>—</td></tr><tr><td>Nominal MPPI (ignores obstacles)</td><td>LRSF</td><td>none</td><td><span class='tag ok'>goal</span> at 16.4 s</td><td>+0.077</td><td>-0.015</td><td>8.5 %</td><td>38</td><td>5.54 s</td><td>0.228 m</td></tr><tr><td>Nominal MPPI (ignores obstacles)</td><td>LRSF</td><td>worst case d*</td><td><span class='tag bad'>collision</span> at 6.7 s</td><td>-0.001</td><td>-0.071</td><td>25.2 %</td><td>1</td><td>4.98 s</td><td>0.215 m</td></tr><tr><td>log-MPPI</td><td>none</td><td>worst case d*</td><td><span class='tag ok'>goal</span> at 13.0 s</td><td>+0.041</td><td>-0.031</td><td>0.0 %</td><td>0</td><td>—</td><td>—</td></tr><tr><td>log-MPPI</td><td>LRSF</td><td>none</td><td><span class='tag ok'>goal</span> at 14.1 s</td><td>+0.131</td><td>+0.063</td><td>0.0 %</td><td>0</td><td>—</td><td>—</td></tr><tr><td>log-MPPI</td><td>LRSF</td><td>worst case d*</td><td><span class='tag ok'>goal</span> at 13.5 s</td><td>+0.064</td><td>-0.004</td><td>2.8 %</td><td>4</td><td>5.34 s</td><td>0.106 m</td></tr></table></div>
+<ul>
+<li><b>Without the filter</b> the constant command and the nominal MPPI drive into the disc (rows 1 and 4).</li>
+<li><b>Constant command + LRSF:</b> no collision in either case. The filter turns the robot aside, the constant command then drives it away in a straight line, and it never reaches the goal. That is expected: the command has no goal.</li>
+<li><b>Nominal MPPI + LRSF, no disturbance:</b> reaches the goal. LRSF is on for 8.5 % of the steps with 38 switches: the controller keeps steering back toward the goal behind the disc and the filter keeps turning it away.</li>
+<li><b>Nominal MPPI + LRSF, worst case d*: collision at 6.7 s.</b> See section 3.</li>
+<li><b>log-MPPI + LRSF:</b> reaches the goal in both cases. Without disturbance the filter never acts (smallest V +0.063 m). Under d* it acts for 2.8 % of the steps.</li>
+</ul>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step2/one_obstacle.png"><img class="fig" src="../results/stage4/step2/one_obstacle.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> One obstacle, LRSF threshold +0.005 m, one run per row. Left: path (blue = controller’s command applied, green = LRSF applied the safe control), disc (grey) and the true SDF = 0.25 m level (magenta dashed). Middle: V at the robot (purple) and true SDF − 0.25 m (magenta), green shading = LRSF on. Right: v and ω from the controller and as applied.</figcaption></figure>
+
+<h2 id="why">3 · Why the nominal MPPI + LRSF collides under d*</h2>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> The run step by step (nominal MPPI + LRSF, worst case d*)</p>
+<div class="tw"><table>
+<tr><th>Time</th><th>V at the robot</th><th>True SDF − 0.25 m</th><th>LRSF</th><th>Applied (v, ω)</th><th>What happens</th></tr>
+<tr><td>4.92 s</td><td>+0.066 m</td><td>+0.257 m</td><td>off</td><td>(0.93, −0.01)</td><td>Driving head-on at the disc</td></tr>
+<tr><td>4.94 s</td><td>+0.031 m</td><td>+0.236 m</td><td>off</td><td>(0.95, −0.04)</td><td>V fell 3.5 cm in one step</td></tr>
+<tr><td>4.96 s</td><td>+0.025 m</td><td>+0.215 m</td><td>off</td><td>(0.94, −0.03)</td><td>Still above +0.005 m, so the controller's command is applied</td></tr>
+<tr><td><b>4.98 s</b></td><td><b>−0.010 m</b></td><td>+0.213 m</td><td><b>on</b></td><td>(0, −1)</td><td>V has jumped past the threshold and past 0. LRSF switches now, 0.21 m from contact</td></tr>
+<tr><td>5.0–6.5 s</td><td>−0.04 to −0.07 m</td><td>falls from +0.21 to +0.02 m</td><td>on</td><td>(0, −1)</td><td>Safe control = stop and turn. d* pushes the stopped robot toward the disc at about 0.13 m/s</td></tr>
+<tr><td>6.64 s</td><td>−0.045 m</td><td><b>−0.001 m</b></td><td>on</td><td>(1, −1)</td><td>The robot has turned far enough to drive away, but its centre has just reached the 0.25 m level</td></tr>
+</table></div>
+<ul>
+<li><b>The value function was right.</b> At the switch it read −0.010 m: “even the best control ends about 1 cm inside”. The run ended 0.1 cm inside.</li>
+<li><b>The switch came too late.</b> V has to be seen at or just above the boundary for LRSF to work. Here it changed by 3.5 cm between two consecutive steps, seven times the +0.005 m threshold. Over all runs of this test the largest one-step drop of V is between 0.028 and 0.043 m.</li>
+<li><b>The boundary is far from the obstacle for a head-on approach:</b> 0.21 m. A robot that can only stop and turn needs about 1.7 s to face away, and d* moves it about 0.2 m in that time. This is the correct behaviour of V, and it is why a late switch cannot be recovered.</li>
+<li><b>Why log-MPPI + LRSF survives:</b> log-MPPI already steers around the disc, so it meets the boundary sideways, where V changes slowly, and the first LRSF action comes 0.106 m from contact.</li>
+</ul>
+
+<h2 id="extra">4 · Extra variant: threshold +0.05 m (not the agreed setting)</h2>
+<p>I added this to check the explanation: a threshold larger than the one-step change of V should remove the late switch.</p>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> One obstacle, LRSF threshold +0.05 m (extra variant)</p>
+<div class="tw"><table><tr><th>Controller</th><th>Filter</th><th>Disturbance</th><th>Outcome</th><th>Smallest true SDF − 0.25 m</th><th>Smallest V m</th><th>LRSF on</th><th>Switches</th><th>First LRSF action</th><th>Distance to contact then</th></tr><tr><td>Constant command (v = 1, ω = 0)</td><td>LRSF</td><td>none</td><td><span class='tag warn'>no collision, goal not reached</span> at 40.0 s</td><td>+0.129</td><td>+0.020</td><td>2.9 %</td><td>24</td><td>4.98 s</td><td>0.270 m</td></tr><tr><td>Constant command (v = 1, ω = 0)</td><td>LRSF</td><td>worst case d*</td><td><span class='tag warn'>no collision, goal not reached</span> at 40.0 s</td><td>+0.092</td><td>+0.021</td><td>2.8 %</td><td>8</td><td>4.62 s</td><td>0.271 m</td></tr><tr><td>Nominal MPPI (ignores obstacles)</td><td>LRSF</td><td>none</td><td><span class='tag ok'>goal</span> at 16.8 s</td><td>+0.126</td><td>+0.014</td><td>9.8 %</td><td>36</td><td>5.48 s</td><td>0.257 m</td></tr><tr><td>Nominal MPPI (ignores obstacles)</td><td>LRSF</td><td>worst case d*</td><td><span class='tag ok'>goal</span> at 15.9 s</td><td>+0.041</td><td>-0.039</td><td>12.5 %</td><td>2</td><td>4.90 s</td><td>0.258 m</td></tr><tr><td>log-MPPI</td><td>LRSF</td><td>none</td><td><span class='tag ok'>goal</span> at 14.1 s</td><td>+0.133</td><td>+0.063</td><td>0.0 %</td><td>0</td><td>—</td><td>—</td></tr><tr><td>log-MPPI</td><td>LRSF</td><td>worst case d*</td><td><span class='tag ok'>goal</span> at 13.6 s</td><td>+0.094</td><td>+0.020</td><td>3.2 %</td><td>2</td><td>5.30 s</td><td>0.141 m</td></tr></table></div>
+<p>All six runs are collision-free. The nominal MPPI + LRSF under d* now reaches the goal with a smallest true SDF − 0.25 m of +0.041 m; LRSF first acts 0.258 m from contact, against 0.215 m before. The cost is small on this test: LRSF is on for 9.8 % instead of 8.5 % of the steps without disturbance.</p>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step2/one_obstacle_eps05.png"><img class="fig" src="../results/stage4/step2/one_obstacle_eps05.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> One obstacle, extra variant with LRSF threshold +0.05 m. Same layout as Figure 1.</figcaption></figure>
+
+<h2 id="open">5 · Open space</h2>
+<p>Empty world, same start and goal. V at the robot is +1.59 m throughout (the distance to the closed window border, less the margin the value function keeps). LRSF never acts, with or without d*, with either threshold.</p>
+<figure id="fig3" style="margin:14px 0"><a href="../results/stage4/step2/open_space.png"><img class="fig" src="../results/stage4/step2/open_space.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 3.</b> Open space. Same layout as Figure 1. LRSF is never on.</figcaption></figure>
+
+<h2 id="timing">6 · Time per control step (no budget enforced)</h2>
+<p id="tab4" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> Median time of each piece, in ms</p>
+<div class="tw"><table>
+<tr><th>Run</th><th>Sensing</th><th>Controller</th><th>SDF + VAE encode</th><th>V and ∇V</th><th>Total</th></tr>
+<tr><td>Constant command + LRSF</td><td>0.7</td><td>0.1</td><td>6.7</td><td>4.3</td><td><b>11.9</b></td></tr>
+<tr><td>Nominal MPPI + LRSF</td><td>0.8</td><td>9.1</td><td>7.5</td><td>4.7</td><td><b>22.0</b></td></tr>
+<tr><td>log-MPPI + LRSF</td><td>1.8</td><td>11.8</td><td>7.4</td><td>4.9</td><td><b>25.9</b></td></tr>
+</table></div>
+<p>The filter decision itself takes microseconds. The nominal MPPI is about 3 ms faster per step than log-MPPI because it has no obstacle cost and no obstacle grid to upload. Both totals are above the 20 ms of a 50 Hz loop; as agreed this is only recorded here.</p>
+
+<h2>7 · Files and how to re-run</h2>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+$PY scripts/s4_step2_one_obstacle.py run     # 19 runs -> results/stage4/step2/runs.json, logs.pkl
+$PY scripts/s4_step2_one_obstacle.py plot    # Figures 1-3</pre>
+<p>Code: <code>safety/lrsf.py</code> (LRSF), <code>safety/value_fn.py</code> (V, ∇V, u_safe, d*), <code>mppi/sim.py</code> (filter in the loop, per-piece timing).</p>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

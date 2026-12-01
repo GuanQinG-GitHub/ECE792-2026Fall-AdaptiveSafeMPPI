@@ -1,0 +1,65 @@
+=== gap 06 12:56
+log_mppi_none_task0: goal  t=75.0s  min clr=+0.099m  V_min=+0.004  V<=0 0.0%  filter on 0.0%  ms: sense 2.1 mppi 13.0 enc 7.7 V 4.8  branches 0  wall 152s
+log_mppi_none_task1: goal  t=40.6s  min clr=+0.102m  V_min=+0.008  V<=0 0.0%  filter on 0.0%  ms: sense 2.1 mppi 12.7 enc 7.6 V 7.2  branches 0  wall 87s
+log_mppi_none_task2: goal  t=50.4s  min clr=+0.109m  V_min=-0.007  V<=0 0.1%  filter on 0.0%  ms: sense 2.2 mppi 12.7 enc 7.6 V 5.0  branches 0  wall 103s
+log_mppi_worst_case_task0: goal  t=78.4s  min clr=+0.000m  V_min=-0.042  V<=0 1.8%  filter on 0.0%  ms: sense 2.0 mppi 12.3 enc 7.6 V 7.1  branches 0  wall 164s
+log_mppi_worst_case_task1: goal  t=41.1s  min clr=+0.003m  V_min=-0.059  V<=0 3.6%  filter on 0.0%  ms: sense 2.1 mppi 12.7 enc 7.6 V 4.8  branches 0  wall 83s
+log_mppi_worst_case_task2: goal  t=56.6s  min clr=+0.019m  V_min=-0.043  V<=0 2.2%  filter on 0.0%  ms: sense 2.2 mppi 12.4 enc 7.5 V 4.6  branches 0  wall 111s
+nominal_lrsf_m_worst_case_task0: goal  t=130.1s  min clr=+0.107m  V_min=-0.009  V<=0 0.1%  filter on 22.4%  ms: sense 0.8 mppi 8.2 enc 16.4 V 4.7  branches 0  wall 274s
+nominal_lrsf_m_worst_case_task1: goal  t=51.7s  min clr=+0.126m  V_min=+0.013  V<=0 0.0%  filter on 14.4%  ms: sense 0.8 mppi 7.7 enc 16.4 V 4.7  branches 0  wall 109s
+nominal_lrsf_m_worst_case_task2: timeout  t=135.3s  min clr=+0.075m  V_min=-0.028  V<=0 0.7%  filter on 41.2%  ms: sense 0.9 mppi 8.1 enc 16.4 V 4.8  branches 0  wall 286s
+log_mppi_lrsf_m_worst_case_task0: goal  t=115.5s  min clr=+0.108m  V_min=-0.033  V<=0 0.5%  filter on 20.9%  ms: sense 2.0 mppi 11.9 enc 16.5 V 5.4  branches 0  wall 286s
+log_mppi_lrsf_m_worst_case_task1: goal  t=47.6s  min clr=+0.122m  V_min=-0.004  V<=0 0.0%  filter on 14.9%  ms: sense 2.0 mppi 11.9 enc 16.5 V 5.4  branches 0  wall 117s
+log_mppi_lrsf_m_worst_case_task2: timeout  t=135.3s  min clr=+0.085m  V_min=-0.055  V<=0 1.9%  filter on 40.5%  ms: sense 2.2 mppi 11.8 enc 16.5 V 5.2  branches 0  wall 328s
+=== gap 05 13:32
+log_mppi_none_task0: goal  t=75.7s  min clr=+0.092m  V_min=+0.024  V<=0 0.0%  filter on 0.0%  ms: sense 2.1 mppi 12.8 enc 7.6 V 4.9  branches 0  wall 156s
+log_mppi_none_task1: goal  t=40.5s  min clr=+0.093m  V_min=+0.026  V<=0 0.0%  filter on 0.0%  ms: sense 2.1 mppi 12.6 enc 7.6 V 4.9  branches 0  wall 83s
+log_mppi_none_task2: goal  t=46.8s  min clr=+0.102m  V_min=+0.031  V<=0 0.0%  filter on 0.0%  ms: sense 2.2 mppi 12.7 enc 7.6 V 6.8  branches 0  wall 99s
+log_mppi_worst_case_task0: collision  t=9.0s  min clr=-0.001m  V_min=-0.008  V<=0 1.1%  filter on 0.0%  ms: sense 2.0 mppi 12.6 enc 7.5 V 4.5  branches 0  wall 18s
+log_mppi_worst_case_task1: collision  t=12.2s  min clr=-0.000m  V_min=-0.034  V<=0 1.8%  filter on 0.0%  ms: sense 2.0 mppi 12.4 enc 7.5 V 4.5  branches 0  wall 24s
+log_mppi_worst_case_task2: goal  t=51.2s  min clr=+0.003m  V_min=-0.061  V<=0 3.4%  filter on 0.0%  ms: sense 2.0 mppi 12.4 enc 7.6 V 4.7  branches 0  wall 103s
+nominal_lrsf_m_worst_case_task0: goal  t=134.4s  min clr=+0.115m  V_min=-0.021  V<=0 0.1%  filter on 22.9%  ms: sense 0.8 mppi 8.2 enc 16.3 V 4.8  branches 0  wall 292s
+nominal_lrsf_m_worst_case_task1: goal  t=49.9s  min clr=+0.115m  V_min=-0.001  V<=0 0.0%  filter on 12.3%  ms: sense 0.8 mppi 7.6 enc 16.3 V 4.7  branches 0  wall 103s
+nominal_lrsf_m_worst_case_task2: goal  t=99.2s  min clr=+0.122m  V_min=-0.036  V<=0 0.3%  filter on 28.7%  ms: sense 0.9 mppi 8.4 enc 16.5 V 4.8  branches 0  wall 212s
+log_mppi_lrsf_m_worst_case_task0: goal  t=121.7s  min clr=+0.117m  V_min=-0.025  V<=0 0.2%  filter on 22.0%  ms: sense 2.1 mppi 12.0 enc 16.5 V 4.9  branches 0  wall 293s
+log_mppi_lrsf_m_worst_case_task1: goal  t=45.4s  min clr=+0.115m  V_min=-0.004  V<=0 0.1%  filter on 12.7%  ms: sense 2.0 mppi 11.6 enc 16.4 V 5.3  branches 0  wall 110s
+log_mppi_lrsf_m_worst_case_task2: goal  t=89.8s  min clr=+0.127m  V_min=-0.035  V<=0 0.4%  filter on 27.0%  ms: sense 2.2 mppi 12.0 enc 16.6 V 4.9  branches 0  wall 216s
+=== gap 04 14:01
+log_mppi_none_task0: goal  t=75.7s  min clr=+0.097m  V_min=-0.078  V<=0 0.7%  filter on 0.0%  ms: sense 2.1 mppi 12.8 enc 7.7 V 4.7  branches 0  wall 154s
+log_mppi_none_task1: goal  t=38.2s  min clr=+0.104m  V_min=-0.083  V<=0 1.2%  filter on 0.0%  ms: sense 2.2 mppi 12.9 enc 7.7 V 4.8  branches 0  wall 79s
+log_mppi_none_task2: goal  t=48.5s  min clr=+0.097m  V_min=-0.022  V<=0 0.3%  filter on 0.0%  ms: sense 2.2 mppi 13.2 enc 7.8 V 4.6  branches 0  wall 98s
+log_mppi_worst_case_task0: collision  t=30.0s  min clr=-0.002m  V_min=-0.092  V<=0 3.7%  filter on 0.0%  ms: sense 2.1 mppi 12.7 enc 7.7 V 4.9  branches 0  wall 60s
+log_mppi_worst_case_task1: goal  t=39.0s  min clr=+0.016m  V_min=-0.102  V<=0 1.3%  filter on 0.0%  ms: sense 2.1 mppi 12.7 enc 7.6 V 4.7  branches 0  wall 78s
+log_mppi_worst_case_task2: goal  t=51.1s  min clr=+0.006m  V_min=-0.083  V<=0 2.1%  filter on 0.0%  ms: sense 2.1 mppi 12.6 enc 7.7 V 5.0  branches 0  wall 107s
+nominal_lrsf_m_worst_case_task0: goal  t=138.2s  min clr=+0.042m  V_min=-0.016  V<=0 0.6%  filter on 29.5%  ms: sense 0.8 mppi 8.2 enc 16.4 V 4.8  branches 0  wall 297s
+nominal_lrsf_m_worst_case_task1: goal  t=81.4s  min clr=+0.052m  V_min=-0.029  V<=0 1.2%  filter on 36.8%  ms: sense 0.8 mppi 8.3 enc 16.4 V 4.9  branches 0  wall 177s
+nominal_lrsf_m_worst_case_task2: goal  t=87.4s  min clr=+0.055m  V_min=-0.015  V<=0 0.6%  filter on 31.9%  ms: sense 0.9 mppi 8.1 enc 16.5 V 4.8  branches 0  wall 187s
+log_mppi_lrsf_m_worst_case_task0: goal  t=126.5s  min clr=+0.064m  V_min=-0.013  V<=0 0.3%  filter on 26.2%  ms: sense 2.1 mppi 12.1 enc 16.6 V 4.8  branches 0  wall 305s
+log_mppi_lrsf_m_worst_case_task1: goal  t=73.1s  min clr=+0.071m  V_min=-0.012  V<=0 0.4%  filter on 33.2%  ms: sense 2.1 mppi 12.0 enc 16.6 V 5.4  branches 0  wall 181s
+log_mppi_lrsf_m_worst_case_task2: goal  t=78.8s  min clr=+0.068m  V_min=-0.013  V<=0 0.2%  filter on 29.1%  ms: sense 2.2 mppi 12.2 enc 16.7 V 4.9  branches 0  wall 190s
+=== gap 03 14:34
+log_mppi_none_task0: goal  t=80.8s  min clr=+0.083m  V_min=-0.011  V<=0 0.3%  filter on 0.0%  ms: sense 2.1 mppi 12.8 enc 7.7 V 4.7  branches 0  wall 164s
+log_mppi_none_task1: goal  t=42.2s  min clr=+0.096m  V_min=-0.008  V<=0 0.5%  filter on 0.0%  ms: sense 2.2 mppi 13.0 enc 7.8 V 4.8  branches 0  wall 86s
+log_mppi_none_task2: goal  t=51.8s  min clr=+0.085m  V_min=+0.019  V<=0 0.0%  filter on 0.0%  ms: sense 2.2 mppi 13.3 enc 7.8 V 4.7  branches 0  wall 106s
+log_mppi_worst_case_task0: goal  t=85.5s  min clr=+0.002m  V_min=-0.048  V<=0 4.0%  filter on 0.0%  ms: sense 2.1 mppi 12.5 enc 7.6 V 4.7  branches 0  wall 171s
+log_mppi_worst_case_task1: goal  t=43.7s  min clr=+0.003m  V_min=-0.043  V<=0 5.5%  filter on 0.0%  ms: sense 2.1 mppi 12.8 enc 7.7 V 4.9  branches 0  wall 90s
+log_mppi_worst_case_task2: collision  t=40.7s  min clr=-0.003m  V_min=-0.025  V<=0 2.2%  filter on 0.0%  ms: sense 2.2 mppi 13.0 enc 7.8 V 4.7  branches 0  wall 82s
+nominal_lrsf_m_worst_case_task0: timeout  t=196.7s  min clr=+0.102m  V_min=-0.027  V<=0 0.4%  filter on 52.0%  ms: sense 0.9 mppi 8.2 enc 16.4 V 4.7  branches 0  wall 415s
+nominal_lrsf_m_worst_case_task1: timeout  t=107.8s  min clr=+0.073m  V_min=-0.060  V<=0 1.9%  filter on 61.5%  ms: sense 0.9 mppi 8.3 enc 16.5 V 5.1  branches 0  wall 237s
+nominal_lrsf_m_worst_case_task2: goal  t=77.0s  min clr=+0.117m  V_min=-0.028  V<=0 0.2%  filter on 24.0%  ms: sense 0.9 mppi 7.7 enc 16.4 V 6.8  branches 0  wall 170s
+log_mppi_lrsf_m_worst_case_task0: timeout  t=196.7s  min clr=+0.075m  V_min=-0.048  V<=0 0.6%  filter on 47.1%  ms: sense 2.1 mppi 11.7 enc 16.5 V 5.1  branches 0  wall 477s
+log_mppi_lrsf_m_worst_case_task1: timeout  t=107.8s  min clr=+0.092m  V_min=-0.099  V<=0 2.9%  filter on 59.0%  ms: sense 2.2 mppi 11.8 enc 16.6 V 5.0  branches 0  wall 260s
+log_mppi_lrsf_m_worst_case_task2: goal  t=64.4s  min clr=+0.114m  V_min=-0.017  V<=0 0.2%  filter on 22.6%  ms: sense 2.2 mppi 11.9 enc 16.8 V 5.1  branches 0  wall 158s
+=== gap 02 15:15
+log_mppi_none_task0: goal  t=80.8s  min clr=+0.086m  V_min=-0.068  V<=0 2.2%  filter on 0.0%  ms: sense 2.1 mppi 12.3 enc 7.6 V 4.6  branches 0  wall 159s
+log_mppi_none_task1: goal  t=42.9s  min clr=+0.090m  V_min=-0.014  V<=0 0.6%  filter on 0.0%  ms: sense 2.1 mppi 12.7 enc 7.6 V 4.6  branches 0  wall 85s
+log_mppi_none_task2: goal  t=40.4s  min clr=+0.086m  V_min=-0.024  V<=0 1.3%  filter on 0.0%  ms: sense 2.2 mppi 12.7 enc 7.7 V 4.6  branches 0  wall 80s
+log_mppi_worst_case_task0: collision  t=67.1s  min clr=-0.003m  V_min=-0.104  V<=0 6.4%  filter on 0.0%  ms: sense 2.1 mppi 12.9 enc 7.7 V 5.0  branches 0  wall 142s
+log_mppi_worst_case_task1: collision  t=13.2s  min clr=-0.000m  V_min=-0.019  V<=0 1.1%  filter on 0.0%  ms: sense 2.2 mppi 13.4 enc 7.8 V 4.8  branches 0  wall 27s
+log_mppi_worst_case_task2: collision  t=38.4s  min clr=-0.000m  V_min=-0.091  V<=0 3.6%  filter on 0.0%  ms: sense 2.2 mppi 13.2 enc 7.8 V 4.7  branches 0  wall 79s
+nominal_lrsf_m_worst_case_task0: timeout  t=196.7s  min clr=+0.079m  V_min=-0.055  V<=0 1.0%  filter on 48.2%  ms: sense 0.8 mppi 8.2 enc 16.3 V 4.9  branches 0  wall 430s
+nominal_lrsf_m_worst_case_task1: timeout  t=107.8s  min clr=+0.041m  V_min=-0.155  V<=0 9.9%  filter on 66.4%  ms: sense 0.8 mppi 7.9 enc 16.5 V 4.8  branches 0  wall 231s
+nominal_lrsf_m_worst_case_task2: timeout  t=106.0s  min clr=+0.095m  V_min=-0.021  V<=0 0.7%  filter on 60.0%  ms: sense 0.9 mppi 8.5 enc 16.6 V 4.7  branches 0  wall 227s
+log_mppi_lrsf_m_worst_case_task0: timeout  t=196.7s  min clr=+0.092m  V_min=-0.048  V<=0 0.3%  filter on 45.6%  ms: sense 2.1 mppi 11.9 enc 16.5 V 4.8  branches 0  wall 470s
+log_mppi_lrsf_m_worst_case_task1: timeout  t=107.8s  min clr=+0.114m  V_min=-0.058  V<=0 1.8%  filter on 62.2%  ms: sense 2.2 mppi 12.0 enc 16.6 V 4.8  branches 0  wall 259s
+log_mppi_lrsf_m_worst_case_task2: timeout  t=106.0s  min clr=+0.078m  V_min=-0.066  V<=0 2.3%  filter on 54.8%  ms: sense 2.2 mppi 11.9 enc 16.6 V 4.8  branches 0  wall 254s

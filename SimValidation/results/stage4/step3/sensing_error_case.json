@@ -1,0 +1,31 @@
+{
+ "pose": [
+  48.56961962842769,
+  43.399254309575284,
+  1.634894212960591
+ ],
+ "run": "nominal_lrsf_none_task1",
+ "cell_xy": [
+  -1.9249999999999998,
+  -1.825
+ ],
+ "true_sdf": 0.11242447793483734,
+ "sensed_sdf": 0.5249999761581421,
+ "decoded_sdf": 0.44817447662353516,
+ "nearest_shape_index": 328,
+ "nearest_shape_kind": "Circle",
+ "dist_cell_to_shape": 0.11242447660661181,
+ "shape_area_m2": 1.5977750000000002,
+ "shape_extent_x": [
+  -2.5,
+  -1.2
+ ],
+ "shape_extent_y": [
+  -1.71,
+  -0.23999999999999977
+ ],
+ "n_cell_centres_inside": 636,
+ "n_occupied_cells_sensed_near": 0,
+ "shape_max_inside_depth_m": 0.733705142553098,
+ "shape_narrow_width_m": 1.467410285106196
+}

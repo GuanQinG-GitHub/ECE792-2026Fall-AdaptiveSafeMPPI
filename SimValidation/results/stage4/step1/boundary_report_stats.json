@@ -1,0 +1,57 @@
+{
+ "spread": {
+  "log_mppi|none": {
+   "n": 15,
+   "collisions": 1,
+   "V1_below_0": 6,
+   "dV1_mm": -1.2094751000404358,
+   "t_col": [
+    2.7600000000000002
+   ]
+  },
+  "log_mppi|worst_case": {
+   "n": 15,
+   "collisions": 3,
+   "V1_below_0": 8,
+   "dV1_mm": -4.722416400909424,
+   "t_col": [
+    0.38,
+    3.06,
+    1.44
+   ]
+  },
+  "u_safe|worst_case": {
+   "n": 15,
+   "collisions": 0,
+   "V1_below_0": 3,
+   "dV1_mm": 1.9451230764389038,
+   "t_col": []
+  }
+ },
+ "last": {
+  "log_mppi|none": {
+   "n": 5,
+   "collisions": 0,
+   "t_median": null,
+   "t_col": []
+  },
+  "log_mppi|worst_case": {
+   "n": 5,
+   "collisions": 5,
+   "t_median": 0.32,
+   "t_col": [
+    0.38,
+    0.32,
+    0.28,
+    0.18,
+    1.16
+   ]
+  },
+  "u_safe|worst_case": {
+   "n": 5,
+   "collisions": 0,
+   "t_median": null,
+   "t_col": []
+  }
+ }
+}

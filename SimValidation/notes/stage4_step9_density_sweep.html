@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Density Sweep</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 9: density sweep toward denser forests</h1>
+<p class="sub">Finished 2026-12-01 16:00 · plan: <a href="stage4_step9_plan.html">Step 9 plan</a> · follows the <a href="stage4_report.html">Stage 4 final report</a> · margins unchanged (thickening read online, threshold 0.08 m)</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<ul>
+<li><span class="tag ok">safety</span> <b>No filtered run collides at any density:</b> 30 of 30 new filtered runs under d* (5 levels × 3 tasks × 2 controllers), down to a 0.2 m gap. log-MPPI alone under d* collides on 7 of the 15 new runs, and on 3 of 3 at 0.2 m (<a href="#tab1">Table 1</a>).</li>
+<li><span class="tag warn">progress</span> <b>The filtered controllers arrive down to a 0.4 m gap and stop arriving below it:</b> 3 of 3 at 0.5 and 0.4 m, 1 of 3 at 0.3 m, 0 of 3 at 0.2 m, the same for both controllers. The share of steps with the filter on rises from about 12 % at 0.75 m to about 54–58 % at 0.2 m (<a href="#fig1">Figure 1</a>).</li>
+<li><b>The one “not arrived” at 0.6 m is not a density effect.</b> Both filtered runs of task 2 reached the goal area at 132 s and then stayed 0.45 and 0.69 m from the goal (goal radius 0.3 m) with the filter off and 0.9 m of clearance, until the time limit 3 s later. This is the goal-circling under d* seen before in Step 7.</li>
+<li><span class="tag bad">near miss</span> <b>At 0.2 m one filtered run came within 0.041 m of an obstacle while the filter was on the whole time.</b> The safe control was “stand and turn” for 13 s; d* kept moving the standing robot at 0.14 m/s, and the clearance fell from 0.36 m to 0.04 m before the safe control drove it out. The plain value function was below zero for 3.8 s. No collision, but the margin that remained is small (<a href="#s3">section 3</a>, <a href="#fig3">Figure 3</a>).</li>
+<li><b>The margins get used up as the forest gets denser:</b> the obstacle thickening read online grows from 2.9 cm (median) at 0.75 m to 6.0–6.5 cm at 0.2 m, and it hits its 10 cm cap on up to 28 % of the steps in one run at 0.2 m. At the cap the VAE error is no longer fully covered.</li>
+<li><b>Limits:</b> one forest and 3 tasks per level; treat the 0.4 m / 0.3 m boundary as approximate.</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> Nothing from Stage 4 is committed.</p>
+</div>
+<div class="q"><b class="n">T1. Is the near miss something to act on?</b> It shows a gap in the argument, not only a tuning issue: a robot that cannot reverse and is told to stand still is still moved by the disturbance, so “filter on” does not hold the state. Options: (a) record it as a known limit for very dense forests; (b) study how often the “stand and turn” state occurs and how far the robot drifts in it; (c) connect it to your note on verifying d* and the disc-shaped disturbance at training time. My recommendation: (a) now, (b) if you want the dense end to be part of the results.</div>
+<div class="q"><b class="n">T2. Which density for the main experiments?</b> 0.75 m (Step 8) is comfortably passable; 0.5 or 0.4 m is harder but still passable with the filter on 21–33 % of the steps, and log-MPPI alone collides there more often. If you want a harder main test, I suggest 0.5 m; at 0.4 m the closest approach already drops to 0.04–0.07 m.</div>
+<div class="q"><b class="n">T3. More runs?</b> If the boundary matters, I can add 2 more forests at 0.4 and 0.3 m (about 1.5 hours).</div>
+<div class="q"><b class="n">T4. Commit and push Stage 4</b> (still on hold)?</div>
+
+<h2 id="s1">1 · Outcomes per density</h2>
+<div class="tw"><table id="tab1">
+<tr><th>Minimum gap</th><th>Obstacles</th><th>Occupied area</th><th>Free area the robot cannot enter</th><th>log-MPPI, no disturbance</th><th>log-MPPI, d*</th><th>nominal MPPI + LRSF, d*</th><th>log-MPPI + LRSF, d*</th></tr>
+<tr><td><b>0.75 m</b></td><td>600</td><td>7.8 %</td><td>17 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag bad">2 / 1 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td></tr>
+<tr><td><b>0.6 m</b></td><td>660</td><td>8.9 %</td><td>19 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag warn">2 / 0 / 1</span></td><td><span class="tag warn">2 / 0 / 1</span></td></tr>
+<tr><td><b>0.5 m</b></td><td>700</td><td>10.1 %</td><td>21 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag bad">1 / 2 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td></tr>
+<tr><td><b>0.4 m</b></td><td>750</td><td>11.1 %</td><td>23 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag bad">2 / 1 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag ok">3 / 0 / 0</span></td></tr>
+<tr><td><b>0.3 m</b></td><td>800</td><td>11.8 %</td><td>24 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag bad">2 / 1 / 0</span></td><td><span class="tag warn">1 / 0 / 2</span></td><td><span class="tag warn">1 / 0 / 2</span></td></tr>
+<tr><td><b>0.2 m</b></td><td>860</td><td>12.6 %</td><td>26 %</td><td><span class="tag ok">3 / 0 / 0</span></td><td><span class="tag bad">0 / 3 / 0</span></td><td><span class="tag warn">0 / 0 / 3</span></td><td><span class="tag warn">0 / 0 / 3</span></td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Goal / collision / not arrived over 3 tasks per level. The 0.75 m row is tasks 0–2 of forest seed 0 from Step 8. “Free area the robot cannot enter” is the share of free space closer than 0.25 m to an obstacle. End point from Step 5: at a 0.15 m gap (900 obstacles) the filtered runs were safe and none arrived.</p>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step9/curves.png?v=1796158807"><img class="fig" src="../results/stage4/step9/curves.png?v=1796158807" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> Six quantities against the minimum gap (denser to the right), one dot per run. Top: runs that reach the goal; runs that collide; closest approach. Bottom: share of the global route covered; share of steps with the filter on; obstacle thickening read online (circles: median of a run, triangles: 95th percentile). <b>Conclusion:</b> safety holds at every level (no red or blue bar in the collision panel), but arrival ends between 0.4 and 0.3 m; the filter-on share and the thickening both grow steadily with density, and the closest approach of the filtered runs drops from about 0.10 m to 0.04–0.07 m at 0.4 m, the densest level they still cross.</figcaption></figure>
+<div class="tw"><table id="tab2">
+<tr><th>Minimum gap</th><th>Variant</th><th>Arrive</th><th>Smallest clearance [m]</th><th>Filter on (mean)</th><th>Commanded to stand (v &lt; 0.05 m/s)</th><th>Time per metre of route, arriving runs [s/m]</th><th>Thickening: median / 95 %</th><th>Steps at the 10 cm cap (worst run)</th><th>Smallest V [m]</th></tr>
+<tr><td>0.75 m</td><td>nominal MPPI + LRSF, d*</td><td>3 of 3</td><td>0.092</td><td>12 %</td><td>8 %</td><td>1.30</td><td>2.9 / 4.6 cm</td><td>0.0 %</td><td>-0.020</td></tr>
+<tr><td>0.75 m</td><td>log-MPPI + LRSF, d*</td><td>3 of 3</td><td>0.090</td><td>12 %</td><td>7 %</td><td>1.23</td><td>2.8 / 4.5 cm</td><td>0.0 %</td><td>+0.013</td></tr>
+<tr><td>0.6 m</td><td>nominal MPPI + LRSF, d*</td><td>2 of 3</td><td>0.075</td><td>26 %</td><td>16 %</td><td>1.49</td><td>3.4 / 5.9 cm</td><td>0.1 %</td><td>-0.028</td></tr>
+<tr><td>0.6 m</td><td>log-MPPI + LRSF, d*</td><td>2 of 3</td><td>0.085</td><td>25 %</td><td>17 %</td><td>1.35</td><td>3.4 / 5.9 cm</td><td>0.0 %</td><td>-0.055</td></tr>
+<tr><td>0.5 m</td><td>nominal MPPI + LRSF, d*</td><td>3 of 3</td><td>0.115</td><td>21 %</td><td>12 %</td><td>1.68</td><td>3.7 / 6.5 cm</td><td>0.4 %</td><td>-0.036</td></tr>
+<tr><td>0.5 m</td><td>log-MPPI + LRSF, d*</td><td>3 of 3</td><td>0.115</td><td>21 %</td><td>13 %</td><td>1.52</td><td>3.7 / 6.5 cm</td><td>0.7 %</td><td>-0.035</td></tr>
+<tr><td>0.4 m</td><td>nominal MPPI + LRSF, d*</td><td>3 of 3</td><td>0.042</td><td>33 %</td><td>20 %</td><td>1.93</td><td>4.2 / 7.6 cm</td><td>1.5 %</td><td>-0.029</td></tr>
+<tr><td>0.4 m</td><td>log-MPPI + LRSF, d*</td><td>3 of 3</td><td>0.064</td><td>30 %</td><td>19 %</td><td>1.74</td><td>4.3 / 7.5 cm</td><td>1.7 %</td><td>-0.013</td></tr>
+<tr><td>0.3 m</td><td>nominal MPPI + LRSF, d*</td><td>1 of 3</td><td>0.073</td><td>46 %</td><td>28 %</td><td>1.46</td><td>5.6 / 9.3 cm</td><td>8.8 %</td><td>-0.060</td></tr>
+<tr><td>0.3 m</td><td>log-MPPI + LRSF, d*</td><td>1 of 3</td><td>0.075</td><td>43 %</td><td>28 %</td><td>1.22</td><td>5.6 / 9.6 cm</td><td>7.1 %</td><td>-0.099</td></tr>
+<tr><td>0.2 m</td><td>nominal MPPI + LRSF, d*</td><td>0 of 3</td><td>0.041</td><td>58 %</td><td>38 %</td><td>–</td><td>6.5 / 8.9 cm</td><td>28.5 %</td><td>-0.155</td></tr>
+<tr><td>0.2 m</td><td>log-MPPI + LRSF, d*</td><td>0 of 3</td><td>0.078</td><td>54 %</td><td>36 %</td><td>–</td><td>6.0 / 9.1 cm</td><td>12.7 %</td><td>-0.066</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> The filtered runs per level, 3 tasks each. V is the value on the thickened window.</p>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step9/maps.png?v=1796158807"><img class="fig" src="../results/stage4/step9/maps.png?v=1796158807" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> Paths under d* per level (rows, gap 0.75 to 0.2 m) for log-MPPI alone, nominal MPPI + LRSF and log-MPPI + LRSF (columns). Dotted: global route; green dots: filter on; red cross: collision; open circle: where the run was stopped at the time limit, with the share of the route covered in the legend. <b>Conclusion:</b> down to 0.4 m the filtered paths follow the routes with growing green stretches; at 0.3 and 0.2 m the runs that do not arrive get stuck early, within the first 3–47 % of the route, and wander locally with the filter on about half the time.</figcaption></figure>
+
+<h2 id="s2">2 · Why the runs stop arriving</h2>
+<ul>
+<li><b>Thicker obstacles close the passages.</b> A gap of g between two obstacles leaves g − 0.5 m for the robot centre; after thickening by δ_S on each side and requiring V above 0.08 m, a 0.75 m gap still has room, a 0.4 m gap has none. The route then has to pass where the gaps happen to be larger, and the global route does not know about the margins.</li>
+<li><b>The VAE error itself grows with density</b> (Table 2, thickening column): more obstacles in the window are decoded less exactly, so the margin grows just where space is scarce.</li>
+<li><b>The robot is told to stand more and more:</b> 6–10 % of the steps at 0.75 m, 28–46 % in the runs at 0.2 m. A forward-only robot cannot back out of a pocket; it can only turn until the value gradient points forward again.</li>
+</ul>
+
+<h2 id="s3">3 · The near miss: nominal MPPI + LRSF, gap 0.2 m, task 1</h2>
+<p>From 31.3 s the filter is on without a break and the safe control is v = 0, ω = ±1: stand and turn. The disturbance d* moves the robot at about 0.14 m/s all the same (0.1 m/s on each axis). Over the 9 s from 35 to 44 s the robot drifts 0.84 m with zero commanded speed. The clearance first rises to 0.36 m, then falls to 0.045 m at 43 s. At 44 s the safe control switches to v = 1 and drives the robot out; the smallest clearance is 0.041 m at 45.3 s.</p>
+<p>The value used by the filter is below zero for 9.7 s (down to -0.155 m) and the plain value for 3.8 s (down to -0.062 m). So the robot was inside the set from which, by the value function, the disturbance can force a collision. The thickening sat at 9–10 cm, at its cap.</p>
+<figure id="fig3" style="margin:14px 0"><a href="../results/stage4/step9/closest_case.png?v=1796158807"><img class="fig" src="../results/stage4/step9/closest_case.png?v=1796158807" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 3.</b> Left: the 3.6 m × 3.6 m area with the path from 30 to 50 s (green: filter on) and the robot at 35 s, at the closest approach and at 44 s. Middle: true clearance, V used by the filter, V on the plain window and the thickening applied; green shading: filter on. Right: applied v and ω and the actual speed of the robot. <b>Conclusion:</b> with the filter on and v = 0 commanded the robot still moves at 0.14 m/s because of d*, and V keeps falling for more than 10 s; “stand and turn” is not a safe resting state for a robot that cannot reverse. The run ended without a collision with 4 cm left.</figcaption></figure>
+<div class="callout warn"><b>What this does and does not show.</b> It does not show a collision: all 60 filtered runs of Steps 8 and 9 that were under d* stayed collision-free. It does show that in very dense forest the filter can be on continuously while the state gets worse, which the 0.75 m results never exercised. I have looked at this one case only; I have not checked how often the same pattern occurs in the other stuck runs.</div>
+
+<h2 id="s4">4 · Videos</h2>
+<figure id="fig4" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step9/gap04/videos/log_mppi_worst_case_task0__vs__log_mppi_lrsf_m_worst_case_task0.mp4?v=1796158807"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 4.</b> Video. Gap 0.4 m, task 0 under d*: log-MPPI alone (collides at 30 s) against log-MPPI + LRSF (arrives at 126 s, filter on 26 %). <b>Conclusion:</b> at the densest level that is still passable the filter gets the robot through, slowly, with a closest approach of 0.064 m.</figcaption></figure>
+<figure id="fig5" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step9/gap03/videos/nominal_lrsf_m_worst_case_task1__vs__log_mppi_lrsf_m_worst_case_task1.mp4?v=1796158807"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 5.</b> Video. Gap 0.3 m, task 1 under d*: both filtered controllers fail to arrive (3 % of the route covered in 108 s, filter on about 60 %). <b>Conclusion:</b> both are held near the start by the same pocket; safe, no progress.</figcaption></figure>
+<figure id="fig6" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step9/gap02/videos/nominal_lrsf_m_worst_case_task1__vs__log_mppi_lrsf_m_worst_case_task1.mp4?v=1796158807"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 6.</b> Video. Gap 0.2 m, task 1 under d*: nominal MPPI + LRSF (the near miss of section 3, between 31 and 46 s) against log-MPPI + LRSF. <b>Conclusion:</b> the left robot is green (filter on) and commanded to stand while it visibly drifts toward the obstacle until the safe control drives it away.</figcaption></figure>
+
+<h2 id="s5">5 · Files and how to re-run</h2>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+$PY scripts/s4_make_sparse_world.py --min-gap 0.6 --n 660 --name forest_gap06 --stats-dir step9   # also 0.5/700, 0.4/750, 0.3/800, 0.2/860
+$PY scripts/s3_make_tasks.py --world worlds/forest_gap06_seed0.json --n 5
+results/stage4/step9_run.sh           # 60 runs, 3 h; text output in results/stage4/step9_runs.txt
+$PY scripts/s4_step9_summary.py       # summary.json, Figures 1-2
+$PY scripts/s4_step9_report.py        # this page</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

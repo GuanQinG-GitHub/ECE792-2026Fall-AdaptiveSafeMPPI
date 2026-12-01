@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Full Run Plan</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 8 plan: the full run set</h1>
+<p class="sub">Runs started 2026-11-30 21:14 · plan written 2026-11-30 21:05 · plan only, nothing started · waiting for your go</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">accepted by you</span> The Stage 4 method: LRSF with two margins (obstacle thickening read online; threshold 0.08 m) on a forest with a 0.75 m minimum gap. <span class="tag warn">not started</span> The full run set below.</p>
+<p><b>In one sentence:</b> run both controllers, with and without LRSF, with and without the worst-case disturbance, on all 5 tasks of the 0.75 m forest (40 runs), and write the Stage 4 final report with tables, maps and videos.</p>
+</div>
+<div class="callout ok"><b>Updated 2026-11-30 21:14 with your changes; the runs are in progress (started 21:13).</b>
+<ul>
+<li><b>Dropped:</b> variants 3 and 7 (filter on, no disturbance). 6 variants remain.</li>
+<li><b>3 forests</b> instead of 1. I took this to mean three different forests of the same kind: minimum gap 0.75 m, 600 obstacles, generator seeds 0, 1 and 2 (seed 0 is the forest of Step 7), each with its own 5 tasks. Tell me if you meant three different densities.</li>
+<li><b>Total:</b> 3 forests × 5 tasks × 6 variants = <b>90 runs</b>, all run fresh in one batch (my suggestion in F2). Goal radius kept at 0.3 m (F3).</li>
+<li><b>Recorded at every control step</b> (Table 4): everything the loop computes, plus extra quantities computed only for the record.</li>
+<li><b>Expected time:</b> runs about 2.7 hours (until about midnight), then about 50 minutes for the report and videos.</li>
+</ul></div>
+<div class="q"><b class="n">F1. Go with the 40 runs of Table 2 and the fixed settings of Table 1?</b></div>
+<div class="q"><b class="n">F2. Re-run everything, or reuse the 15 runs that already exist?</b> The 15 runs of Step 7 on tasks 0–2 used exactly these settings and the same code. (a) <mark>Re-run all 40</mark> so the final set comes from one batch: about 65 minutes. (b) Reuse the 15 and run the 25 missing ones: about 40 minutes. The simulator is seeded, but the GPU sampling is not bit-for-bit repeatable, so a re-run of a log-MPPI run can differ slightly; I suggest (a) for a clean set.</div>
+<div class="q"><b class="n">F3. How should a run that reaches the goal area but does not stop inside it be counted?</b> In Step 7 one nominal MPPI run under d* came within 0.45 m of the goal and circled it, because the goal radius is 0.3 m and d* keeps pushing. Options: (a) <mark>keep the 0.3 m radius and report such runs as “not arrived”, with the closest distance to the goal in the table</mark>; (b) widen the goal radius to 0.5 m for Stage 4. I suggest (a): no setting changes, and the reason is visible.</div>
+<div class="q"><b class="n">F4. Commit after this step?</b> When the report is done I will ask again. All of Stage 4 is uncommitted so far.</div>
+
+<h2 id="fixed">1 · What stays fixed</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Settings for every run</p>
+<div class="tw"><table>
+<tr><th>Item</th><th>Value</th></tr>
+<tr><td>World</td><td><code>worlds/forest_gap075_seed0.json</code>: 50 m × 50 m, 600 obstacles, minimum gap 0.75 m, same generator and shape mix as before</td></tr>
+<tr><td>Robot and limits</td><td>Dubins car, radius 0.25 m, v ∈ [0, 1] m/s, ω ∈ [−1, 1] rad/s, 50 Hz</td></tr>
+<tr><td>Collision</td><td>True SDF at the robot centre ≤ 0.25 m</td></tr>
+<tr><td>Controllers</td><td>Nominal MPPI (no obstacle cost) and log-MPPI (obstacle cost on the 5 m window), 2496 samples, 6 s horizon; both follow the global route with the 2 m carrot</td></tr>
+<tr><td>Value function</td><td>Window re-sensed and re-encoded at every step; V, ∇V at the robot</td></tr>
+<tr><td>Worst-case disturbance d*</td><td>−0.1·sign(∇V) per component, box along the robot axes, recomputed every step from the plain (not thickened) V when there is no filter, and from the thickened V when LRSF is on, i.e. always from the same V the run uses</td></tr>
+<tr><td>LRSF</td><td>Safe control when V ≤ ε, ε = 0.03 + 0.05 = 0.08 m</td></tr>
+<tr><td>Obstacle thickening δ<sub>S</sub></td><td>Read online each step: worst place where the decoded obstacle is thinner than the sensed one, capped at 0.10 m; sensed obstacles thickened by it and encoded again</td></tr>
+<tr><td>Run ends</td><td>Goal (within 0.3 m), collision, or time limit 3 × straight distance + 10 s</td></tr>
+<tr><td>Real-time budget</td><td>Not enforced; the time of every piece is recorded</td></tr>
+</table></div>
+<p><b>One detail to be aware of (row “Worst-case disturbance”).</b> In the unfiltered runs d* comes from the plain value function, and in the filtered runs from the thickened one, because each run has only one value function in its loop. This is how Steps 5–7 were run. If you prefer d* from the plain V in all runs, say so; it needs a second value query per step in the filtered runs.</p>
+
+<h2 id="runs">2 · The runs</h2>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> 8 variants × 5 tasks = 40 runs</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Controller</th><th>Filter</th><th>Disturbance</th><th>What it shows</th><th>Already run (tasks 0–2)</th></tr>
+<tr><td>1</td><td>Nominal MPPI</td><td>none</td><td>none</td><td>Baseline: the route alone, no obstacle awareness</td><td>yes</td></tr>
+<tr><td>2</td><td>Nominal MPPI</td><td>none</td><td>d*</td><td>Baseline under the worst case</td><td>yes</td></tr>
+<tr><td>3</td><td>Nominal MPPI</td><td>LRSF + margins</td><td>none</td><td>Cost of the filter when nothing pushes</td><td>no</td></tr>
+<tr><td>4</td><td>Nominal MPPI</td><td>LRSF + margins</td><td>d*</td><td><b>Main result 1</b>: an obstacle-unaware controller made safe</td><td>yes</td></tr>
+<tr><td>5</td><td>log-MPPI</td><td>none</td><td>none</td><td>Baseline</td><td>no</td></tr>
+<tr><td>6</td><td>log-MPPI</td><td>none</td><td>d*</td><td>Baseline under the worst case</td><td>yes</td></tr>
+<tr><td>7</td><td>log-MPPI</td><td>LRSF + margins</td><td>none</td><td>Cost of the filter when nothing pushes</td><td>no</td></tr>
+<tr><td>8</td><td>log-MPPI</td><td>LRSF + margins</td><td>d*</td><td><b>Main result 2</b>: log-MPPI made safe</td><td>yes</td></tr>
+</table></div>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> The 5 tasks on the 0.75 m forest</p>
+<div class="tw"><table>
+<tr><th>Task</th><th>Start (x, y)</th><th>Goal (x, y)</th><th>Straight distance</th></tr>
+<tr><td>0</td><td>(3.0, 3.0)</td><td>(47.0, 47.0)</td><td>62.2 m</td></tr>
+<tr><td>1</td><td>(3.3, 7.7)</td><td>(32.8, 31.8)</td><td>38.1 m</td></tr>
+<tr><td>2</td><td>(7.3, 35.5)</td><td>(44.7, 46.5)</td><td>39.0 m</td></tr>
+<tr><td>3 <span class="tag info">new</span></td><td>(3.9, 35.7)</td><td>(30.3, 3.3)</td><td>41.8 m</td></tr>
+<tr><td>4 <span class="tag info">new</span></td><td>(16.5, 10.4)</td><td>(42.5, 39.4)</td><td>38.9 m</td></tr>
+</table></div>
+
+<h2 id="measure">3 · What is recorded for every run</h2>
+<ul>
+<li>Outcome (goal, collision, not arrived), time, path length, final distance to the goal.</li>
+<li>Closest approach: smallest true SDF − 0.25 m.</li>
+<li>Smallest V; share of steps with V ≤ 0.</li>
+<li>Filter: share of steps on, number of switches; δ<sub>S</sub> median and 90 %.</li>
+<li>Time per step by piece: window, MPPI, encode with the online check, value query.</li>
+<li>Full logs for videos (not in git).</li>
+</ul>
+
+<p id="tab4" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> Stored for every control step of every run (one file per run in <code>results/stage4/step8/seedN/logs/</code>)</p>
+<div class="tw"><table>
+<tr><th>Group</th><th>Quantities</th></tr>
+<tr><td>Motion</td><td>Pose (x, y, θ) after the step; applied control (v, ω); the controller's own command before the filter; disturbance applied (world frame)</td></tr>
+<tr><td>Truth</td><td>True SDF − 0.25 m at the robot</td></tr>
+<tr><td>Value function</td><td>V and ∇V used in the loop; the latent z (64 numbers); V and ∇V <b>without</b> thickening; obstacle thickening δ<sub>S</sub> applied</td></tr>
+<tr><td>VAE</td><td>Sensed SDF at the robot; decoded SDF at the robot without and with thickening; worst and 99th-percentile thin error of the window; median decoding error; smallest sensed SDF within 1 m; number of occupied cells</td></tr>
+<tr><td>Filter</td><td>LRSF on or off</td></tr>
+<tr><td>Route</td><td>Carrot target (x, y); progress index along the route; the route and its arc length</td></tr>
+<tr><td>MPPI</td><td>Cost of the best sample; mean, median and largest sample cost; effective sample size; share of samples that hit an obstacle</td></tr>
+<tr><td>Time</td><td>Time of each piece at each step: window, carrot, MPPI, encode, value query; and the time spent on the extra record-only quantities, which is not counted in the others</td></tr>
+<tr><td>For videos, every 10th step</td><td>16 sampled MPPI paths, the planned path, the window pose and obstacle mask</td></tr>
+<tr><td>Once per run</td><td>Task, world file, controller settings, command-line arguments, collision radius, goal radius, time limit, summary</td></tr>
+</table></div>
+<p>The record-only quantities (V without thickening, the decoded SDFs, the error statistics) are computed after the timed parts of each step, so the reported time per step is not affected. They make each run slower in wall-clock time.</p>
+
+<h2 id="deliver">4 · What you get</h2>
+<ol class="steps">
+<li><b>Stage 4 final report</b> (<code>notes/stage4_report.html</code>), with status and decisions at the top, numbered tables and figures, conclusions in the captions.</li>
+<li><b>Tables:</b> outcomes of the 8 variants; nominal MPPI + LRSF against log-MPPI + LRSF per task (safety, time to goal, filter activity, path); time per step.</li>
+<li><b>Figures:</b> path maps for the 8 variants; V and clearance along the filtered runs.</li>
+<li><b>Every collision or non-arrival of a filtered run examined</b> and explained, as in Step 3.</li>
+<li><b>Videos</b> with the control plots: for two tasks, the unfiltered against the filtered run for each controller, and nominal + LRSF against log-MPPI + LRSF. About 6 videos.</li>
+<li><b>A short summary of the whole stage</b> at the top of that report: what was specified, what failed, what was changed (collision radius, threshold, margins, density), and the notes left for later.</li>
+<li>Hub updated; then I ask about the commit.</li>
+</ol>
+
+<h2 id="time">5 · Time and tests</h2>
+<ul>
+<li><b>Runs:</b> about 65 minutes for 40 (about 40 minutes if the 15 existing ones are reused). <b>Videos:</b> about 30 minutes. <b>Report:</b> about 20 minutes. Total about 2 hours.</li>
+<li><b>Checks before I report:</b> every run file present and complete; the collision of each collided run confirmed against the exact geometry; numbers in the report read from the run files, not typed.</li>
+<li><b>If something unexpected happens</b> (a filtered run collides, or several do not arrive), I finish the set, analyse it, and report it as it is. I will not change settings in the middle.</li>
+</ul>
+
+<h2>6 · Not included</h2>
+<ul>
+<li>More random seeds or more than 5 tasks (that is Stage 5).</li>
+<li>Other densities (done in Step 7), other thresholds, a release rule, changes to the grid rounding.</li>
+<li>The empirical adversarial and random disturbances (dropped).</li>
+</ul>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

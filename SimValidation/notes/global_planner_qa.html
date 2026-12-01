@@ -63,7 +63,7 @@ svg text{font-family:system-ui,sans-serif}
 <h2>Status and decisions for you</h2>
 <div class="card">
   <p><span class="tag ok">done</span> Stage 3 Steps 1–3: log-MPPI working in the forest. No disturbance: <b>5/5 goals, 0 collisions</b>.
-     <span class="tag ok">committed</span> Committed on 2026-11-28, push pending (videos and run logs kept out of git).</p>
+     <span class="tag ok">committed</span> Committed and pushed on 2026-11-28 (videos and run logs kept out of git).</p>
   <p><span class="tag info">this page</span> answers your planner questions. <span class="tag warn">changed</span> <code>mppi/route.py</code> (los_check flag, default off), <code>mppi/sim.py</code> (separate carrot / MPPI timing), <code>scripts/s3_forest_runs.py</code> (<code>--los-check</code>, <code>--lookahead</code>).</p>
 </div>
 <div class="callout ok"><b>Update (same day): line-of-sight check removed, as you asked.</b> <code>Route(..., los_check=False)</code> is now the default; the old behaviour is still available with <code>--los-check</code>. Results with no disturbance, K = 2496 samples:

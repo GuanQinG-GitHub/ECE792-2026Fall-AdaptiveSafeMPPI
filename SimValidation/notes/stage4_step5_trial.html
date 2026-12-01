@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Margin Trial</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 5: first trial of the two margins (3 runs)</h1>
+<p class="sub">Finished 2026-11-30 13:29 · design: <a href="stage4_margin_evaluation.html">margin design</a> · your choices: N2 (b) online obstacle thickening; δ<sub>V</sub> = 0.03 m without tuning; three runs only</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">done</span> Online obstacle thickening implemented (<code>safety/value_fn.py</code>) and three runs made with threshold ε = δ<sub>V</sub> + δ<sub>T</sub> = 0.03 + 0.05 = <b>0.08 m</b>.</p>
+<ul>
+<li><span class="tag ok">safe</span> <b>No collision in any of the three.</b> The two runs under d* that collided in Step 3 now keep 0.10 m above the collision level for their whole duration (108 s and 127 s).</li>
+<li><span class="tag bad">no progress</span> <b>None of the three arrives.</b> The filter is on for 56–77 % of the steps. Under d* the robot drives 46–52 m but stays near its start; without disturbance it stands still after 48 s, 5.5 m from the start. This run reached the goal in 43 s in Step 3.</li>
+<li><b>Why:</b> the two margins together are about 15 cm. The online thickening is 6–7 cm in the median (it is the worst cell of the whole window), and it sits at its 10 cm cap for 61 % of the run without disturbance. On top comes the 8 cm threshold. Along these routes the robot has 20–30 cm of real clearance, and V hovers at the threshold (Figure 1).</li>
+<li><b>Time per step:</b> about 39 ms with log-MPPI and 30 ms with the nominal MPPI; the encode step went from 7.5 ms to 17–18 ms (Table 2).</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> Nothing is committed.</p>
+</div>
+<div class="q"><b class="n">P1. How should I make the margins less costly?</b> The trial confirms the trade-off predicted on the design page. Three options for the thickening, with what each would give on the same windows (offline, Table 3):
+<ul>
+<li>(a) <mark>Use only the errors near the robot</mark>, e.g. within 1.0 m: median 3.4 cm instead of 5.9 cm. V at the robot depends mostly on the obstacles next to it.</li>
+<li>(b) Use a high quantile of the window's error instead of its worst cell, e.g. the 99th percentile: median 3.1 cm and never above 6 cm.</li>
+<li>(c) Lower the cap from 10 cm to about 6 cm.</li>
+</ul>
+And for the threshold: (d) lower δ<sub>V</sub> (0.03 → 0.01–0.02 m). I would try (a) first, three runs again, and keep ε = 0.08 m so that only one thing changes.</div>
+<div class="q"><b class="n">P2. The stand-still.</b> In the third run the robot stops for good at 48 s with 0.31 m of true clearance. A smaller margin makes this rarer but does not remove the cause (the safe control cannot raise V there). Do you want a release rule considered now, or only after the margins are tuned?</div>
+
+<h2>1 · What was run</h2>
+<ul>
+<li><b>Obstacle thickening δ<sub>S</sub>, read online at every step:</b> encode the sensed window, decode it, take the largest value of decoded − sensed SDF over the cells with sensed SDF between 0.10 and 0.50 m (at least 0.5 m from the window border), cap it at 0.10 m, thicken the sensed obstacles by that amount, encode again. V, ∇V, the safe control and d* all use the second latent.</li>
+<li><b>Threshold:</b> safe control when V ≤ 0.08 m.</li>
+<li><b>Unchanged:</b> collision at true SDF ≤ 0.25 m; global route with the 2 m carrot; d* from the re-sensed window; grid rounding left as it is (N3 not decided). The map-edge fix is in.</li>
+<li><b>The three runs:</b> two that collided in Step 3 under d*, one per controller (log-MPPI + LRSF on task 3, nominal MPPI + LRSF on task 1), and one that arrived without disturbance (log-MPPI + LRSF on task 1). So the trial tests both safety and progress.</li>
+</ul>
+
+<h2 id="results">2 · Results</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> The three trial runs next to the same runs of Step 3 (no thickening)</p>
+<div class="tw"><table>
+<tr><th>Run</th><th>Disturbance</th><th>Step 3, ε = 0.005 m</th><th>Step 3, ε = 0.05 m</th><th>Now: online δ<sub>S</sub>, ε = 0.08 m</th><th>Smallest true SDF − 0.25 m</th><th>LRSF on</th><th>Switches</th><th>δ<sub>S</sub> median / 90 %, cm</th><th>Distance to goal at the end</th><th>Path driven</th></tr>
+<tr><td>log-MPPI + LRSF, task 3</td><td>worst case d*</td><td><span class='tag bad'>collision</span> at 45 s</td><td><span class='tag ok'>goal</span> at 112 s</td><td><b><span class='tag warn'>not arrived</span></b> at 127 s</td><td>+0.102</td><td>56 %</td><td>1824</td><td>6.7 / 9.2</td><td>38 m</td><td>52 m</td></tr><tr><td>Nominal MPPI + LRSF, task 1</td><td>worst case d*</td><td><span class='tag bad'>collision</span> at 2 s</td><td><span class='tag ok'>goal</span> at 57 s</td><td><b><span class='tag warn'>not arrived</span></b> at 108 s</td><td>+0.102</td><td>58 %</td><td>1499</td><td>6.1 / 8.9</td><td>34 m</td><td>46 m</td></tr><tr><td>log-MPPI + LRSF, task 1</td><td>none</td><td><span class='tag ok'>goal</span> at 43 s</td><td><span class='tag ok'>goal</span> at 44 s</td><td><b><span class='tag warn'>not arrived</span></b> at 108 s</td><td>+0.197</td><td>77 %</td><td>1625</td><td>10.0 / 10.0</td><td>36 m</td><td>6 m</td></tr></table></div>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step5/trial.png"><img class="fig" src="../results/stage4/step5/trial.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> One run per row. Left: map with the global route (orange dotted), the Step 3 paths of the same task (grey: threshold 0.005 m; brown: 0.05 m; x = collision) and the new path (blue, green dots where LRSF applies the safe control, circle = where it ends). Middle: V at the robot after thickening (purple), true SDF − 0.25 m (magenta), the 0.08 m threshold (green dotted), green shading = LRSF on. Right: the thickening δ<sub>S</sub> read online (orange, left axis) and the applied speed (black, right axis). <b>Conclusion:</b> with both margins there is no collision, but V sits at the threshold almost all the time while the robot has 20–30 cm of real clearance, so the filter is on for more than half of the steps and the robot never gets away from its start; in the run without disturbance it stops for good after 48 s.</figcaption></figure>
+<figure id="fig2" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step5/videos/log_mppi_lrsf_worst_case_task3__vs__log_mppi_lrsf_m_worst_case_task3.mp4"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> Video, log-MPPI + LRSF on task 3 under d*, first 60 s. Left: Step 3 setting (threshold 0.005 m, no thickening). Right: the trial (online thickening, threshold 0.08 m). Purple = region with V &lt; 0 for the robot's heading, re-computed every frame; the robot and its trail are green while LRSF applies the safe control. Right panel: V and true SDF − 0.25 m for both runs. <b>Conclusion:</b> with the margins the unsafe region (purple) fills most of the free space between the obstacles, the filter takes over within the first second and keeps taking over, and the robot circles near the start while the Step 3 run on the left drives on along the route (and collides later, at 45 s).</figcaption></figure>
+
+<h2 id="time">3 · Time per control step</h2>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> Median time of each piece in ms (no budget enforced)</p>
+<div class="tw"><table><tr><th>Run</th><th>Window</th><th>MPPI</th><th>SDF + encode, decode, thicken, encode again</th><th>V and ∇V</th><th>Total</th></tr><tr><td>log-MPPI + LRSF, worst case d*</td><td>2.1</td><td>12.7</td><td>18.3</td><td>7.3</td><td><b>40</b></td></tr><tr><td>Nominal MPPI + LRSF, worst case d*</td><td>0.8</td><td>8.1</td><td>16.4</td><td>4.8</td><td><b>30</b></td></tr><tr><td>log-MPPI + LRSF, none</td><td>2.1</td><td>12.1</td><td>18.3</td><td>5.6</td><td><b>38</b></td></tr></table></div>
+<p>The online check adds about 10 ms to the encode step (it was 7.5 ms).</p>
+
+<h2 id="options">4 · Smaller thickening rules, sized offline</h2>
+<p>Same 477 forest windows as on the design page. The number is the thickening each rule would apply to a window.</p>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> Thickening per window under different online rules, in cm</p>
+<div class="tw"><table>
+<tr><th>Rule</th><th>Median</th><th>75 %</th><th>90 %</th><th>99 %</th></tr>
+<tr><td>Worst cell of the whole window (used in this trial)</td><td>5.9</td><td>7.4</td><td>8.9</td><td>11.6</td></tr>
+<tr><td>Worst cell within 1.5 m of the robot</td><td>4.7</td><td>6.0</td><td>7.5</td><td>10.1</td></tr>
+<tr><td><b>Worst cell within 1.0 m of the robot</b></td><td><b>3.4</b></td><td>4.6</td><td>5.8</td><td>8.9</td></tr>
+<tr><td>Worst cell within 0.75 m of the robot</td><td>2.5</td><td>3.6</td><td>4.8</td><td>7.8</td></tr>
+<tr><td>99th percentile of the window's cells</td><td>3.1</td><td>3.9</td><td>4.6</td><td>5.9</td></tr>
+<tr><td>95th percentile of the window's cells</td><td>0.9</td><td>1.4</td><td>1.9</td><td>2.6</td></tr>
+</table></div>
+<p>These numbers only say how much each rule thickens. How much safety each keeps has to be measured in runs.</p>
+
+<h2>5 · Files and how to re-run</h2>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+O="--out step5 --filter lrsf --threshold 0.08 --thicken online --tag _m --log-every 10 --log-samples 16"
+$PY scripts/s4_runs.py --controller log_mppi --disturbance worst_case --tasks 3 $O
+$PY scripts/s4_runs.py --controller nominal  --disturbance worst_case --tasks 1 $O
+$PY scripts/s4_runs.py --controller log_mppi --disturbance none       --tasks 1 $O
+$PY scripts/s4_step5_trial.py        # Table 1, Figure 1</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

@@ -1,0 +1,52 @@
+{
+ "outcome": "collision",
+ "time_s": 7.1000000000000005,
+ "path_length_m": 5.810892292857172,
+ "straight_line_m": 62.22539674441618,
+ "mean_speed": 0.8184355342052352,
+ "min_clearance_m": -0.00347844934735006,
+ "n_emergency_stops": 0,
+ "v_range": [
+  0.07328501343727112,
+  0.8629533648490906
+ ],
+ "w_range": [
+  -0.4614109396934509,
+  0.2968241274356842
+ ],
+ "ms_ctrl_median": 9.091377258300781,
+ "ms_ctrl_p95": 9.670448303222656,
+ "ms_sense_median": 0.8897781372070312,
+ "ms_mppi_median": 8.989334106445312,
+ "ms_mppi_p95": 9.570026397705078,
+ "ms_carrot_median": 0.10013580322265625,
+ "ms_carrot_p95": 0.11761188507080078,
+ "disturbance": "none",
+ "disturbance_frame": "robot",
+ "controller": "nominal MPPI",
+ "robot_radius": 0.25,
+ "V_min": -0.0656437873840332,
+ "V_start": 1.5490233898162842,
+ "frac_V_below_0": 0.05070422535211268,
+ "filter": null,
+ "filter_threshold": null,
+ "filter_on_frac": 0.0,
+ "filter_switches": 0,
+ "ms_encode_median": 7.5588226318359375,
+ "ms_encode_p95": 7.668495178222656,
+ "ms_value_median": 4.455804824829102,
+ "ms_value_p95": 4.977059364318848,
+ "route_length_m": 82.6402632998187,
+ "max_drop_V_one_step": 0.047209739685058594,
+ "n_steps": 355,
+ "final_dist_to_goal": 57.00358575892825,
+ "task": 0,
+ "wall_s": 8.859944581985474,
+ "seed": 0,
+ "name": "nominal_none_task0",
+ "lookahead": 2.0,
+ "collision_xy": [
+  5.18542675261556,
+  8.257900760095497
+ ]
+}

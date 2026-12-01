@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Step 1 Report</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 1 report: worst-case disturbance from the value function</h1>
+<p class="sub">Recounted with collision radius 0.25 m on 2026-11-29 · first finished 2026-11-29 15:16 · plan: <a href="stage4_plan.html#step1">Stage 4 plan, Step 1</a></p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">done</span> Step 1. <span class="tag info">recounted 2026-11-29</span> All numbers on this page now use your new rules: <b>collision when the true SDF at the robot is ≤ 0.25 m</b> (it was 0.24 m), and the same 0.25 m level for the decoded SDF. LRSF will switch at <b>V ≤ +0.005 m</b> in Step 2 (it was −0.005 m). See <a href="#rules">section 0</a>.</p>
+<ul>
+<li><b>Definition of d*:</b> computed at every control step from the <mark>re-sensed</mark> window, at the robot's own position, box along the robot's axes (<a href="#dstar">section 1b</a>).</li>
+<li><b>log-MPPI alone, 5 tasks:</b> no disturbance 0/5 collisions · <mark>worst case d* 5/5</mark> (Table 2, Figure 1).</li>
+<li><b>The boundary state before each of those 5 collisions:</b> log-MPPI + d* collides again in <mark>5/5, median 0.24 s later</mark>. <span class="tag warn">new</span> u_safe + d* now has <b>1 true collision in 5</b>: it reaches a true SDF of 0.2497 m, 0.3 mm inside the level (Table 3, Figure 2).</li>
+<li><b>15 spread boundary states:</b> log-MPPI + d* collides with the true obstacles from 5/15 and with the decoded obstacles from <mark>13/15</mark>; u_safe + d*: 0/15 true, 7/15 decoded (Table 4 and its side notes).</li>
+<li><b>Why V goes negative without a real collision:</b> V is solved for the VAE-decoded obstacles, 6–15 cm fatter than the real ones in these places (<a href="#why">section 3c</a>).</li>
+<li><span class="tag warn">new</span> <b>The decoded SDF is not always the cautious one:</b> in one run the robot has a true collision while the decoded SDF stays at 0.253 m (<a href="#survivors">section 3e</a>, case 3).</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> All Stage 4 work so far is local only.</p>
+</div>
+<div class="q"><b class="n">S1. Accept Step 1 with the new rules?</b> With the collision level equal to the value function's own radius, a state on V = 0 is expected to just touch the level, so a hard count turns millimetres into “collision” or “no collision” (Table 3: 0.3 mm; Table 4 side notes). The +0.005 m LRSF threshold is the only margin left. Is that what you intend?</div>
+<div class="q"><b class="n">S2. Commit Step 1?</b> Proposed message: <i>“Stage 4 step 1: value function in the loop, worst-case disturbance, LRSF class, boundary-state tests and analysis”</i>. Run logs and videos stay out of git. Push too?</div>
+<div class="q"><b class="n">S3. Go for Step 2</b> (LRSF in the closed loop with radius 0.25 m and threshold +0.005 m)? Described in <a href="stage4_plan.html#step2">the plan, Step 2</a>.</div>
+<div class="q"><b class="n">S4. Drop the empirical adversarial disturbance from Steps 2–4 too?</b> The plan still lists it as one of three settings.</div>
+
+<h2 id="rules">0 · Counting rules used on this page</h2>
+<p id="tab11" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 11.</b> Rules since 2026-11-29</p>
+<div class="tw"><table>
+<tr><th>Quantity</th><th>Rule now</th><th>Before</th></tr>
+<tr><td>True collision</td><td>True SDF at the robot centre ≤ <b>0.25 m</b> (the robot radius of the value function)</td><td>≤ 0.24 m</td></tr>
+<tr><td>Decoded collision</td><td>VAE-decoded SDF at the robot ≤ <b>0.25 m</b>, before the run stops</td><td>≤ 0.24 m</td></tr>
+<tr><td>LRSF activation (Step 2 onward, not used on this page)</td><td>Safe control when <b>V ≤ +0.005 m</b></td><td>V ≤ −0.005 m</td></tr>
+</table></div>
+<p><b>How the numbers were updated.</b> The runs on this page were simulated with the 0.24 m radius. The robot's motion does not depend on the collision radius, so a run counted at 0.25 m is the same path stopped at the first step where the true SDF is ≤ 0.25 m. I recounted every stored run that way (<code>scripts/s4_step1_recount.py</code>) and re-drew all figures and videos; nothing was re-simulated. From Step 2 on, the simulator itself uses 0.25 m.</p>
+<p><b>What the recount changed.</b></p>
+<ul>
+<li>The worst-case run of task 1 now collides at <b>13.1 s</b>, not 34.2 s: at 13.1 s it passed 0.1 cm inside the 0.25 m level. Its “last boundary state before the collision” is therefore the one at t = 13.0 s (Table 3, Figure 2, second panel).</li>
+<li>Collisions come 0.02–0.08 s earlier everywhere else.</li>
+<li>Three boundary states used in Table 4 were recorded in that task 1 run after 13.1 s. They are still valid starting states (each has a true SDF above 0.25 m), so I kept them.</li>
+</ul>
+
+<h2>1 · What was built</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> What was built in Step 1</p>
+<div class="tw"><table>
+<tr><th>Piece</th><th>File</th><th>What it does</th></tr>
+<tr><td>Value function at the robot</td><td><code>safety/value_fn.py</code></td><td>Window occupancy → SDF with closed border → latent z → V and ∇V at the robot (window origin). Also <code>u_safe</code> and <code>worst_case_d</code>.</td></tr>
+<tr><td>Worst-case disturbance</td><td><code>mppi/sim.py</code> (<code>Disturbance("worst_case")</code>)</td><td>d* = −0.1·(sign V<sub>x</sub>, sign V<sub>y</sub>, sign V<sub>θ</sub>) in the robot frame, recomputed every step, rotated into the world frame for the plant.</td></tr>
+<tr><td>Robot-frame boxes</td><td><code>mppi/sim.py</code> (<code>frame="robot"</code>)</td><td>Disturbances can be bounded along the robot axes, the frame V was trained with. Stage 3 runs keep the old world-frame behaviour by default.</td></tr>
+<tr><td>Collision radius</td><td><code>mppi/sim.py</code> (<code>robot_radius</code>)</td><td>Settable per run. These Step 1 runs used 0.24 m and were recounted at 0.25 m (section 0); the Stage 4 scripts now default to 0.25 m.</td></tr>
+<tr><td>LRSF class</td><td><code>safety/lrsf.py</code></td><td>Written for Step 2 (default threshold now +0.005 m). Here only its “always u_safe” mode is used, to test the safe control against d*.</td></tr>
+<tr><td>Run and test scripts</td><td><code>scripts/s4_runs.py</code>, <code>scripts/s4_worst_case.py</code></td><td>Forest runs with V logged every step; boundary-state test and plots.</td></tr>
+</table></div>
+
+<h2 id="dstar">1b · How the worst-case disturbance policy is defined in these tests</h2>
+<div class="callout ok"><b>Short answer: the re-sensed window.</b> In every result of this report except one side experiment, d* is computed from the window that is <b>re-sensed and re-encoded at every control step</b> (50 Hz). It is not the disturbance policy of one fixed window.</div>
+<p id="tab7" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 7.</b> Definition of d* used in the simulator, at every control step k (every 20 ms)</p>
+<div class="tw"><table>
+<tr><th>Step</th><th>What is done</th></tr>
+<tr><td>1 · Sense</td><td>The 5 m window is sensed at the robot's current pose x<sub>k</sub>: centred on the robot, +x along its heading.</td></tr>
+<tr><td>2 · Encode</td><td>Occupancy → SDF with the closed border → VAE → latent z<sub>k</sub>. A new latent every step.</td></tr>
+<tr><td>3 · Gradient</td><td>∇V = (V<sub>x</sub>, V<sub>y</sub>, V<sub>θ</sub>) of V(·; z<sub>k</sub>) at the window origin (0, 0, 0), which is where the robot is in its own window. V<sub>x</sub> is along the heading, V<sub>y</sub> across it.</td></tr>
+<tr><td>4 · Disturbance</td><td>d*<sub>k</sub> = −(0.1·sign V<sub>x</sub>, 0.1·sign V<sub>y</sub>, 0.1·sign V<sub>θ</sub>), i.e. the minimiser of ∇V·f over the box |d<sub>x</sub>|, |d<sub>y</sub>| ≤ 0.1 m/s, |d<sub>θ</sub>| ≤ 0.1 rad/s. <b>The box is along the axes of the current window, which are the robot's axes</b>, so it turns with the robot.</td></tr>
+<tr><td>5 · Apply</td><td>d*<sub>k</sub> is rotated into the world frame and held constant for that one step. The controller does not know it. At step k + 1 everything is recomputed from the new window.</td></tr>
+</table></div>
+<p>The same V(·; z<sub>k</sub>) and ∇V at the origin are what LRSF will use in Step 2, so the disturbance and the filter see the same value function at every step.</p>
+<p id="tab8" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 8.</b> Which definition each result uses</p>
+<div class="tw"><table>
+<tr><th>Result</th><th>Window for d*</th></tr>
+<tr><td>Table 2, Figure 1 (log-MPPI alone, 5 tasks)</td><td>Re-sensed every step</td></tr>
+<tr><td>Tables 3–4, Figure 2 (boundary-state tests), including the u_safe + d* runs</td><td>Re-sensed every step. u_safe is also computed from the re-sensed window.</td></tr>
+<tr><td>Figure 3 videos, Figure 4, Table 5 (the two no-collision cases)</td><td>Re-sensed every step. The middle panel of the videos and the blue curve only <i>evaluate</i> the first window's V along that same run; they do not change the disturbance.</td></tr>
+<tr><td>Section 3c, check (3) only (“second experiment”)</td><td><b>Fixed first window</b>: V, ∇V and d* all from the window sensed at the boundary state, evaluated at the robot's pose inside that window, with the box along that window's axes. No table or figure is based on it.</td></tr>
+</table></div>
+<div class="callout warn"><b>What this definition is, and is not.</b>
+<ul>
+<li><b>It is not the optimal disturbance policy of one HJ game.</b> The value function is defined for one fixed window: stay collision-free <i>and inside that window</i> for 6 s. Re-sensing gives a new game at every step, with a new decoded SDF and a border that moves with the robot. The d* applied is the first move of each new game's worst-case disturbance, chained together. The HJI-VI statements of section 3c hold inside one window, not along this chain.</li>
+<li><b>Why I used it anyway.</b> It matches how the value function is used on the robot (re-sense, re-encode, query at the origin), it uses exactly the disturbance box the network was trained with, and the fixed-window alternative stops being meaningful after 3–4 s, when the robot reaches the border of the first window.</li>
+<li><b>It is the worst case for the decoded obstacles</b>, not for the true ones (section 3c).</li>
+<li><b>Earlier wording to correct:</b> the plan and the first version of this report called the box “robot frame”. That is the same thing as “axes of the current re-sensed window”; it is not a frame fixed in the world or in the first window.</li>
+</ul></div>
+
+<h2 id="runs">2 · log-MPPI alone, without and with the worst-case disturbance</h2>
+<p>Same 5 tasks, global route with the 2 m carrot. d* is computed from the window re-sensed at every step (<a href="#dstar">section 1b</a>). Collision at true SDF ≤ 0.25 m.</p>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> log-MPPI alone on the 5 tasks</p>
+<div class="tw"><table>
+<tr><th>Disturbance</th><th>Reached goal</th><th>Collisions</th><th>Time of the collision (tasks 0–4)</th><th>Steps with V ≤ 0 (range over tasks)</th></tr>
+<tr><td>None</td><td>5/5</td><td>0</td><td>—</td><td>0.0–2.4 %</td></tr>
+<tr><td><b>Worst case d* (from the value function)</b></td><td>0/5</td><td><b>5</b></td><td>35.4, 13.1, 28.7, 30.5, 3.2 s</td><td>0.9–42 %</td></tr>
+</table></div>
+<p>The collision rate rises from 0/5 to 5/5. Without disturbance the closest approach is 0.077 m above the collision level. Figure 1 shows the paths; purple dots mark where V ≤ 0 at the robot.</p>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step1/maps.png"><img class="fig" src="../results/stage4/step1/maps.png?v=r025" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> log-MPPI alone on the 5 tasks: no disturbance (left) and worst-case disturbance d* (right). Dotted = global route, x = collision (true SDF ≤ 0.25 m), purple dots = V ≤ 0 at the robot.</figcaption></figure>
+<details class="card"><summary><b>Per-task numbers</b></summary><h4>No disturbance</h4><div class='tw'><table><tr><th>task</th><th>outcome</th><th>time s</th><th>smallest true SDF − 0.25 m</th><th>smallest V m</th><th>steps with V ≤ 0</th></tr><tr><td>0</td><td><span class='tag ok'>goal</span></td><td>80.1</td><td>+0.086</td><td>-0.072</td><td>2.4 %</td></tr><tr><td>1</td><td><span class='tag ok'>goal</span></td><td>42.9</td><td>+0.091</td><td>-0.010</td><td>0.6 %</td></tr><tr><td>2</td><td><span class='tag ok'>goal</span></td><td>43.0</td><td>+0.094</td><td>-0.018</td><td>0.5 %</td></tr><tr><td>3</td><td><span class='tag ok'>goal</span></td><td>47.4</td><td>+0.085</td><td>-0.071</td><td>2.3 %</td></tr><tr><td>4</td><td><span class='tag ok'>goal</span></td><td>47.0</td><td>+0.077</td><td>+0.002</td><td>0.0 %</td></tr></table></div><h4>Worst case d* (from V)</h4><div class='tw'><table><tr><th>task</th><th>outcome</th><th>time s</th><th>smallest true SDF − 0.25 m</th><th>smallest V m</th><th>steps with V ≤ 0</th></tr><tr><td>0</td><td><span class='tag bad'>collision</span></td><td>35.4</td><td>-0.001</td><td>-0.074</td><td>10.7 %</td></tr><tr><td>1</td><td><span class='tag bad'>collision</span></td><td>13.1</td><td>-0.001</td><td>-0.019</td><td>0.9 %</td></tr><tr><td>2</td><td><span class='tag bad'>collision</span></td><td>28.7</td><td>-0.004</td><td>-0.040</td><td>2.9 %</td></tr><tr><td>3</td><td><span class='tag bad'>collision</span></td><td>30.5</td><td>-0.001</td><td>-0.105</td><td>7.3 %</td></tr><tr><td>4</td><td><span class='tag bad'>collision</span></td><td>3.2</td><td>-0.000</td><td>-0.169</td><td>41.8 %</td></tr></table></div></details>
+<p>Note: even with no disturbance, V dips below 0 for up to 2.4 % of the steps (down to −0.07 m) without a collision. Section 3c explains why.</p>
+
+<h2 id="boundary">3 · Boundary-state test</h2>
+<p><b>Method.</b> While log-MPPI drove the runs of section 2, every state where V entered the band |V| &lt; 1 cm was saved together with the controller's current plan. A saved state is then re-started and run for 6 s (the horizon of V) under three variants: log-MPPI with no disturbance, log-MPPI + d*, and the safe control u_safe + d*.</p>
+
+<h3>3a. The boundary state before each collision of the worst-case runs (5 states)</h3>
+<p>For each of the 5 collisions in Table 2, this is the last moment before the crash at which V was within 1 cm of zero.</p>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> The 5 boundary states that preceded a collision, re-run for 6 s (collision at true SDF ≤ 0.25 m)</p>
+<div class="tw"><table>
+<tr><th>Variant, from the same 5 states</th><th>Collisions within 6 s</th><th>Time to collision</th></tr>
+<tr><td>log-MPPI, no disturbance</td><td>1/5</td><td>4.44 s (task 4)</td></tr>
+<tr><td><b>log-MPPI + worst case d*</b></td><td><b>5/5</b></td><td><b>0.12, 0.12, 0.24, 0.30, 1.14 s</b> (median 0.24 s)</td></tr>
+<tr><td><b>u_safe + worst case d*</b></td><td><b>1/5</b></td><td>0.40 s (task 3)</td></tr>
+</table></div>
+<p><b>Figure 2.</b> Each panel: the robot (grey disc, radius 0.25 m) on the V = 0 boundary (purple dashed line, drawn for the robot's heading), the true SDF = 0.25 m level (magenta dashed line; the robot collides when its centre reaches it), and the two paths against d* (red: log-MPPI + d*, green: u_safe + d*). The log-MPPI command at the boundary state is in each panel title.</p>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step1/boundary_cases.png"><img class="fig" src="../results/stage4/step1/boundary_cases.png?v=r025" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> The last boundary state before each of the 5 collisions of the worst-case runs, re-run for 6 s against d* with log-MPPI (red) and with the safe control u_safe (green). Grey disc = robot, purple dashed = V = 0 at the robot’s heading, magenta dashed = true SDF = 0.25 m, x = collision.</figcaption></figure>
+<ul>
+<li>In four panels log-MPPI is passing an obstacle at about 1 m/s. d* pushes it sideways and turns it toward the obstacle; the robot centre reaches the 0.25 m level 0.1–0.3 s later.</li>
+<li>In the task 4 panel the robot is almost stopped (0.05 m/s); d* still pushes it to the level within 1.1 s.</li>
+<li><b>The safe control survives in 4 of 5.</b> In the task 3 panel it does not: starting at V = +0.007 m, the true SDF comes down to <b>0.2497 m at 0.40 s, 0.3 mm inside the level</b>, and the run is counted as a collision. With the earlier 0.24 m radius this run was counted as safe.</li>
+<li><b>The task 1 state</b> (second panel) starts with a true SDF of 0.280 m and a decoded SDF of 0.237 m, i.e. already inside the decoded obstacle. u_safe gets away with a smallest true SDF of 0.2506 m, 0.6 mm above the level.</li>
+<li>Without d*, log-MPPI gets through from 4 of the 5 states; the task 4 state collides after 4.4 s.</li>
+</ul>
+<div class="callout warn"><b>Reading.</b> These 5 states sit on V ≈ 0, which means “the best control just touches the 0.25 m level”. With the collision level set to that same 0.25 m, the outcome of u_safe is decided by fractions of a millimetre (−0.3 mm and +0.6 mm in two of the five). One u_safe collision in five is therefore not evidence that u_safe is the wrong control; it shows that there is no margin at V = 0. The LRSF threshold of +0.005 m is what has to provide it.</div>
+
+<h3>3b. Other boundary states (15 states spread over tasks and runs)</h3>
+<p>These are boundary states picked evenly from the runs of section 2, whether or not a collision followed.</p>
+<p id="tab4" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> The 15 spread boundary states, re-run for 6 s: collisions with the true obstacles and with the VAE-decoded obstacles (both at 0.25 m)</p>
+<div class="tw"><table>
+<tr><th>Variant, from the same 15 states</th><th>Collisions with the true SDF within 6 s</th><th>Collisions with the decoded SDF within 6 s</th></tr>
+<tr><td>log-MPPI, no disturbance</td><td>1/15</td><td>8/15</td></tr>
+<tr><td>log-MPPI + worst case d*</td><td>5/15</td><td><b>13/15</b></td></tr>
+<tr><td>u_safe + worst case d*</td><td><b>0/15</b></td><td>7/15</td></tr>
+</table></div>
+<div class="callout" style="font-size:.93rem"><b>Side notes to Table 4.</b>
+<ul>
+<li><b>u_safe + d*, 7/15 decoded:</b> these counts do <b>not</b> show that the safe control is not optimally safe.
+  <ul>
+  <li><b>2 start inside the decoded unsafe region:</b> the decoded SDF at the robot is 0.237 and 0.243 m at t = 0.</li>
+  <li><b>1 starts with V = −0.008 m</b>, i.e. already inside the V &lt; 0 set, and the change of the decoded SDF from one re-sensed window to the next (VAE reconstruction error) lowers V further while u_safe holds V constant inside each window. Smallest decoded SDF 0.213 m.</li>
+  <li><b>4 graze the level:</b> smallest decoded SDF 0.242, 0.243, 0.246 and 0.248 m, i.e. 2 to 8 mm below 0.25 m, after 1.5–1.9 s. Starting on V ≈ 0, touching the level is the expected outcome of the optimal control.</li>
+  </ul>
+  The three deepest are examined in <a href="#usafe">section 3d</a>.</li>
+<li><b>log-MPPI + d*, 13/15 decoded:</b> the other 2 runs come within 3 and 7 mm of the decoded level (smallest decoded SDF 0.253 and 0.257 m). Details: <a href="#survivors">section 3e</a>.</li>
+<li><b>True versus decoded for log-MPPI + d*:</b> 4 of the 5 true collisions are also decoded collisions. The fifth has a true collision at 0.18 s while its decoded SDF never goes below 0.253 m.</li>
+</ul></div>
+<p><b>How the decoded column is counted.</b> Along each run the window is re-sensed at every pose, encoded and decoded by the VAE, and the decoded SDF is read at the robot. A decoded collision means it drops to 0.25 m or less before the run stops (at a true collision, at the goal, or after 6 s).</p>
+<p>The one true collision with no disturbance is task 4 at t = 1.8 s, a tight start. Section 3c explains, on two of these states, why a decoded collision is not a true one.</p>
+
+<h3 id="why">3c. Why log-MPPI + d* does not always collide, and why V rises again</h3>
+<div class="callout"><b>Theory, with the HJI-VI.</b> With g(x) = SDF(x) − 0.25 m and H(x, ∇V) = max<sub>u</sub> min<sub>d</sub> ∇V·f(x, u, d), the value function with horizon T solves
+<pre>0 = min{ g(x) − V(x, t) ,  ∂V/∂t + H(x, ∇V) } ,      V(x, T) = g(x) ,      t ∈ [0, T]</pre>
+<p>The network represents V(x, 0) for T = 6 s, no discount. V does not get larger when the horizon gets longer, so ∂V/∂t ≥ 0 in this backward form. At every state one of the two terms is the active one:</p>
+<div class="tw"><table>
+<tr><th>Active term</th><th>What it says</th><th>What V may do along a trajectory under the worst-case disturbance</th></tr>
+<tr><td><b>V &lt; g</b>: ∂V/∂t + H = 0</td><td>H = −∂V/∂t ≤ 0, and H = 0 where V no longer changes with the horizon</td><td><b>V cannot increase</b>, for any control. It stays constant with the optimal control and decreases otherwise. This is your argument, and it is correct.</td></tr>
+<tr><td><b>V = g</b>: obstacle term active</td><td>The clearance right now is the worst point of the best future. Only ∂V/∂t + H ≥ 0 is required, so H &gt; 0 is allowed.</td><td><b>V follows g</b> and can increase when the robot moves away from the obstacle.</td></tr>
+</table></div>
+<p>So from a state with V = 0 &lt; g, a non-optimal controller against d* makes V negative, and for an exact V on the true obstacles a collision follows. V can only come back up after it has reached g, i.e. after the robot is at its closest point.</p>
+<p><b>Correction of my earlier text.</b> I wrote that the learned V “violates the theory” and that re-sensing the window was probably not the cause. Both statements were wrong. The numbers below show the learned V follows the two cases above closely. The catch is which g it uses.</p></div>
+
+<div class="callout ok"><b>The answer in one sentence.</b> The value function is solved for the obstacles <b>as decoded by the VAE</b>, and in these places the decoded obstacles are 6–15 cm fatter than the real ones: in the decoded world the robot does reach contact (which is why V goes negative), in the real world it still has 5–10 cm, and V rises afterwards because it then sits on the branch V = g<sub>decoded</sub> and the decoded clearance grows as the robot leaves the gap.</div>
+
+<p><b>Figure 3 (videos).</b> One video per case, played at about half speed. Left: the window re-sensed at every step, as in the simulation. Middle: the first window kept fixed, with V = 0 redrawn for the robot's current heading. Right: the signals, with a time cursor. Orange is the new element: the VAE-decoded SDF = 0.25 m line, i.e. the obstacle boundary the value function was solved for.</p>
+<figure id="fig3" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_nocollision_row1.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_nocollision_row2.mp4?v=r025"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 3.</b> Videos of the two boundary states from which log-MPPI + d* does not collide (top: row 1, task 0 at t = 24.4 s; bottom: row 2, task 0 at t = 10.6 s). Purple dashed = V = 0 at the robot's heading, shaded on the V &lt; 0 side; orange = VAE-decoded SDF = 0.25 m; magenta dashed = true SDF = 0.25 m; blue = 5 m sensing window; red = path. Right panel: V re-sensed (purple), V in the fixed first window (blue, until the robot leaves it), true SDF − 0.25 m (magenta), decoded SDF − 0.25 m (orange); the orange dotted line marks the first decoded contact (decoded SDF ≤ 0.25 m).</figcaption></figure>
+
+<figure id="fig4" style="margin:14px 0"><a href="../results/stage4/step1/boundary_nocollision.png"><img class="fig" src="../results/stage4/step1/boundary_nocollision.png?v=r025" alt="Signals of the two no-collision cases"></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 4.</b> The same two runs as still plots (one per row). Left: V at the robot (purple), VAE-decoded SDF − 0.25 m (orange) and true SDF − 0.25 m (magenta); solid = log-MPPI + d*, dashed = u_safe + d*. Right: ∇V·f for the log-MPPI command with d* (red) and H = max<sub>u</sub> min<sub>d</sub> ∇V·f (blue), at every control step. Orange shading = steps where V is within 3 cm of the decoded SDF − 0.25 m (the branch V = g).</figcaption></figure>
+
+<p id="tab5" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 5.</b> Numbers for the two cases (log-MPPI + d*, 6 s)</p>
+<div class="tw"><table>
+<tr><th></th><th>Row 1</th><th>Row 2</th></tr>
+<tr><td>At the boundary state: V / decoded SDF − 0.25 / true SDF − 0.25</td><td>+0.004 / +0.095 / +0.190 m</td><td>+0.001 / +0.034 / +0.079 m</td></tr>
+<tr><td>At the lowest V of the first 2 s (row 1: t = 0.24 s, row 2: t = 0.34 s): V / decoded / true</td><td><b>-0.085 / -0.015 / +0.103 m</b></td><td>-0.011 / +0.006 / +0.061 m</td></tr>
+<tr><td>Smallest clearance in 6 s: decoded SDF − 0.25 / true SDF − 0.25 (collision at 0)</td><td><b>-0.036 / +0.049 m</b></td><td><b>-0.010 / +0.006 m</b></td></tr>
+<tr><td>Decoded minus true clearance at the robot: mean / largest gap</td><td>-8.0 / -15.1 cm</td><td>-6.0 / -15.0 cm</td></tr>
+<tr><td>While V rises: share of steps with V within 3 cm of the decoded clearance</td><td>80 %</td><td>80 %</td></tr>
+<tr><td>H on the branch V = g<sub>decoded</sub>: median / share of steps with H &gt; 0</td><td>+0.27 m/s / 92 %</td><td>+0.16 m/s / 91 %</td></tr>
+<tr><td>H off that branch (V &lt; g<sub>decoded</sub>): median</td><td><b>-0.005 m/s</b></td><td><b>+0.015 m/s</b></td></tr>
+<tr><td>Change of V from the start to its lowest point: total = motion inside the current window + window update</td><td>-0.089 = -0.048 -0.042 m</td><td>-0.013 = +0.007 -0.019 m</td></tr>
+<tr><td>Change of V in the following 1 s: total = motion inside the current window + window update</td><td><b>+0.116 = -0.046 +0.162 m</b></td><td>+0.254 = +0.251 +0.003 m</td></tr>
+</table></div>
+
+<h4>Row 1, step by step (your two questions)</h4>
+<ol class="steps">
+<li><b>0 to 0.24 s: V falls from 0 to −0.085 m, as the theory says.</b> V = 0 is below the decoded clearance (+0.095 m), so the PDE term is active: the best possible rate is H ≈ 0 (−0.008 m/s) and the log-MPPI command gives −0.11 m/s. log-MPPI drives at 0.86 m/s into a gap between two obstacles.</li>
+<li><b>Why there is no collision.</b> In the video the orange line (decoded obstacles) closes that gap: the two obstacles and their neighbours are merged into one blob. At 0.24 s the decoded clearance at the robot is −0.015 m, so <b>in the decoded world the robot is in contact</b>, and V = −0.085 m is the value function saying exactly that. The true clearance at the same moment is <b>+0.103 m</b>. Over the whole run the decoded clearance goes down to −0.036 m and the true one never below +0.049 m. The real gap is wide enough for log-MPPI even with d* pushing.</li>
+<li><b>0.24 to about 0.8 s: why V starts to rise from −0.085 m.</b> The robot's motion inside one fixed window would lower V further (−0.046 m over the next second). The rise comes from the <b>window update</b> (+0.162 m): every step the window is re-sensed and the VAE decodes a new SDF, and as the robot moves into the gap the decoded clearance at the robot improves from −0.015 to +0.03 m while the true clearance stays near +0.09 m. Each re-sensed window is a new value-function problem, so the HJI-VI does not bind V from one window to the next.</li>
+<li><b>After about 0.8 s: V sits on the branch V = g.</b> From then on V equals the decoded clearance within about 3 cm (orange and purple curves on top of each other, orange shading in Figure 4). On that branch V may rise, and it does, because the robot leaves the gap. The network's own H confirms the two branches: median +0.27 m/s on the branch V = g, and <b>−0.005 m/s, practically 0, off it</b>, which is what the HJI-VI requires.</li>
+</ol>
+<p><b>Row 2</b> shows the same pattern without a deep dip (decoded contact at 2.06 s, no true collision): V stays within about 3 cm of the decoded clearance for 80 % of the rising steps, H is ≈ 0 (+0.015 m/s) off the branch, and the decoded clearance is on average 6 cm below the true one. Here the true clearance gets as low as 0.006 m at 2.3 s; V ≈ +0.01 m at that moment.</p>
+
+<div class="callout warn"><b>What this means.</b>
+<ul>
+<li><b>The value network is consistent with the HJI-VI, for the decoded obstacles.</b> I withdraw the “learned V violates the theory” reading.</li>
+<li><b>The conservatism comes from the VAE.</b> The decoded obstacles are fatter (6–8 cm on average at the robot here, up to 15 cm) and narrow gaps between obstacles are closed. This matches the Stage 1 finding and the VAE's training penalty against over-estimating clearance; the forest shapes are also outside its training data.</li>
+<li><b>d* is the worst case for the decoded world.</b> A collision is only guaranteed in that world. In the real world it happens where decoded and true obstacles nearly coincide, which is the situation of the 5 states in Figure 2 (purple and magenta lines close together).</li>
+<li><b>Re-sensing every step matters.</b> V at the robot is not one function along a run but a sequence of value functions, one per window. Statements such as “V cannot rise under d*” hold inside one fixed window only.</li>
+</ul></div>
+<p><b>Checks behind these statements.</b> (1) The decoded clearance was obtained by decoding the latent of every re-sensed window and reading the SDF at the robot. (2) The split “motion inside the window + window update” uses V evaluated twice per step: at the robot's next pose in the current window, and at the origin of the next window. (3) A second experiment kept the first window fixed in the loop (V, ∇V and d* all from it): in row 1 the robot again gets through without collision, with true clearance never below +0.059 m. That fixed-window V is only meaningful until the robot nears the window border (about 3–4 s), because everything outside the window counts as an obstacle.</p>
+<p><b>Consequence for LRSF (Step 2):</b> the filter will be conservative by the VAE's margin: it will switch to the safe control in gaps that are really passable, so the robot may be slowed or stopped there. I will measure this in Steps 2–3.</p>
+
+<h3 id="usafe">3d. The decoded collisions with u_safe + d*: the three deepest</h3>
+<div class="callout ok"><b>Short answer.</b> Of the 7 decoded collisions of u_safe + d* in Table 4, four only graze the level (2–8 mm). The three that go deepest are shown here, and none is the safe control failing inside one value-function problem. <b>Two start inside the decoded obstacle</b> (decoded SDF 0.237 and 0.243 m at t = 0). <b>The third starts with V slightly negative</b> (−0.008 m); u_safe holds V constant inside each window, and the decoded clearance comes down to meet it at 1.56 s. None of the three is a true collision, but case 1 misses one by 0.6 mm.</div>
+<p>The three were re-run with full logging; u_safe + d* has no randomness, and the re-runs reproduce the stored paths exactly (0.0000 m difference). d* and u_safe both come from the re-sensed window (section 1b).</p>
+<figure id="fig5" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_usafe_row1.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_usafe_row2.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_usafe_row3.mp4?v=r025"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 5.</b> Videos of the three boundary states where u_safe + d* goes deepest into the decoded obstacle (top to bottom: cases 1, 2, 3). Same layout and colours as Figure 3, zoomed in on the path; the path is green. The orange dotted line in the right panel marks the first decoded contact (decoded SDF ≤ 0.25 m). Case 2 is short because the run reaches the task goal after 0.78 s.</figcaption></figure>
+<figure id="fig6" style="margin:14px 0"><a href="../results/stage4/step1/boundary_usafe.png"><img class="fig" src="../results/stage4/step1/boundary_usafe.png?v=r025" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 6.</b> The same three runs as still plots (one per row), in the style of Figure 4. Left: V at the robot (purple), VAE-decoded SDF − 0.25 m (orange), true SDF − 0.25 m (magenta), V in the fixed first window (blue); 0 is the collision level for both SDFs. Right: ∇V·f for the applied control with d* and H (they coincide, because u_safe is the maximiser), the applied v (grey) and ω (olive) on the right axis, and orange shading where V is within 3 cm of the decoded clearance.</figcaption></figure>
+<p id="tab9" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 9.</b> The three deepest decoded collisions with u_safe + d*</p>
+<div class="tw"><table><tr><th></th><th>Case 1</th><th>Case 2</th><th>Case 3</th></tr><tr><td>Boundary state</td><td>task 1, t = 13.0 s</td><td>task 2, t = 41.1 s</td><td>task 4, t = 1.8 s</td></tr><tr><td>At the start: V / decoded SDF / true SDF</td><td>-0.002 m / 0.237 m / 0.280 m</td><td>+0.003 m / 0.243 m / 0.369 m</td><td>-0.008 m / 0.440 m / 0.522 m</td></tr><tr><td>First decoded contact (decoded SDF ≤ 0.25 m)</td><td><b>t = 0.00 s</b></td><td><b>t = 0.00 s</b></td><td><b>t = 1.56 s</b></td></tr><tr><td>Time spent at or below 0.25 m (decoded)</td><td>0.62 s</td><td>0.22 s</td><td>0.62 s</td></tr><tr><td>Smallest decoded SDF, and when</td><td>0.202 m at 0.36 s</td><td>0.221 m at 0.04 s</td><td>0.213 m at 1.88 s</td></tr><tr><td><b>Smallest true SDF in the run</b> (collision at 0.250)</td><td><b>0.2506 m</b></td><td><b>0.3639 m</b></td><td><b>0.2712 m</b></td></tr><tr><td>Change of V from the start to the first decoded contact: total = motion inside the window + window update</td><td>+0.000 = +0.000 +0.000 m</td><td>+0.000 = +0.000 +0.000 m</td><td>-0.027 = +0.002 -0.029 m</td></tr><tr><td>Decoded minus true SDF at the robot, mean over the run</td><td>-11.8 cm</td><td>-6.9 cm</td><td>-8.3 cm</td></tr><tr><td>Share of steps with v = 1 (otherwise v = 0)</td><td>46 %</td><td>100 %</td><td>25 %</td></tr></table></div>
+<h4>Case by case</h4>
+<ol class="steps">
+<li><b>Case 1: inside the decoded obstacle from the first step, and a near miss in the real world.</b> The decoded SDF at the robot is 0.237 m at t = 0 while the true SDF is 0.280 m; V = −0.002 m. u_safe drives away (v = 1, ω = −1) and V and the decoded clearance rise together. <b>The smallest true SDF is 0.2506 m at 0.36 s: 0.6 mm above a true collision.</b></li>
+<li><b>Case 2: the same, with a large decoding error.</b> Decoded SDF 0.243 m at the start, true SDF 0.369 m: the decoded obstacle is about 13 cm fatter here. u_safe drives straight out at v = 1; the run ends at the goal after 0.78 s.</li>
+<li><b>Case 3: V starts negative, and the decoded clearance comes down to it.</b>
+  <ul>
+  <li>At the start V = −0.008 m, decoded SDF 0.440 m, true SDF 0.522 m: V is far below g, so the PDE term of the HJI-VI is active.</li>
+  <li>u_safe is v = 0 and ω = −1: stop and turn. d* pushes the stopped robot toward the obstacle at 0.1 m/s. In 1.56 s the true SDF falls by 0.18 m and the decoded one by 0.19 m.</li>
+  <li>Inside each window u_safe keeps V constant: the motion term is +0.002 m over those 1.56 s, which is what the HJI-VI says for the optimal control. The window updates lower V by 0.029 m.</li>
+  <li>At 1.56 s the decoded SDF reaches 0.25 m and bottoms out at 0.213 m at 1.88 s, close to what V had been showing (about −0.04 m). From there V = g, v switches to 1, and both rise.</li>
+  <li>The true SDF never goes below 0.271 m.</li>
+  </ul></li>
+</ol>
+<div class="callout warn"><b>What I take from this.</b>
+<ul>
+<li><b>Starting inside the decoded obstacle</b> explains cases 1 and 2: the states were selected by |V| &lt; 1 cm, and on the branch V = g that puts the decoded SDF within about 1 cm of 0.25 m, on either side.</li>
+<li><b>Case 3 behaves as the HJI-VI predicts for a state with V &lt; 0</b>: the best control cannot avoid a (decoded) contact, and the depth matches V.</li>
+<li><b>Re-sensing shifts V by a few centimetres</b> even under the optimal control (−0.029 m in case 3). That is several times the LRSF threshold of +0.005 m.</li>
+<li><b>Case 1 and the task 3 state of Table 3 are the cases to watch in Step 2.</b> From V ≈ 0 the safe control ends 0.6 mm above and 0.3 mm below the collision level. LRSF will act a little earlier, at V = +0.005 m.</li>
+</ul></div>
+
+<h3 id="survivors">3e. Why 13 and not 15 with log-MPPI + d*: the four shallowest contacts</h3>
+<div class="callout ok"><b>Short answer.</b> The two runs without a decoded collision come within 3 and 7 mm of the decoded level (smallest decoded SDF 0.253 and 0.257 m). Together with the two shallowest that are counted (0.244 and 0.245 m) they are shown here. In all four the robot arrives at the decoded obstacle surface or within millimetres of it. What does not happen is the <b>extra</b> penetration V predicted: V dips 2.6 to 7 cm below the decoded clearance and then comes back up onto it.</div>
+<p>These are stored runs (log-MPPI has sampling noise, so a re-run would differ). The gradient, the applied control and the clearances along each stored path were rebuilt afterwards: the window is re-sensed at every stored pose, and the control follows exactly from two consecutive poses and d*. The rebuilt V matches the stored V to within 2 mm.</p>
+<figure id="fig7" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_survivors_row1.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_survivors_row2.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_survivors_row3.mp4?v=r025"></video><div style="height:10px"></div><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step1/videos/boundary_survivors_row4.mp4?v=r025"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 7.</b> Videos of the four log-MPPI + d* runs with the shallowest contact with the decoded obstacle (top to bottom: cases 1 to 4; cases 3 and 4 are the two without a decoded collision). Same layout and colours as Figure 3; the path is red. The videos show the full 6 s of the stored paths; in case 3 the magenta dotted line marks the true collision at 0.18 s.</figcaption></figure>
+<figure id="fig8" style="margin:14px 0"><a href="../results/stage4/step1/boundary_survivors.png"><img class="fig" src="../results/stage4/step1/boundary_survivors.png?v=r025" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 8.</b> The same four runs as still plots (one per row), in the style of Figures 4 and 6. Left: V at the robot (purple), VAE-decoded SDF − 0.25 m (orange), true SDF − 0.25 m (magenta), V in the fixed first window (blue); 0 is the collision level for both SDFs. Right: ∇V·f for the log-MPPI command with d* (red), H (blue), the applied v (grey) and ω (olive), and orange shading where V is within 3 cm of the decoded clearance.</figcaption></figure>
+<p id="tab10" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 10.</b> The four log-MPPI + d* runs with the shallowest decoded contact</p>
+<div class="tw"><table><tr><th></th><th>Case 1</th><th>Case 2</th><th>Case 3</th><th>Case 4</th></tr><tr><td>Boundary state</td><td>task 0, t = 70.0 s</td><td>task 0, t = 24.5 s</td><td>task 1, t = 21.7 s</td><td>task 2, t = 4.9 s</td></tr><tr><td>At the start: V / decoded SDF / true SDF</td><td>+0.009 m / 0.317 m / 0.384 m</td><td>+0.006 m / 0.355 m / 0.463 m</td><td>+0.007 m / 0.301 m / 0.295 m</td><td>+0.009 m / 0.297 m / 0.378 m</td></tr><tr><td><b>Smallest decoded SDF at the robot</b> (collision at 0.250)</td><td><b>0.244 m</b> at 0.60 s</td><td><b>0.245 m</b> at 0.56 s</td><td><b>0.253 m</b> at 0.22 s</td><td><b>0.257 m</b> at 0.60 s</td></tr><tr><td>Decoded collision counted in Table 4</td><td>yes</td><td>yes</td><td><b>no</b></td><td><b>no</b></td></tr><tr><td><b>Smallest true SDF</b> (collision at 0.250)</td><td>0.3065 m</td><td>0.3081 m</td><td>0.2493 m → <b>true collision</b></td><td>0.3090 m</td></tr><tr><td>Lowest V, and when</td><td>-0.028 m at 0.26 s</td><td>-0.067 m at 0.72 s</td><td>-0.003 m at 0.02 s</td><td>-0.018 m at 0.60 s</td></tr><tr><td>V below the decoded clearance at that moment (penetration V predicts but which does not happen)</td><td><b>-3.0 cm</b></td><td><b>-7.0 cm</b></td><td><b>-3.5 cm</b></td><td><b>-2.6 cm</b></td></tr><tr><td>Change of V from the start to its lowest point: total = motion inside the window + window update</td><td>-0.038 = -0.047 +0.010 m</td><td>-0.073 = -0.098 +0.025 m</td><td>-0.010 = -0.002 -0.008 m</td><td>-0.028 = -0.056 +0.028 m</td></tr><tr><td>Change of V in the following 1 s: total = motion inside the window + window update</td><td>+0.243 = +0.213 +0.030 m</td><td>+0.296 = +0.280 +0.016 m</td><td>+0.162 = +0.185 -0.023 m</td><td>+0.276 = +0.235 +0.041 m</td></tr><tr><td>While V rises: share of steps with V within 3 cm of the decoded clearance</td><td>99 %</td><td>88 %</td><td>98 %</td><td>90 %</td></tr><tr><td>Mean speed commanded by log-MPPI</td><td>0.87 m/s</td><td>0.91 m/s</td><td>0.92 m/s</td><td>0.92 m/s</td></tr></table></div>
+<h4>What the numbers say</h4>
+<ol class="steps">
+<li><b>The first part follows the theory.</b> In cases 1, 2 and 4 the state starts on the PDE branch (V ≈ 0, decoded SDF 0.30 to 0.36 m). log-MPPI drives on at about 0.9 m/s, which is not the optimal control, and the motion inside the window lowers V by 0.05 to 0.10 m. The decoded SDF falls as well and reaches about 0.25 m: <b>the robot arrives at the decoded obstacle surface</b>.</li>
+<li><b>Then V is lower than what happens.</b> At its lowest point V is 3.0 cm (case 1), 7.0 cm (case 2) and 2.6 cm (case 4) below the decoded clearance. On the PDE branch that gap is the further loss of clearance V expects under the worst-case disturbance. It does not occur: the decoded SDF stops at 0.244, 0.245 and 0.257 m.</li>
+<li><b>V then returns onto the decoded clearance and rises with it.</b> In the following second V rises by 0.24 to 0.30 m, almost all of it from the robot's motion inside the window. During the rises V is within 3 cm of the decoded clearance in 88–99 % of the steps: the branch V = g, where rising is allowed.</li>
+<li><b>Case 3 is a true collision without a decoded one.</b> V never goes below −0.003 m and the decoded SDF bottoms out at 0.253 m, but the <b>true SDF reaches 0.2499 m at 0.18 s</b> (it goes on to 0.2493 m). Here the decoded SDF is 3 mm on the optimistic side at the moment that matters. The distances are fractions of a millimetre, but it shows that the decoded SDF is not always the more cautious of the two.</li>
+</ol>
+<div class="callout warn"><b>Why the predicted extra penetration does not happen (cases 1, 2, 4).</b> I can bound it but not pin it to one cause:
+<ul>
+<li><b>It is about the size of the value network's error.</b> The README gives 1 cm mean error and 4.5 cm for 99 % of states on its own test set. 2.6 and 3.0 cm are inside that. <b>7.0 cm in case 2 is not</b>, and the forest is outside the training data.</li>
+<li><b>The applied d* is not the best disturbance play inside one window.</b> It is the first move of each re-sensed window's worst case, chained (section 1b).</li>
+<li><b>Re-sensing helps the robot a little here:</b> the window updates add +0.01 to +0.03 m to V on the way down.</li>
+</ul>
+What I can say firmly: from all 15 boundary states, log-MPPI + d* brings the robot to the decoded obstacle surface or within 7 mm of it (smallest decoded SDF between 0.19 and 0.257 m).</div>
+
+<h2 id="timing">4 · Time per control step (no budget enforced)</h2>
+<p id="tab6" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 6.</b> Time per control step</p>
+<div class="tw"><table>
+<tr><th>Piece</th><th>Median</th><th>95th percentile</th></tr>
+<tr><td>Sensing (window occupancy)</td><td>2.2 ms</td><td>—</td></tr>
+<tr><td>log-MPPI (2496 samples)</td><td>11.7 ms</td><td>12.5 ms</td></tr>
+<tr><td>SDF + VAE encode</td><td>7.6 ms</td><td>7.8 ms</td></tr>
+<tr><td>V and ∇V at the robot</td><td>4.8 ms</td><td>7.7 ms</td></tr>
+<tr><td><b>Total</b></td><td><b>≈ 26 ms</b></td><td></td></tr>
+</table></div>
+<p>The encode time (7.6 ms) is higher than the 4.9 ms I quoted in the plan because it includes building the SDF from the occupancy grid on the CPU (about 2.5 ms).</p>
+
+<h2>5 · Notes carried forward</h2>
+<ul>
+<li><b>For Step 2 (LRSF):</b> collision radius 0.25 m and threshold V ≤ +0.005 m. From states on V ≈ 0 the safe control ends within a millimetre of the collision level (Table 3, section 3d), and re-sensing alone moves V by about 3 cm, so I will report how often LRSF with this threshold still reaches the level.</li>
+<li><b>For you, later:</b> thorough verification of d* belongs to the value-function training. A disc-shaped disturbance bound is the more practical model.</li>
+<li><b>Files:</b> <code>results/stage4/step1/</code>: <code>runs/</code>, <code>summary.json</code>, <code>boundary_test.json</code>, <code>boundary_last.json</code>, <code>boundary_report_stats.json</code> (Tables 3–4), <code>boundary_nocollision.json</code> and <code>case_analysis.json</code> (Table 5), figures, <code>videos/</code> (Figure 3; not in git), text logs. The raw files still contain the empirical adversarial runs; they are only left out of this page. <code>logs/</code> and the two <code>.pkl</code> path files are large and not for git.</li>
+</ul>
+<h4>How to re-run</h4>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+# NOTE: the numbers on this page come from runs simulated with radius 0.24 m and recounted at 0.25 m by
+#       scripts/s4_step1_recount.py. The scripts now default to 0.25 m, so a fresh run differs slightly.
+for d in none worst_case; do $PY scripts/s4_runs.py --controller log_mppi --disturbance $d --out step1 --save-branches; done
+$PY scripts/s4_worst_case.py run --n 30          # spread boundary states
+$PY scripts/s4_worst_case.py run --select last   # the boundary state before each collision
+$PY scripts/s4_worst_case.py plot                # Figure 2, boundary_report_stats.json (Tables 3-4)
+$PY scripts/s4_worst_case.py nocollision                             # re-run the two no-collision cases
+$PY scripts/s4_step1_case_video.py analyse &amp;&amp; $PY scripts/s4_step1_case_video.py video   # Table 5, Figure 3 videos
+$PY scripts/s4_worst_case.py plot_nocollision                        # Figure 4
+$PY scripts/s4_step1_decoded_collisions.py                           # decoded SDF along the boundary-state runs
+$PY scripts/s4_step1_recount.py                                      # Tables 2-4 at collision radius 0.25 m
+$PY scripts/s4_step1_case_video.py prepare_usafe                     # section 3d: re-run the 3 u_safe cases
+$PY scripts/s4_step1_case_video.py analyse boundary_usafe u_safe case_usafe        # Table 9
+$PY scripts/s4_step1_case_video.py video case_usafe boundary_usafe "decoded SDF reaches 0.24 m" 1.4   # Figure 5
+$PY scripts/s4_step1_case_video.py signals case_usafe boundary_usafe.png           # Figure 6
+$PY scripts/s4_step1_case_video.py prepare_survivors                 # section 3e: the 4 stored log-MPPI + d* runs
+$PY scripts/s4_step1_case_video.py analyse boundary_survivors log_mppi case_survivors 0   # Table 10
+$PY scripts/s4_step1_case_video.py video case_survivors boundary_survivors "decoded SDF stays above 0.24 m"   # Figure 7
+$PY scripts/s4_step1_case_video.py signals case_survivors boundary_survivors.png "..."   # Figure 8
+$PY scripts/s4_step1_maps.py                     # Figure 1</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

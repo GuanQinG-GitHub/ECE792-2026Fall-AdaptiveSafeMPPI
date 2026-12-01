@@ -1,0 +1,974 @@
+{
+ "gap075": {
+  "gap": 0.75,
+  "n_obstacles": 600,
+  "occupied": 0.078249,
+  "free_clear_ge_05": 0.31095816549154814,
+  "variants": {
+   "nominal_none": {
+    "name": "nominal MPPI alone, no disturbance",
+    "goals": 2,
+    "collisions": 1,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 80.0,
+      "min_clearance": 0.12480937645610574,
+      "V_min": 0.05401219055056572,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2997395567912301,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.4940377661498269
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 52.46,
+      "min_clearance": 0.061909640135348665,
+      "V_min": 0.015766732394695282,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2994143190829235,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.4160606249357617
+     },
+     {
+      "task": 2,
+      "outcome": "collision",
+      "time_s": 1.22,
+      "min_clearance": -0.004883298833797234,
+      "V_min": -0.07204824686050415,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.26229508196721313,
+      "final_dist": 38.38328133493676,
+      "route_min_clear": 0.30714484381120355,
+      "median_clear": 0.3598879482483792
+     }
+    ]
+   },
+   "nominal_worst_case": {
+    "name": "nominal MPPI alone, d*",
+    "goals": 0,
+    "collisions": 3,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "collision",
+      "time_s": 4.1,
+      "min_clearance": -0.00015507688517024665,
+      "V_min": -0.024620421230793,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.04390243902439024,
+      "final_dist": 59.44874693270313,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.9075159100614274
+     },
+     {
+      "task": 1,
+      "outcome": "collision",
+      "time_s": 13.42,
+      "min_clearance": -0.0022466510225067904,
+      "V_min": 0.011489152908325195,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 29.710679077258828,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.409480681052917
+     },
+     {
+      "task": 2,
+      "outcome": "collision",
+      "time_s": 1.04,
+      "min_clearance": -0.008662434040110911,
+      "V_min": -0.11826787889003754,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.2692307692307692,
+      "final_dist": 38.378565350396684,
+      "route_min_clear": 0.30714484381120355,
+      "median_clear": 0.3687338224873615
+     }
+    ]
+   },
+   "log_mppi_worst_case": {
+    "name": "log-MPPI alone, d*",
+    "goals": 2,
+    "collisions": 1,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 80.74,
+      "min_clearance": 0.005334583901395684,
+      "V_min": -0.021808601915836334,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0032202130294773346,
+      "final_dist": 0.29851680345332393,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.4758350589983744
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 53.34,
+      "min_clearance": 0.01704696297092595,
+      "V_min": -0.025119855999946594,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.01124859392575928,
+      "final_dist": 0.2997599407189383,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.3269101596093926
+     },
+     {
+      "task": 2,
+      "outcome": "collision",
+      "time_s": 17.38,
+      "min_clearance": -0.002179363023558367,
+      "V_min": -0.07180368900299072,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0379746835443038,
+      "final_dist": 26.994371533773972,
+      "route_min_clear": 0.30714484381120355,
+      "median_clear": 0.3574954207633376
+     }
+    ]
+   },
+   "nominal_lrsf_m_worst_case": {
+    "name": "nominal MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 91.22,
+      "min_clearance": 0.09155684827758787,
+      "V_min": 0.003335997462272644,
+      "filter_on_pct": 10.370532777899584,
+      "switches": 166,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29898632240619955,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.41762068842030386
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 63.54,
+      "min_clearance": 0.0984936136985915,
+      "V_min": -0.011617884039878845,
+      "filter_on_pct": 11.205539817437835,
+      "switches": 130,
+      "share_V_le_0": 0.0009442870632672333,
+      "final_dist": 0.29769277847239106,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.32343047750397014
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 64.68,
+      "min_clearance": 0.09874099227416444,
+      "V_min": -0.019703783094882965,
+      "filter_on_pct": 15.213358070500927,
+      "switches": 154,
+      "share_V_le_0": 0.0018552875695732839,
+      "final_dist": 0.29838753481379343,
+      "route_min_clear": 0.30714484381120355,
+      "median_clear": 0.33096099359773357
+     }
+    ]
+   },
+   "log_mppi_lrsf_m_worst_case": {
+    "name": "log-MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 86.56,
+      "min_clearance": 0.08998362724945042,
+      "V_min": 0.013187073171138763,
+      "filter_on_pct": 10.166358595194085,
+      "switches": 178,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29961813429122597,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.43780087944710666
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 59.300000000000004,
+      "min_clearance": 0.10090580151607398,
+      "V_min": 0.023027673363685608,
+      "filter_on_pct": 11.804384485666104,
+      "switches": 138,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2976523997573593,
+      "route_min_clear": 0.23473523258143975,
+      "median_clear": 0.32015783244300433
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 62.620000000000005,
+      "min_clearance": 0.11959408372016433,
+      "V_min": 0.02293001115322113,
+      "filter_on_pct": 14.340466304694985,
+      "switches": 170,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2993210847056794,
+      "route_min_clear": 0.30714484381120355,
+      "median_clear": 0.362993989177989
+     }
+    ]
+   }
+  }
+ },
+ "gap10": {
+  "gap": 1.0,
+  "n_obstacles": 500,
+  "occupied": 0.066054,
+  "free_clear_ge_05": 0.3889539652185458,
+  "variants": {
+   "nominal_none": {
+    "name": "nominal MPPI alone, no disturbance",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 79.76,
+      "min_clearance": 0.11020401115067335,
+      "V_min": 0.013440445065498352,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2984618125141015,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.5203650494656342
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 56.88,
+      "min_clearance": 0.12294834709068164,
+      "V_min": 0.04291117191314697,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2974353935534929,
+      "route_min_clear": 0.30933555185804684,
+      "median_clear": 0.5688343720362813
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 49.160000000000004,
+      "min_clearance": 0.0774516813338022,
+      "V_min": 0.031630486249923706,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2990365107790607,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.50255564348576
+     }
+    ]
+   },
+   "nominal_worst_case": {
+    "name": "nominal MPPI alone, d*",
+    "goals": 0,
+    "collisions": 3,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "collision",
+      "time_s": 68.04,
+      "min_clearance": -0.005463493409899739,
+      "V_min": -0.03123478591442108,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.003233392122281011,
+      "final_dist": 9.848862163133001,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.4646566098267386
+     },
+     {
+      "task": 1,
+      "outcome": "collision",
+      "time_s": 13.9,
+      "min_clearance": -6.632352566954269e-06,
+      "V_min": -0.036762967705726624,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.01870503597122302,
+      "final_dist": 35.289030656217534,
+      "route_min_clear": 0.30933555185804684,
+      "median_clear": 0.5486101849371965
+     },
+     {
+      "task": 2,
+      "outcome": "collision",
+      "time_s": 47.64,
+      "min_clearance": -0.004556404819217957,
+      "V_min": -0.033200524747371674,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.003778337531486146,
+      "final_dist": 1.1556928717869395,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.43416081915362464
+     }
+    ]
+   },
+   "log_mppi_worst_case": {
+    "name": "log-MPPI alone, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 79.82000000000001,
+      "min_clearance": 0.05315501788338595,
+      "V_min": 0.0038390010595321655,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2980765169800866,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.48036216908287466
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 53.74,
+      "min_clearance": 0.02077342472032645,
+      "V_min": -0.019613943994045258,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.002232973576479345,
+      "final_dist": 0.29827799815584244,
+      "route_min_clear": 0.30933555185804684,
+      "median_clear": 0.4839229948675593
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 50.5,
+      "min_clearance": 0.022968565413913566,
+      "V_min": -0.008732326328754425,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0007920792079207921,
+      "final_dist": 0.2996829506259042,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.37906980270637847
+     }
+    ]
+   },
+   "nominal_lrsf_m_worst_case": {
+    "name": "nominal MPPI + LRSF, d*",
+    "goals": 2,
+    "collisions": 0,
+    "not_arrived": 1,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "timeout",
+      "time_s": 196.68,
+      "min_clearance": 0.1277773990258403,
+      "V_min": 0.03478464484214783,
+      "filter_on_pct": 2.3083180801301606,
+      "switches": 78,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.7636364821552005,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 1.3088131981402489
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 61.5,
+      "min_clearance": 0.10417187570095282,
+      "V_min": 0.026816178113222122,
+      "filter_on_pct": 7.186991869918699,
+      "switches": 78,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29656776005829644,
+      "route_min_clear": 0.30933555185804684,
+      "median_clear": 0.46231308223913403
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 56.86,
+      "min_clearance": 0.0889618649740912,
+      "V_min": 0.016015149652957916,
+      "filter_on_pct": 5.838902567710166,
+      "switches": 78,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2976737534972115,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.37721903517047306
+     }
+    ]
+   },
+   "log_mppi_lrsf_m_worst_case": {
+    "name": "log-MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 82.46000000000001,
+      "min_clearance": 0.13720017587900812,
+      "V_min": 0.03139074891805649,
+      "filter_on_pct": 4.778074217802571,
+      "switches": 74,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2999841839508706,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.47651709127523867
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 55.82,
+      "min_clearance": 0.10261912484500574,
+      "V_min": 0.02552581951022148,
+      "filter_on_pct": 6.700107488355428,
+      "switches": 70,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2965470913982431,
+      "route_min_clear": 0.30933555185804684,
+      "median_clear": 0.4725793103771091
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 53.38,
+      "min_clearance": 0.1008270935235065,
+      "V_min": 0.01152677834033966,
+      "filter_on_pct": 7.530910453353316,
+      "switches": 96,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2978897221627101,
+      "route_min_clear": 0.38359489859175544,
+      "median_clear": 0.38528000147287
+     }
+    ]
+   }
+  }
+ },
+ "gap15": {
+  "gap": 1.5,
+  "n_obstacles": 350,
+  "occupied": 0.046554,
+  "free_clear_ge_05": 0.5614853908873707,
+  "variants": {
+   "nominal_none": {
+    "name": "nominal MPPI alone, no disturbance",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 75.58,
+      "min_clearance": 0.2953442590916652,
+      "V_min": 0.20057670772075653,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29905337954981903,
+      "route_min_clear": 0.4814514041753821,
+      "median_clear": 0.6735972750830661
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 55.160000000000004,
+      "min_clearance": 0.21544272319943575,
+      "V_min": 0.11420980840921402,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2964360829723225,
+      "route_min_clear": 0.49348272463962006,
+      "median_clear": 0.6885623058998704
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 47.06,
+      "min_clearance": 0.24418571597472383,
+      "V_min": 0.15200848877429962,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29660577200057026,
+      "route_min_clear": 0.4274207790167761,
+      "median_clear": 0.7024883543160805
+     }
+    ]
+   },
+   "nominal_worst_case": {
+    "name": "nominal MPPI alone, d*",
+    "goals": 2,
+    "collisions": 1,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 81.74,
+      "min_clearance": 0.10463475260217658,
+      "V_min": 0.048285018652677536,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2991410478849838,
+      "route_min_clear": 0.4814514041753821,
+      "median_clear": 0.6036670572889682
+     },
+     {
+      "task": 1,
+      "outcome": "collision",
+      "time_s": 7.74,
+      "min_clearance": -0.0048096123690628545,
+      "V_min": -0.05397023260593414,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.03617571059431524,
+      "final_dist": 38.64002287243884,
+      "route_min_clear": 0.49348272463962006,
+      "median_clear": 0.6559367275649743
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 53.32,
+      "min_clearance": 0.05319662543460002,
+      "V_min": -0.009711287915706635,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0033758439609902473,
+      "final_dist": 0.29808965167385404,
+      "route_min_clear": 0.4274207790167761,
+      "median_clear": 0.5461460152972579
+     }
+    ]
+   },
+   "log_mppi_worst_case": {
+    "name": "log-MPPI alone, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 74.66,
+      "min_clearance": 0.1285839586764515,
+      "V_min": 0.06226196885108948,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29989197640138204,
+      "route_min_clear": 0.4814514041753821,
+      "median_clear": 0.610433795044834
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 52.06,
+      "min_clearance": 0.02996369674765087,
+      "V_min": -0.001788802444934845,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.000768344218209758,
+      "final_dist": 0.2983100955586682,
+      "route_min_clear": 0.49348272463962006,
+      "median_clear": 0.53710001698888
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 48.56,
+      "min_clearance": 0.07567615255307114,
+      "V_min": 0.010438777506351471,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2979735841052083,
+      "route_min_clear": 0.4274207790167761,
+      "median_clear": 0.5675280646058076
+     }
+    ]
+   },
+   "nominal_lrsf_m_worst_case": {
+    "name": "nominal MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 87.2,
+      "min_clearance": 0.1285126192443377,
+      "V_min": 0.04722816124558449,
+      "filter_on_pct": 1.4678899082568808,
+      "switches": 22,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29840172539222093,
+      "route_min_clear": 0.4814514041753821,
+      "median_clear": 0.6361632021298572
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 59.52,
+      "min_clearance": 0.11669041568925287,
+      "V_min": 0.03345296159386635,
+      "filter_on_pct": 5.577956989247312,
+      "switches": 64,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29802789976228794,
+      "route_min_clear": 0.49348272463962006,
+      "median_clear": 0.5328324623298326
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 53.58,
+      "min_clearance": 0.1269522552684922,
+      "V_min": 0.04389841854572296,
+      "filter_on_pct": 3.5834266517357225,
+      "switches": 44,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29765918749479575,
+      "route_min_clear": 0.4274207790167761,
+      "median_clear": 0.5370563042648344
+     }
+    ]
+   },
+   "log_mppi_lrsf_m_worst_case": {
+    "name": "log-MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 75.22,
+      "min_clearance": 0.13251526406845038,
+      "V_min": 0.05222393944859505,
+      "filter_on_pct": 1.1699016219090668,
+      "switches": 20,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2986209399428185,
+      "route_min_clear": 0.4814514041753821,
+      "median_clear": 0.6138429011150572
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 53.78,
+      "min_clearance": 0.11641558680911812,
+      "V_min": 0.037011612206697464,
+      "filter_on_pct": 5.280773521755299,
+      "switches": 56,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29836218294885863,
+      "route_min_clear": 0.49348272463962006,
+      "median_clear": 0.5451919821538049
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 49.58,
+      "min_clearance": 0.13069626461123923,
+      "V_min": 0.045650728046894073,
+      "filter_on_pct": 2.662363856393707,
+      "switches": 38,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29983315880178135,
+      "route_min_clear": 0.4274207790167761,
+      "median_clear": 0.5487224307873948
+     }
+    ]
+   }
+  }
+ },
+ "gap20": {
+  "gap": 2.0,
+  "n_obstacles": 230,
+  "occupied": 0.034047,
+  "free_clear_ge_05": 0.7103109571583711,
+  "variants": {
+   "nominal_none": {
+    "name": "nominal MPPI alone, no disturbance",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 75.68,
+      "min_clearance": 0.2758849402431348,
+      "V_min": 0.1670035719871521,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29999401987238483,
+      "route_min_clear": 0.49545760865846733,
+      "median_clear": 0.9127268716268351
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 55.44,
+      "min_clearance": 0.2084432142844258,
+      "V_min": 0.12236671894788742,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2992925675753454,
+      "route_min_clear": 0.49984661682772535,
+      "median_clear": 0.894181288330927
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 46.94,
+      "min_clearance": 0.24488584704667682,
+      "V_min": 0.14639854431152344,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2980967998730314,
+      "route_min_clear": 0.4660706689462132,
+      "median_clear": 0.8864528542047183
+     }
+    ]
+   },
+   "nominal_worst_case": {
+    "name": "nominal MPPI alone, d*",
+    "goals": 2,
+    "collisions": 1,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 79.2,
+      "min_clearance": 0.10645012865732245,
+      "V_min": 0.015739984810352325,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2993443809323434,
+      "route_min_clear": 0.49545760865846733,
+      "median_clear": 0.842300075943029
+     },
+     {
+      "task": 1,
+      "outcome": "collision",
+      "time_s": 18.76,
+      "min_clearance": -0.0013055634212658651,
+      "V_min": -0.037402622401714325,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.08848614072494669,
+      "final_dist": 29.237700728097213,
+      "route_min_clear": 0.49984661682772535,
+      "median_clear": 0.5671873896544404
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 53.18,
+      "min_clearance": 0.048793641196643533,
+      "V_min": -0.00783221423625946,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0045129748025573525,
+      "final_dist": 0.29787679490304336,
+      "route_min_clear": 0.4660706689462132,
+      "median_clear": 0.7144973332688057
+     }
+    ]
+   },
+   "log_mppi_worst_case": {
+    "name": "log-MPPI alone, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 75.08,
+      "min_clearance": 0.13025863664263315,
+      "V_min": 0.023762956261634827,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2989530314369805,
+      "route_min_clear": 0.49545760865846733,
+      "median_clear": 0.8665012061372752
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 51.14,
+      "min_clearance": 0.04881170772600907,
+      "V_min": -0.003175497055053711,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.00039108330074305825,
+      "final_dist": 0.29770940795711226,
+      "route_min_clear": 0.49984661682772535,
+      "median_clear": 0.8214720892964273
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 48.86,
+      "min_clearance": 0.07875554087260928,
+      "V_min": 0.015404194593429565,
+      "filter_on_pct": 0.0,
+      "switches": 0,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2974900447398706,
+      "route_min_clear": 0.4660706689462132,
+      "median_clear": 0.7332801470690122
+     }
+    ]
+   },
+   "nominal_lrsf_m_worst_case": {
+    "name": "nominal MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 79.82000000000001,
+      "min_clearance": 0.12947179891722493,
+      "V_min": 0.05316413193941116,
+      "filter_on_pct": 1.1525933350037585,
+      "switches": 16,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.2991969115926774,
+      "route_min_clear": 0.49545760865846733,
+      "median_clear": 0.8401423810195261
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 58.0,
+      "min_clearance": 0.1258420968238092,
+      "V_min": 0.05264253914356232,
+      "filter_on_pct": 5.379310344827586,
+      "switches": 62,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.298020471044824,
+      "route_min_clear": 0.49984661682772535,
+      "median_clear": 0.8059877899642726
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 53.06,
+      "min_clearance": 0.1365117649745503,
+      "V_min": 0.05914474278688431,
+      "filter_on_pct": 2.3369770071617038,
+      "switches": 28,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29889385213797703,
+      "route_min_clear": 0.4660706689462132,
+      "median_clear": 0.7243024179661581
+     }
+    ]
+   },
+   "log_mppi_lrsf_m_worst_case": {
+    "name": "log-MPPI + LRSF, d*",
+    "goals": 3,
+    "collisions": 0,
+    "not_arrived": 0,
+    "runs": [
+     {
+      "task": 0,
+      "outcome": "goal",
+      "time_s": 75.54,
+      "min_clearance": 0.13679816357589297,
+      "V_min": 0.05609813705086708,
+      "filter_on_pct": 0.7942811755361397,
+      "switches": 26,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29881720685015983,
+      "route_min_clear": 0.49545760865846733,
+      "median_clear": 0.8720555672155321
+     },
+     {
+      "task": 1,
+      "outcome": "goal",
+      "time_s": 53.26,
+      "min_clearance": 0.13126114947370204,
+      "V_min": 0.04483439400792122,
+      "filter_on_pct": 5.1445737889598195,
+      "switches": 32,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29920283974594813,
+      "route_min_clear": 0.49984661682772535,
+      "median_clear": 0.7985844604628423
+     },
+     {
+      "task": 2,
+      "outcome": "goal",
+      "time_s": 49.32,
+      "min_clearance": 0.12376258638242732,
+      "V_min": 0.056348055601119995,
+      "filter_on_pct": 2.3114355231143553,
+      "switches": 38,
+      "share_V_le_0": 0.0,
+      "final_dist": 0.29970225258766825,
+      "route_min_clear": 0.4660706689462132,
+      "median_clear": 0.7323195099856844
+     }
+    ]
+   }
+  }
+ }
+}

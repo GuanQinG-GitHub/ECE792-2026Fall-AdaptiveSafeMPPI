@@ -1,0 +1,18 @@
+{
+ "nominal_lrsf_m_worst_case": {
+  "time_in_box_s": 30.560000000000002,
+  "on_in_box_pct": 36.64921465968586,
+  "min_clr_in_box": 0.11718612922033916,
+  "median_V_in_box": 0.09647680073976517,
+  "stuck_s": 5.04,
+  "route_len": 74.46021322007346
+ },
+ "log_mppi_lrsf_m_worst_case": {
+  "time_in_box_s": 112.28,
+  "on_in_box_pct": 49.26968293551835,
+  "min_clr_in_box": 0.09672733750012474,
+  "median_V_in_box": 0.08060529455542564,
+  "stuck_s": 93.12,
+  "route_len": 74.46021322007346
+ }
+}

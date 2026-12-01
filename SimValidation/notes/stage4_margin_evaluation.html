@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Design</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4: margin design for the training and time-step errors</h1>
+<p class="sub">Section 5 corrected 2026-11-30 12:57 · rewritten 2026-11-30 12:47 around your proposal · offline evaluation only; the controller and the filter are unchanged · follows <a href="stage4_step3_report.html#check">Steps 3–4 report, section 8</a></p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><b>Your proposal:</b> split the error by cause and compensate each one where it arises. Thicken the sensed obstacles for the VAE error; add the value-training error and the time-step error to the threshold on V. Read the VAE error online from the first decode and use it as the thickening. Mask the 34 cm case.</p>
+<ul>
+<li><span class="tag ok">agree</span> <b>The split is the right structure, and it needs one more source.</b> There is a third error at the SDF level: <b>rounding the geometry to the 5 cm grid</b> (section 5). That gives three compensation points and two numbers to tune (Table 1).</li>
+<li><span class="tag ok">works</span> <b>Thickening the sensed obstacles does what you intend.</b> The VAE responds almost one-to-one: thickening by 0.04 m lowers V at the robot by 3.5 cm and cuts the cells where the decoded obstacle is more than 2 cm too thin from 2.7 % to 0.25 % (Table 3).</li>
+<li><span class="tag ok">works</span> <b>The online VAE check works and is cheap:</b> one extra decode (3.2 ms) and one extra encode (3.6 ms). Thickening each window by its own worst thin error leaves 0.02 % of cells more than 2 cm too thin (Table 3).</li>
+<li><span class="tag warn">but</span> <b>The window's worst thin error is almost always large:</b> median 5.9 cm, because it is the maximum over about a thousand cells. So the online rule ends up thickening nearly every window by about 6 cm, the same cost as a fixed 0.06 m (section 4).</li>
+<li><span class="tag ok">fixed 2026-11-30 13:04</span> <b>The 34 cm case was a coding issue in my simulator</b>, not a VAE error and not a sensing effect: obstacles overhanging the 50 m map edge counted for collisions but were invisible to the window. The world picture now extends past the edge and the error is gone (section 5, Figure 2). No earlier result was affected.</li>
+<li><span class="tag bad">open</span> <b>Cost.</b> All these margins add to a VAE that is already 4 cm too cautious in the median. With the full set the robot will stop more often in this forest (section 6).</li>
+</ul>
+</div>
+<div class="q"><b class="n">N1. Do you agree with the three compensation points and starting values in Table 1?</b></div>
+<div class="q"><b class="n">N2. Which rule for the VAE thickening should I implement first?</b> (a) fixed δ<sub>S</sub> = 0.04 m; (b) <mark>online: this window's worst thin error, capped at 0.10 m, then encode again</mark>; (c) online with a high quantile instead of the worst cell, which thickens less. I suggest (b) as you proposed, with (a) as the comparison.</div>
+<div class="q"><b class="n">N3. Grid rounding (section 5).</b> The map-edge fix is done. Still open: for rounding the geometry to the 5 cm grid, do you prefer any-hit occupancy (errs safe, like a lidar map) or the SDF computed at 1 cm and then sampled (as in training)? Or leave it as it is and let δ<sub>S</sub> cover it?</div>
+<div class="q"><b class="n">N4. Tuning runs.</b> After N1–N3 I propose: log-MPPI + LRSF and nominal MPPI + LRSF, with and without d*, 5 tasks, for threshold ε ∈ {0.05, 0.075, 0.10} m and the chosen δ<sub>S</sub> rule. That is 60 runs, about 1.5 hours. OK?</div>
+
+<h2 id="split">1 · The error budget, split by cause</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Where each error arises, where it is compensated, and a starting value</p>
+<div class="tw"><table>
+<tr><th>Error</th><th>What it is</th><th>Measured size (unsafe side)</th><th>Compensated at</th><th>Knob</th><th>Starting value</th></tr>
+<tr><td><b>S0 · grid rounding</b> <span class="tag info">new</span></td><td>The exact shapes are turned into a 5 cm occupancy grid by testing the centre of each cell, and the SDF is built from that grid (README 2.3). Obstacle edges are rounded to the grid.</td><td>Sensed − true SDF, windows inside the map: +2.7 cm at 99 %, +4.9 cm at 99.9 %, +9.8 cm worst</td><td>The conversion step</td><td>Rasterisation rule</td><td>Any-hit occupancy, or SDF from the 1 cm picture (no number to tune)</td></tr>
+<tr><td><b>S1 · VAE decoding</b></td><td>The value function is solved for the decoded obstacles, which differ from the sensed ones.</td><td>Decoded − sensed SDF in the forest: +3.4 cm at 99 %, +6.5 cm at 99.9 %, +13 cm worst</td><td>Before encoding: thicken the sensed obstacles</td><td><b>δ<sub>S</sub></b></td><td>0.04 m fixed, or read online</td></tr>
+<tr><td><b>V1 · value network</b></td><td>Network against DP on the decoded SDF.</td><td>README: 2.6 cm at 95 %, 4.5 cm at 99 %. Examples: 4.0 cm at 99 %, 6.0 cm at 99.9 %</td><td rowspan="2">After the value query: threshold on V</td><td rowspan="2"><b>ε = δ<sub>V</sub> + δ<sub>T</sub></b></td><td>δ<sub>V</sub> = 0.03–0.045 m</td></tr>
+<tr><td><b>T · time step</b></td><td>V changes between two 20 ms steps.</td><td>Up to 0.049 m per step at 1 m/s</td><td>δ<sub>T</sub> = 0.05 m</td></tr>
+</table></div>
+<p>So the two thresholds you describe are δ<sub>S</sub> (obstacle thickening) and ε (value threshold), with ε starting at about 0.08–0.095 m. S0 is handled by a rule, not a number. “Sensing” on this page always means the conversion of the exact geometry into the 5 cm window; there is no sensor model.</p>
+
+<h2 id="pipeline">2 · The pipeline with the margins in place</h2>
+<ol class="steps">
+<li><b>Build the window</b> from the world geometry, with the rasterisation rule chosen for S0 (section 5).</li>
+<li><b>Sensed SDF</b> s from the occupancy, with the closed border.</li>
+<li><b>First pass:</b> encode s, decode it, and read the error e = decoded − s. Positive e means the decoded obstacle is thinner than the sensed one.</li>
+<li><b>Thicken</b> the obstacles in s by δ<sub>S</sub> (fixed, or taken from e) and <b>encode again</b> to get the latent z used from here on (S1). Only the obstacles are thickened, not the window border.</li>
+<li><b>Value query:</b> V and ∇V at the robot from z.</li>
+<li><b>LRSF:</b> safe control when V ≤ ε, with ε = δ<sub>V</sub> + δ<sub>T</sub> (V1, T). d* and u_safe use the same ∇V.</li>
+</ol>
+<p>Steps 3 and 4 are new. A further decode after step 4 can verify the result (decoded ≤ sensed everywhere near obstacles) and report the cells where it is not true.</p>
+
+<h2 id="tests">3 · Does thickening the input work? Offline test on 477 forest windows</h2>
+<p>The windows are taken along the 60 runs of Step 3. The error is always measured against the <b>original</b> sensed SDF, in cells with sensed SDF between 0.10 and 0.50 m and at least 0.5 m away from the window border. V is evaluated at the robot.</p>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> Decoded minus sensed SDF after each correction of the encoder input (positive = decoded obstacle thinner = unsafe side)</p>
+<div class="tw"><table>
+<tr><th>Correction of the encoder input</th><th>Median, cm</th><th>99 %, cm</th><th>99.9 %, cm</th><th>Worst, cm</th><th>Cells more than 2 cm too thin</th><th>Cells more than 10 cm too fat</th><th>Mean change of V at the robot, cm</th><th>V above the true clearance: share of states / largest, cm</th></tr>
+<tr><td>No correction (as it is now)</td><td>-3.9</td><td>+3.4</td><td>+6.5</td><td>+13.2</td><td>2.71 %</td><td>6 %</td><td>+0.0</td><td>1.5 % / +4.3</td></tr><tr><td>Uniform thickening, δ<sub>S</sub> = 0.02 m</td><td>-5.8</td><td>+1.7</td><td>+4.9</td><td>+11.6</td><td>0.82 %</td><td>12 %</td><td>-1.8</td><td>0.6 % / +2.7</td></tr><tr><td>Uniform thickening, δ<sub>S</sub> = 0.04 m</td><td>-7.6</td><td>+0.0</td><td>+3.2</td><td>+10.0</td><td>0.25 %</td><td>24 %</td><td>-3.5</td><td>0.2 % / +1.4</td></tr><tr><td>Uniform thickening, δ<sub>S</sub> = 0.06 m</td><td>-9.4</td><td>-1.7</td><td>+1.6</td><td>+8.7</td><td>0.08 %</td><td>42 %</td><td>-5.2</td><td>0.2 % / +0.3</td></tr><tr><td><b>Online: thicken by this window's worst thin error</b> (cap 0.10 m), encode again</td><td>-9.5</td><td>-1.6</td><td>+0.7</td><td>+6.2</td><td>0.02 %</td><td>45 %</td><td>-5.3</td><td>0.2 % / +0.2</td></tr><tr><td>Online, cell by cell, unsafe side only</td><td>-4.5</td><td>+2.0</td><td>+4.1</td><td>+22.0</td><td>0.97 %</td><td>9 %</td><td>-0.5</td><td>1.7 % / +3.5</td></tr><tr><td>Online, cell by cell, both sides</td><td>-2.7</td><td>+3.7</td><td>+6.5</td><td>+39.8</td><td>3.88 %</td><td>4 %</td><td>+2.2</td><td>4.2 % / +5.1</td></tr></table></div>
+<ul>
+<li><b>The VAE follows the thickening almost one-to-one.</b> V at the robot drops by 1.8, 3.5 and 5.2 cm for 2, 4 and 6 cm. So δ<sub>S</sub> behaves like a real margin, not like a perturbation the network ignores.</li>
+<li><b>Each 2 cm of thickening removes about two thirds of the thin cells</b> (2.71 % → 0.82 % → 0.25 % → 0.08 %) and the states where V exceeds the true clearance (1.5 % → 0.6 % → 0.2 %).</li>
+<li><b>The price is on the cautious side:</b> the median error goes from −3.9 cm to −9.4 cm, and the share of cells more than 10 cm too fat from 6 % to 42 %.</li>
+</ul>
+
+<h2 id="online">4 · Reading the VAE error online</h2>
+<p><b>Feasible.</b> The sensed SDF is known, so decoding once gives the error in every cell. Measured on the Jetson: SDF from occupancy 1.2 ms, encode 3.6 ms, decode 3.2 ms. Your scheme (decode, thicken, encode again) adds about 8 ms per step, and a verifying decode another 3 ms.</p>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> The worst thin error of a window (largest decoded − sensed in the band), over the windows</p>
+<div class="tw"><table>
+<tr><th></th><th>Median</th><th>75 %</th><th>90 %</th><th>99 %</th><th>Windows at the 0.10 m cap</th></tr>
+<tr><td>Worst thin error of the window, cm</td><td>5.9</td><td>7.4</td><td>8.9</td><td>10.0</td><td>5 %</td></tr>
+</table></div>
+<ul>
+<li><b>“Worst penetration of the window” as the margin (your idea, row 5 of Table 2):</b> the best result on the unsafe side. Cells more than 2 cm too thin: 0.02 %; worst remaining cell 6.2 cm; V above the true clearance by at most 0.2 cm.</li>
+<li><b>But it is not small in a typical window.</b> A window has about a thousand cells near obstacles, and the worst of them is 5.9 cm in the median. So this rule thickens almost every window by about 6 cm, and its cost is that of a fixed 0.06 m (median −9.5 cm against −9.4 cm). What it buys over a fixed value is the bad windows: it goes up to 0.10 m exactly where needed.</li>
+<li><b>A cheaper online rule, cell by cell on the unsafe side only (row 6):</b> thicken each place by its own error. It halves the thin cells (2.7 % → 1.0 %) while V at the robot drops only 0.5 cm. But in rare windows the second decode is much worse than the first (22 cm in the worst cell), so it would need the verifying decode and a fallback.</li>
+<li><b>Correcting both sides cell by cell (row 7) does not work.</b> It was my attempt to also remove the cautious error. It makes the decoded obstacles thinner on average (V +2.2 cm), raises the states with V above the true clearance from 1.5 % to 4.2 %, and produces a 40 cm error in the worst cell. The cautious error is a limit of the VAE on these shapes, not something the input can undo.</li>
+<li><b>What the online check does not cover:</b> the value network's own error (V1) and the grid rounding (S0). It compares decoded with sensed, nothing else.</li>
+</ul>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step3/margin_design.png"><img class="fig" src="../results/stage4/step3/margin_design.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> The window with the largest thin error in this test (13 cm, red circle), under four treatments of the encoder input. Top: occupancy (grey), sensed SDF = 0.25 m (magenta dashed), decoded SDF = 0.25 m (orange), robot (blue). Bottom: decoded − sensed SDF in cm; red = decoded obstacle thinner (unsafe side), blue = fatter. Columns: no correction; thickened by the window's worst thin error; cell by cell on the unsafe side; cell by cell on both sides.</figcaption></figure>
+
+<h2 id="mask">5 · The 34 cm case, with a plot <span class="tag info">corrected 2026-11-30 12:57</span></h2>
+<div class="callout warn"><b>Correction.</b> In the previous version of this page I wrote that this obstacle was lost because it fell between the centres of the 5 cm cells. I had not looked at the case, and that was wrong. Figure 2 shows what really happens: it is an <b>inconsistency in my simulator at the edge of the map</b>, not a property of sensing in general and not a VAE error.</div>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step3/sensing_error_case.png"><img class="fig" src="../results/stage4/step3/sensing_error_case.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> The window with the 34 cm error, in the robot frame (robot at the origin, heading +x; the robot is at world position (48.6, 43.4), 1.4 m from the map edge x = 50 m). Left: true obstacles (grey) and the cells the sensing step marked occupied (yellow-orange). The lower part of the large disc and of a small one is grey only: it was not marked. The straight cut is the edge of the map. Middle: zoom on the red box with the 5 cm grid; every cell centre there is read as free (blue dots) although the disc is there. Right: the 0.25 m level of the true SDF (black), of the sensed SDF built from the occupancy grid (magenta dashed) and of the decoded SDF (orange). At the circled cell: true 0.112 m, sensed 0.525 m, decoded 0.448 m.</figcaption></figure>
+<h4>What happens, step by step</h4>
+<ol class="steps">
+<li><b>Some forest obstacles stick out past the 50 m × 50 m map.</b> The generator places obstacle centres inside the map, so a disc near the edge reaches beyond it. About 18 m of the 200 m map edge is crossed by obstacles.</li>
+<li><b>The “true” geometry includes those parts.</b> Collisions and the true SDF are computed from the exact shapes, wherever they are.</li>
+<li><b>The sensing step does not.</b> For speed it reads a 1 cm picture of the world that covers only the map, 0 to 50 m, and returns “free” for any point outside. So the part of an obstacle that lies outside the map is invisible to the window. In Figure 2 that is everything below the straight cut.</li>
+<li><b>The sensed SDF is therefore wrong there</b> (0.525 m where the truth is 0.112 m), and the VAE reproduces what it was given (0.448 m). The decoded-versus-true error of 34 cm is the difference between those.</li>
+</ol>
+<h4>Does it affect the results so far?</h4>
+<ul>
+<li><b>No collision is involved.</b> I checked all 35 collisions of Stage 4 (Steps 1 and 3): none is within 3.6 m of a map edge, and none is against a part of an obstacle that the sensing picture lacks.</li>
+<li>The window reaches past a map edge in 3.7 % of all run steps (near the goals of tasks 0 and 1, which are 2–3 m from the corner).</li>
+<li>It did inflate one number on this page: the “worst” sensed-minus-true error of 41 cm. Away from the map edge the worst is 9.8 cm (below).</li>
+</ul>
+<h4>Your question: why is there a sensing error at all, when nothing is really sensed?</h4>
+<p>You are right that there is no sensor model: no rays, no noise, no occlusion. But there is still a <b>conversion step</b>, and I have been calling it “sensing”. The VAE needs a 100 × 100 grid of 5 cm cells. The simulator turns the exact obstacle shapes into that grid in two moves, following section 2.3 of the model README (“build the SDF from an occupancy grid”), because that is what a robot with a lidar occupancy map would do:</p>
+<ol class="steps">
+<li><b>Occupancy:</b> each 5 cm cell is marked occupied if its <b>centre point</b> is inside an obstacle.</li>
+<li><b>SDF:</b> the distance from each cell to the nearest occupied cell is computed on that grid.</li>
+</ol>
+<p>Both moves round the geometry to the 5 cm grid. An obstacle edge that passes just short of a cell centre leaves that cell “free”, so the obstacle in the grid can be up to half a cell smaller than the real one. Measured in windows that lie fully inside the map: sensed − true SDF is +2.7 cm at 99 %, +4.9 cm at 99.9 % and +9.8 cm at worst; 2.8 % of the cells near obstacles are more than 2 cm off on the unsafe side. So error S0 in Table 1 is real, but it is a <b>grid-rounding error of a few centimetres</b>, not a missed obstacle.</p>
+<p>The README itself notes this difference (section 1.4): the training SDFs were computed from a 1 cm rasterisation, and an SDF built from a 5 cm occupancy grid differs from that by about 1 cm on average and up to 4 cm.</p>
+<div class="callout ok"><b>Fixed 2026-11-30 13:04, as you decided.</b> The 1 cm picture of the world now extends 5 m past the map on every side (<code>RasterSensor</code> in <code>mppi/sim.py</code>), so overhanging obstacles are in it. Checked on the same case: at the circled cell the sensed SDF is now <b>0.125 m</b> (true 0.112 m) and the decoded SDF 0.099 m. The window agrees with the exact shapes on 99.83 % of the cells, the same as before the change, including poses next to the map edge. Over the same sample of windows the worst sensed-minus-true error is now 12.7 cm (grid rounding on a slanted obstacle), not 41 cm. This error could not have occurred with a consistent simulator; it was a coding issue of mine. Earlier runs were not repeated: no collision was near a map edge.</div>
+<h4>What remains to decide</h4>
+<ul>
+<li><b>Map edge:</b> done (box above).</li>
+<li><b>Grid rounding (S0):</b> two options. (i) Any-hit occupancy: mark a cell occupied if any part of it is occupied. It errs on the safe side by up to half a cell, and matches a lidar map. (ii) Compute the window SDF from the 1 cm picture and only then sample it on the 5 cm grid, as was done for the training data. It is the most accurate, but it uses information a robot with a 5 cm occupancy map would not have. Since this is a simulation choice, it is yours.</li>
+<li><b>Large decoding errors that remain</b> (13 cm worst against the sensed SDF, 6 cm after the online thickening) can be caught by the verifying decode: flag the window if any cell within 1 m of the robot is more than 5 cm too thin, and let LRSF treat a flagged step as V ≤ ε.</li>
+</ul>
+
+<h2 id="cost">6 · Cost, and what to expect from tuning</h2>
+<p id="tab4" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> Share of the steps of the 5 successful log-MPPI runs (no disturbance, no filter, no thickening) with V at or below a threshold</p>
+<div class="tw"><table><tr><th>Threshold ε</th><th>Steps with V ≤ ε</th><th>Longest uninterrupted stretch</th></tr><tr><td>0.005 m</td><td>1.5 %</td><td>0.9 s</td></tr><tr><td>0.020 m</td><td>2.1 %</td><td>1.0 s</td></tr><tr><td>0.030 m</td><td>2.8 %</td><td>1.1 s</td></tr><tr><td>0.050 m</td><td>6.1 %</td><td>1.2 s</td></tr><tr><td>0.075 m</td><td>12.4 %</td><td>1.4 s</td></tr><tr><td>0.100 m</td><td>19.3 %</td><td>2.3 s</td></tr><tr><td>0.150 m</td><td>34.4 %</td><td>3.0 s</td></tr><tr><td>0.200 m</td><td>48.1 %</td><td>5.7 s</td></tr></table></div>
+<ul>
+<li><b>Thickening and threshold add up.</b> δ<sub>S</sub> = 0.04 m lowers V by about 3.5 cm everywhere, which acts like 3.5 cm more threshold. With ε = 0.08 m on top, the filter sees roughly what Table 4 lists at 0.11–0.12 m: about a quarter of the steps of runs that are fine without it.</li>
+<li><b>The stand-still gets worse, not better.</b> It comes from decoded obstacles that are too fat and close the route (Steps 3–4 report, Table 9). Every margin here makes them fatter. With ε = 0.05 m and no thickening, 9 of 10 runs without disturbance already failed to arrive.</li>
+<li><b>So I expect the tuning to show a clean trade:</b> collisions under d* going down as δ<sub>S</sub> and ε go up, and arrivals going down with them. In this forest there may be no setting with both zero collisions and all arrivals. That would be a statement about the VAE on these shapes (median error −4 cm, 6 % of cells more than 10 cm too fat), not about the filter.</li>
+<li><b>Two ways to keep the safety result and still show arrivals,</b> both yours to decide: a VAE trained on forest-like shapes, or a second, sparser test forest where the route is not closed by a few centimetres of thickening.</li>
+</ul>
+
+<h2 id="numbers">7 · Background numbers</h2>
+<p id="tab5" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 5.</b> Figures stated in AdaptiveSF/README.md; the test sets themselves and the training code are not on this machine</p>
+<div class="tw"><table>
+<tr><th>Model</th><th>Test data</th><th>Stated accuracy</th></tr>
+<tr><td>SDF VAE</td><td>64,848 unseen windows</td><td>At the SDF = 0.25 m level: boundary error 2.8 cm; 0.04 % of cells decoded as free when they are not; 2.1 % decoded as not free when they are</td></tr>
+<tr><td>Value network, against DP on the decoded SDF</td><td>500 unseen environments, 180 million states</td><td>Value error 1.05 cm; boundary error 1.03 cm; false-safe 0.57 %; false-unsafe 0.55 %. Subtracting 4.5 cm leaves 1 % of states over-predicted; 2.6 cm leaves 5 %</td></tr>
+<tr><td>End to end, against DP on the true SDF</td><td>same</td><td>Boundary error 2.48 cm; false-safe 0.09 %; false-unsafe 2.12 %</td></tr>
+</table></div>
+<p id="tab6" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 6.</b> Recomputed here on the 5 example environments with DP solutions (1,167,200 states); positive = unsafe side; cm</p>
+<div class="tw"><table>
+<tr><th>Error</th><th>Median</th><th>95 %</th><th>99 %</th><th>99.9 %</th><th>Largest</th></tr>
+<tr><td>V − DP on the decoded SDF (value network alone, V1)</td><td>-0.0</td><td>+2.4</td><td>+4.0</td><td>+6.0</td><td>+10.7</td></tr>
+<tr><td>V − DP on the true SDF (end to end)</td><td>-4.0</td><td>+0.9</td><td>+3.3</td><td>+6.5</td><td>+11.0</td></tr>
+<tr><td>Decoded − true SDF, cells with true SDF 0.10–0.50 m</td><td>-2.8</td><td>-0.1</td><td>+1.6</td><td>+3.9</td><td>+5.6</td></tr>
+</table></div>
+<p>Near the boundary, the share of states still wrongly on the safe side after subtracting a margin from V: 7.8 % with none, 1.2 % with 2 cm, 0.09 % with 4.5 cm, none with 8 cm.</p>
+<p id="tab7" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 7.</b> The forest, along the 60 runs of Step 3 (3,428 robot states); no DP solution exists here; cm</p>
+<div class="tw"><table>
+<tr><th>Error</th><th>Median</th><th>95 %</th><th>99 %</th><th>99.9 %</th><th>Largest</th></tr>
+<tr><td>Decoded − true SDF at the robot (S0 and S1 together)</td><td>-8.7</td><td>-2.1</td><td>-0.1</td><td>+2.7</td><td>+3.9</td></tr>
+<tr><td>Decoded − true SDF, window cells with true SDF 0.10–0.50 m (S0 and S1 together)</td><td>-4.5</td><td>+0.9</td><td>+3.5</td><td>+7.1</td><td>+33.6</td></tr>
+<tr><td>V − true clearance at the robot (an exact V is never above 0 here)</td><td>-12.5</td><td>-3.1</td><td>-0.2</td><td>+3.5</td><td>+4.2</td></tr>
+</table></div>
+<p><b>Still missing:</b> the value network's error against DP in the forest. It needs DP solutions on forest windows, and the solver (<code>optimized_dp</code>) is not installed on this machine. The starting value for δ<sub>V</sub> therefore comes from the training distribution.</p>
+<p>Scripts and data: <code>scripts/s4_margin_numbers.py</code> → <code>results/stage4/step3/margin_numbers.json</code>; <code>scripts/s4_margin_design.py</code> → <code>margin_design.json</code>, <code>margin_design.png</code>.</p>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

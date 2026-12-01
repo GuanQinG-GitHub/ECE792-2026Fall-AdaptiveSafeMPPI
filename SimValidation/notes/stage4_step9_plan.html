@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Step 9 Plan</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 9 plan: density sweep toward denser forests</h1>
+<p class="sub">Written 2026-12-01 12:53 · follows the <a href="stage4_report.html">Stage 4 final report</a> (Step 8, accepted as preliminary) · nothing is started yet</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<ul>
+<li><b>In one sentence:</b> make forests with smaller and smaller gaps between obstacles, run the same controllers under d* with the same margins, and find where the filtered controllers stop arriving (and whether they ever collide).</li>
+<li><b>Why:</b> we know two end points only: at a 0.75 m gap all 30 filtered runs arrive; at 0.15 m the filtered robot is safe but stands still. The sweep fills in the range between.</li>
+<li><b>Nothing changes in the method:</b> margins stay (thickening read online, threshold 0.08 m), collision at true SDF ≤ 0.25 m, goal radius 0.3 m, d* as before.</li>
+<li><b>Not started.</b> I wait for your go and your answers to S1–S3. Nothing from Stage 4 is committed.</li>
+</ul>
+</div>
+<div class="q"><b class="n">S1. Density levels.</b> Proposed: 5 new levels, minimum gap <b>0.6, 0.5, 0.4, 0.3, 0.2 m</b> (<a href="#tab1">Table 1</a>). The 0.75 m and 0.15 m results already exist and go into the same tables as end points.</div>
+<div class="q"><b class="n">S2. Size.</b> Proposed: <b>1 forest (seed 0) × 3 tasks × 4 variants per level = 60 runs, about 3.5 hours</b> (<a href="#tab2">Table 2</a>, <a href="#tab3">Table 3</a> for smaller and larger options).</div>
+<div class="q"><b class="n">S3. Full per-step logging</b> as in Step 8 (about 6.5 MB per run, 0.4 GB for 60 runs)? Proposed: yes.</div>
+
+<h2 id="s1">1 · Forests</h2>
+<div class="tw"><table id="tab1">
+<tr><th>Minimum gap between obstacles</th><th>Obstacles to place</th><th>Status</th></tr>
+<tr><td>0.75 m</td><td>600</td><td>done in Step 8: 30 of 30 filtered runs arrive</td></tr>
+<tr><td><b>0.6 m</b></td><td>about 660</td><td>new</td></tr>
+<tr><td><b>0.5 m</b></td><td>about 700</td><td>new</td></tr>
+<tr><td><b>0.4 m</b></td><td>about 750</td><td>new</td></tr>
+<tr><td><b>0.3 m</b></td><td>about 800</td><td>new</td></tr>
+<tr><td><b>0.2 m</b></td><td>about 860</td><td>new</td></tr>
+<tr><td>0.15 m</td><td>900</td><td>done in Step 5: filtered runs safe, none arrives</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Density levels. Same generator and obstacle shapes as before; the obstacle counts are interpolated between the 600 and 900 of the two existing forests, and the generator may place slightly fewer if they do not fit. I report the count and the occupied area actually reached. For a robot of radius 0.25 m, a gap below 0.5 m between two obstacles is not passable at all, so in the denser levels the route has to go around more pairs.</p>
+
+<h2 id="s2">2 · Runs per level</h2>
+<div class="tw"><table id="tab2">
+<tr><th>Variant</th><th>Why it is in</th></tr>
+<tr><td>log-MPPI alone, no disturbance</td><td>Shows whether the forest and tasks are passable at all at this density.</td></tr>
+<tr><td>log-MPPI alone, d*</td><td>The unsafe baseline.</td></tr>
+<tr><td>nominal MPPI + LRSF with margins, d*</td><td>Filter doing all the obstacle avoidance.</td></tr>
+<tr><td>log-MPPI + LRSF with margins, d*</td><td>The main method.</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> Variants. Left out: nominal MPPI alone (it already collides on 15 of 15 under d* at 0.75 m and can only get worse).</p>
+<p>Tasks: 3 start–goal pairs per forest, made the same way as before. A run that does not arrive is stopped at the usual time limit (3 s per metre of straight-line distance + 10 s) and counted as “not arrived”.</p>
+<div class="tw"><table id="tab3">
+<tr><th>Option</th><th>Runs</th><th>Estimated time</th></tr>
+<tr><td>Smaller: 3 levels (0.6, 0.45, 0.3 m) × 3 tasks × 4 variants</td><td>36</td><td>about 2 hours</td></tr>
+<tr><td><b>Proposed: 5 levels × 3 tasks × 4 variants</b></td><td><b>60</b></td><td><b>about 3.5 hours</b></td></tr>
+<tr><td>Larger: 5 levels × 5 tasks × 4 variants</td><td>100</td><td>about 6 hours</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> Size options. The estimates assume about 3.5 minutes per run on average; Step 8 averaged 1.9 minutes, but runs that stall go to the time limit and take up to about 8 minutes each, and I expect more of them as the forest gets denser.</p>
+
+<h2 id="s3">3 · What you get</h2>
+<ul>
+<li>A report <code>notes/stage4_step9_density_sweep.html</code>: per level, goals / collisions / not arrived for each variant, closest approach, travel time per metre, share of steps with the filter on; one curve of each against the gap.</li>
+<li>Maps of the paths per level, and videos for the first level where a filtered run does not arrive and for any filtered collision.</li>
+<li>If a filtered run collides, I inspect that case before explaining it.</li>
+<li>The hub is updated; nothing is committed without your word.</li>
+</ul>
+<p><b>Files touched:</b> new worlds <code>worlds/forest_gap{06,05,04,03,02}_seed0.json</code> with tasks, a batch script <code>results/stage4/step9_run.sh</code>, a summary script <code>scripts/s4_step9_summary.py</code>. No change to the controllers, the filter or the simulator.</p>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Plan</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 plan (v2): LRSF, the least-restrictive safety filter</h1>
+<p class="sub">Thresholds changed 2026-11-29 (collision at 0.25 m, LRSF at V ≤ +0.005 m) · revised 2026-11-28 21:43 after your comments · plan only, nothing implemented · waiting for your go</p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">done</span> Stage 3, committed and pushed. <span class="tag ok">revised</span> This plan now follows your comments of 2026-11-28 (section 1). <span class="tag warn">not started</span> No Stage 4 code yet.</p>
+</div>
+<div class="callout warn" id="check"><b>Two facts about the trained value function that differ from your description. Please read before the go.</b>
+<p>You described V as flat (about 0) over the safe region. That is the discounted formulation in <code>method.tex</code>. The <b>trained network is different</b> (<code>AdaptiveSF/README.md</code> 1.3): horizon T = 6 s, <b>no discount</b>, V = the smallest (SDF − 0.25 m) reached under optimal control and worst disturbance. So V is <b>positive and varying</b> in the safe region. I checked the DP labels of two example environments today:</p>
+<div class="tw"><table>
+<tr><th></th><th>env_01 (indoor)</th><th>env_04 (outdoor)</th></tr>
+<tr><td>V inside the safe set: 10th pct / median / 90th pct</td><td>0.05 / 0.27 / 0.69 m</td><td>0.12 / 0.63 / 1.48 m</td></tr>
+<tr><td>Distance to the obstacle surface for states on the V = 0 boundary (|V| &lt; 1 cm): median / 90th pct / max</td><td>0.05 / 0.19 / 0.32 m</td><td>0.13 / 0.18 / 0.28 m</td></tr>
+</table></div>
+<p>Consequences:</p>
+<ul>
+<li><b>The gradient inside the safe region is real information, not noise.</b> d* = −0.1·sign(∇V) is meaningful everywhere V is not clipped. This is good for the test.</li>
+<li><b>“Collision at the next step” will not happen from the V = 0 boundary.</b> A boundary state is typically 5–30 cm away from contact, e.g. a robot driving toward an obstacle that can only just turn away in time. What should happen instead: one step of a non-optimal command plus d* pushes V <b>below 0</b>, and from there a collision follows <b>within the 6 s horizon</b> even if the best control is used afterwards (as long as d* keeps acting).</li>
+</ul>
+</div>
+<div class="q"><b class="n">Q1. Test criterion for the worst-case disturbance (replaces “collision at the next step”).</b> <mark>Proposed:</mark> from states on the V = 0 boundary, apply the log-MPPI command + d* → (i) V &lt; 0 after one step, and (ii) the run ends in a collision within 6 s. The plot shows the boundary state, the velocity direction from log-MPPI + d*, and the path to the collision. OK?</div>
+<div class="q"><b class="n">Q2. Go?</b> If section 1 matches what you meant, say go and I start with Step 1.</div>
+
+<h2 id="agreed">1 · What is agreed (your comments, 2026-11-28)</h2>
+<div class="tw"><table>
+<tr><th>Topic</th><th>Decision</th></tr>
+<tr><td>Filter (P1)</td><td><b>LRSF</b>, least-restrictive safety filter (the switch). No smooth / QP version in this stage.</td></tr>
+<tr><td>Margin and threshold (P6)</td><td><span class="tag info">changed 2026-11-29</span> Keep the trained value function (robot radius 0.25 m). <b>Collision when the true SDF at the robot is ≤ 0.25 m</b> (the simulated robot has the same radius as the value function). <b>Switch threshold: V ≤ ε = +0.005 m</b> → safe control, a small positive value “at this moment”. No ε comparison. <span class="tag warn">note</span> Come back to you if this shows problems. <i>Earlier setting, used when Step 1 was first run: radius 0.24 m and threshold −0.005 m.</i></td></tr>
+<tr><td>Controllers (P2)</td><td>Both: <b>nominal MPPI</b> (ignores obstacles) and <b>log-MPPI</b>, each alone and with LRSF.</td></tr>
+<tr><td>Route (P3)</td><td>Yes: the nominal MPPI also follows the global route with the 2 m carrot.</td></tr>
+<tr><td>Worst-case disturbance (P4)</td><td>d* = −0.1·sign(∇V), used everywhere, also deep inside the safe region. Only an empirical check now (Step 1). <span class="tag info">note for you</span> Thorough verification belongs to the value-function training; to do later.</td></tr>
+<tr><td>Disturbance frame (P5)</td><td>Robot-frame box from now on. <span class="tag info">note for you</span> A disc-shaped disturbance bound is more practical; change the training later.</td></tr>
+<tr><td>Disturbance settings</td><td>Three: none, empirical adversarial, worst case (from the value function). Random is dropped.</td></tr>
+<tr><td>Time budget</td><td>No real-time limit enforced. Every step runs the full computation and <b>records the real time of each piece</b> (sensing, MPPI, encode, value query, filter). Revisit after the algorithm works.</td></tr>
+<tr><td>Expected outcome</td><td>Nominal MPPI alone collides trivially and is safe with LRSF. log-MPPI alone is unsafe in some cases and safe with LRSF. Both filtered controllers should be safe under all three disturbances; nominal + LRSF should be faster per step (no obstacle cost).</td></tr>
+</table></div>
+
+<h2>2 · LRSF in formulas</h2>
+<p>Each step: sense the window → SDF with closed border → latent z → V and ∇V = (V<sub>x</sub>, V<sub>y</sub>, V<sub>θ</sub>) at the robot state. The window is re-sensed every step and centred on the robot, so the robot is at (0, 0, 0) in the window frame.</p>
+<pre>dV/dt = V_x (v + d_x) + V_y d_y + V_θ (ω + d_θ)                          (Dubins car at the window origin)
+
+safe control            u_safe = ( v = 1 if V_x &gt; 0 else 0 ,  ω = sign(V_θ) )
+worst-case disturbance  d*     = −0.1 · ( sign V_x , sign V_y , sign V_θ )        (robot frame)
+
+LRSF:   u = u_nom   if  V &gt; ε = +0.005 m        else   u = u_safe</pre>
+
+<h2>3 · The steps</h2>
+<div class="step" id="step1"><h3>Step 1 · Worst-case disturbance from the value function + log-MPPI under it</h3>
+<div class="tw"><table class="kv">
+<tr><td>In one sentence</td><td>Add d* to the simulator, show on boundary states that it leads to collision, then run log-MPPI alone under it on the 5 forest tasks.</td></tr>
+<tr><td>Why</td><td>It is the disturbance all safety claims are tested against, and it should make the log-MPPI baseline collide clearly more often.</td></tr>
+<tr><td>Today</td><td>Disturbances: none, random, empirical adversarial, all in a world-frame box. Robot radius 0.25 m.</td></tr>
+<tr><td>After this step</td><td>Disturbance <code>worst_case</code> from ∇V in the robot frame; empirical adversarial also in the robot frame; collision radius 0.25 m (first run with 0.24 m, then recounted); shared module for sense → SDF → z → V, ∇V.</td></tr>
+<tr><td>Files</td><td>new <code>filter/value_fn.py</code>, <code>mppi/sim.py</code> (disturbances, radius), new <code>scripts/s4_worst_case.py</code></td></tr>
+<tr><td>Tests</td><td>(a) Boundary test per Q1: collect states with |V| ≈ 0 from log-MPPI forest runs, apply log-MPPI command + d*, record V after one step and whether a collision follows within 6 s; same states with no disturbance and with the empirical adversarial one for comparison. (b) log-MPPI alone on the 5 tasks under none / empirical adversarial / worst case, all with robot-frame boxes.</td></tr>
+<tr><td>You get</td><td>The plot you asked for (boundary states, velocity direction from log-MPPI + d*, path to collision), a collision-rate table for log-MPPI under the three disturbances, and a short Step 1 report.</td></tr>
+</table></div></div>
+<div class="step" id="step2"><h3>Step 2 · LRSF in the closed loop</h3>
+<div class="tw"><table class="kv">
+<tr><td>In one sentence</td><td>Insert LRSF between the controller and the robot, with threshold V ≤ +0.005 m and collision radius 0.25 m.</td></tr>
+<tr><td>Why</td><td>This is the filter under test.</td></tr>
+<tr><td>Today</td><td>The controller’s command goes straight to the robot.</td></tr>
+<tr><td>After this step</td><td><code>run_episode</code> accepts a filter. Every step logs V, ∇V, filter on/off, the command before and after, and the time of each piece.</td></tr>
+<tr><td>Files</td><td>new <code>filter/lrsf.py</code>, <code>mppi/sim.py</code>, new <code>scripts/s4_filter_runs.py</code></td></tr>
+<tr><td>Tests</td><td>(a) One obstacle, robot driven straight at it by a constant command and by nominal MPPI: must not collide under none and under d*. (b) Open space: the filter must not intervene. (c) Time per piece recorded.</td></tr>
+<tr><td>You get</td><td>One-obstacle plots (path, V over time, filter on/off) and the timing table.</td></tr>
+</table></div></div>
+<div class="step" id="step3"><h3>Step 3 · Forest comparison: nominal MPPI + LRSF vs log-MPPI + LRSF</h3>
+<div class="tw"><table class="kv">
+<tr><td>In one sentence</td><td>Run both controllers, alone and with LRSF, on the 5 tasks under the three disturbances.</td></tr>
+<tr><td>Why</td><td>This is the main result: is each filtered controller safe, and how do the two compare in detail?</td></tr>
+<tr><td>Today</td><td>Stage 3 numbers exist only for the old radius and world-frame disturbances.</td></tr>
+<tr><td>After this step</td><td>A full table for 4 controller variants × 3 disturbances × 5 tasks = 60 runs (about 1 hour).</td></tr>
+<tr><td>Files</td><td><code>scripts/s4_filter_runs.py</code>, <code>scripts/s4_summary.py</code>, <code>results/stage4/</code></td></tr>
+<tr><td>Tests</td><td>Per run: collision, goal reached, time to goal, path length, closest approach, smallest V, share of steps with the filter on, number of filter switches, time per step by piece (median and 95th percentile). Every collision or stuck run of a filtered controller is examined and explained.</td></tr>
+<tr><td>You get</td><td>Comparison tables, trajectory maps, and the detailed nominal + LRSF vs log-MPPI + LRSF comparison (safety, progress, interventions, compute time).</td></tr>
+</table></div></div>
+<div class="step" id="step4"><h3>Step 4 · Videos and Stage 4 report</h3>
+<div class="tw"><table class="kv">
+<tr><td>In one sentence</td><td>Render comparison videos and write the report.</td></tr>
+<tr><td>Why</td><td>You asked for a video comparison; the report closes the stage.</td></tr>
+<tr><td>Today</td><td>Videos show window, samples and route only.</td></tr>
+<tr><td>After this step</td><td>Side-by-side videos (nominal + LRSF | log-MPPI + LRSF) on the same task and disturbance, with the live V = 0 set, the V readout and filter on/off marks; plus one unfiltered run of each controller for contrast.</td></tr>
+<tr><td>Files</td><td>new <code>scripts/s4_render_video.py</code>, <code>notes/stage4_report.html</code></td></tr>
+<tr><td>Tests</td><td>Videos play in the browser; report numbers match the run files.</td></tr>
+<tr><td>You get</td><td>Stage 4 report (status and decisions at the top) with embedded videos; hub updated.</td></tr>
+</table></div></div>
+
+<h2 id="notes">4 · Notes to come back to</h2>
+<div class="tw"><table>
+<tr><th>Who</th><th>Note</th></tr>
+<tr><td>You, later</td><td>Verify the worst-case disturbance thoroughly as part of training the value function (P4).</td></tr>
+<tr><td>You, later</td><td>Retrain with a disc-shaped disturbance bound instead of a box (P5).</td></tr>
+<tr><td>Me → you</td><td>Threshold +0.005 m with no radius margin: report back if it causes collisions or chattering. For reference, Step 1 found that from V ≈ 0 the safe control ends within a millimetre of the collision level, and that re-sensing alone moves V by about 3 cm.</td></tr>
+<tr><td>Both, later</td><td>Real-time budget: about 25 ms per step measured today (MPPI 14, sensing 2, encode 4.9, value query 4.2) against 20 ms at 50 Hz. Real numbers will come from Step 2–3.</td></tr>
+<tr><td>Known limits</td><td>Closed window border (outside the 5 m window = obstacle) and the 6 s finite horizon may make the filter conservative or leave the robot stopped; counted separately from collisions.</td></tr>
+</table></div>
+
+<h2>5 · Not in Stage 4</h2>
+<ul><li>Smooth / QP filter, ε comparison, random disturbance.</li><li>Large batches (Stage 5), polished animations (Stage 6), moving obstacles (Stage 2).</li><li>Using V inside the MPPI cost. Any ROS code.</li></ul>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

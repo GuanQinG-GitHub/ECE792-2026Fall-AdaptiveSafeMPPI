@@ -67,10 +67,10 @@ ol.steps>li{margin:10px 0}
 <tr><td>2 · obstacle cost on the 5 m ego window + simulator</td><td><span class="tag ok">done</span></td><td>GPU grid lookup verified at 168k points; drives around a single obstacle</td></tr>
 <tr><td>3 · our forest, 5 tasks, disturbances, videos</td><td><span class="tag ok">done</span></td><td><b>No disturbance: 5/5 goal, 0 collisions.</b> Random disturbance: 5/5 goal. Empirical adversarial disturbance: 4/5 collide (as you expected; task 2 squeaks through at 0.010 m)</td></tr>
 <tr><td>4 · project hub update</td><td><span class="tag ok">hub done</span></td><td>Hub updated 2026-11-28; top-level <code>README.md</code> still open</td></tr>
-<tr><td>Git</td><td><span class="tag warn">committed, push pending</span></td><td>Committed 2026-11-28; this machine has no GitHub login; videos and run logs kept out of git</td></tr>
+<tr><td>Git</td><td><span class="tag ok">committed, pushed</span></td><td>Commit <code>821b8e3</code>, pushed 2026-11-28 21:03; videos and run logs kept out of git</td></tr>
 </table></div>
 
-<div class="callout ok"><b>All decisions answered on 2026-11-28.</b> D1: Stage 3 result and design accepted (carrot rule later changed to L = 2 m, no line-of-sight check). D2: committed without large files. D3: videos left out of git. D4: push approved, but still pending because this machine has no GitHub login. Wording: the push-toward-the-nearest-obstacle disturbance is called “empirical adversarial”; “worst case” is reserved for the disturbance verified from the value function.</div>
+<div class="callout ok"><b>All decisions answered on 2026-11-28.</b> D1: Stage 3 result and design accepted (carrot rule later changed to L = 2 m, no line-of-sight check). D2: committed without large files. D3: videos left out of git. D4: pushed to GitHub. Wording: the push-toward-the-nearest-obstacle disturbance is called “empirical adversarial”; “worst case” is reserved for the disturbance verified from the value function.</div>
 
 <h2 id="step1">1 · Step 1: log-MPPI core</h2>
 <div class="callout ok"><b>Control bounds check (your condition).</b> The value-network checkpoint (<code>value_net_16000env.pt → info.dynamics</code>) says v ∈ [0, 1] m/s, ω ∈ [−1, 1] rad/s, disturbance box (0.1, 0.1, 0.1). The controller uses exactly these limits as a hard clip.</div>

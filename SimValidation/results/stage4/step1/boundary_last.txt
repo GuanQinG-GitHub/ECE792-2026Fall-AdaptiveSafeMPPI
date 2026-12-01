@@ -1,0 +1,13 @@
+8 boundary states that preceded a collision in the full runs
+[ 0] task 2 t= 53.0s V0=+0.010 | log_m+none: goal 1.6s V1=+0.014 | log_m+adver: goal 4.8s V1=+0.013 | log_m+worst: goal 4.5s V1=+0.011 | u_saf+worst: time 6.0s V1=+0.018
+[ 1] task 3 t= 15.8s V0=+0.010 | log_m+none: time 6.0s V1=-0.010 | log_m+adver: coll 0.4s V1=-0.010 | log_m+worst: coll 0.4s V1=-0.010 | u_saf+worst: time 6.0s V1=+0.009
+[ 2] task 4 t=  2.0s V0=+0.005 | log_m+none: time 6.0s V1=+0.003 | log_m+adver: coll 1.8s V1=-0.001 | log_m+worst: coll 1.8s V1=+0.003 | u_saf+worst: time 6.0s V1=+0.019
+[ 3] task 0 t= 35.1s V0=-0.004 | log_m+none: time 6.0s V1=-0.007 | log_m+adver: coll 0.4s V1=-0.017 | log_m+worst: coll 0.4s V1=-0.017 | u_saf+worst: time 6.0s V1=-0.002
+[ 4] task 1 t= 33.8s V0=+0.006 | log_m+none: time 6.0s V1=+0.009 | log_m+adver: coll 0.3s V1=+0.008 | log_m+worst: coll 0.3s V1=+0.008 | u_saf+worst: time 6.0s V1=+0.015
+[ 5] task 2 t= 28.5s V0=+0.009 | log_m+none: time 6.0s V1=+0.008 | log_m+adver: coll 0.3s V1=+0.007 | log_m+worst: coll 0.3s V1=+0.008 | u_saf+worst: time 6.0s V1=+0.019
+[ 6] task 3 t= 30.4s V0=+0.007 | log_m+none: time 6.0s V1=+0.005 | log_m+adver: coll 0.2s V1=+0.006 | log_m+worst: coll 0.2s V1=+0.006 | u_saf+worst: time 6.0s V1=+0.009
+[ 7] task 4 t=  1.8s V0=-0.008 | log_m+none: time 6.0s V1=-0.009 | log_m+adver: coll 1.4s V1=-0.007 | log_m+worst: coll 1.2s V1=-0.006 | u_saf+worst: time 6.0s V1=-0.007
+log-MPPI, no disturbance                   {'n': 8, 'collisions': 0, 'collision_rate': 0.0, 'time_to_collision_median': None, 'V1_below_0': 3, 'V1_minus_V0_median': -0.001682925969362259, 'V_after_1s_median': 0.1035282239317894, 'V_min_median': -0.03649028018116951}
+log-MPPI + empirical adversarial           {'n': 8, 'collisions': 7, 'collision_rate': 0.875, 'time_to_collision_median': 0.36, 'V1_below_0': 4, 'V1_minus_V0_median': -0.0013023614883422852, 'V_after_1s_median': -0.06133059412240982, 'V_min_median': -0.06266239285469055}
+log-MPPI + worst case d*                   {'n': 8, 'collisions': 7, 'collision_rate': 0.875, 'time_to_collision_median': 0.36, 'V1_below_0': 3, 'V1_minus_V0_median': -0.0010626763105392456, 'V_after_1s_median': -0.061648622155189514, 'V_min_median': -0.0628044456243515}
+safe control u_safe + worst case d*        {'n': 8, 'collisions': 0, 'collision_rate': 0.0, 'time_to_collision_median': None, 'V1_below_0': 2, 'V1_minus_V0_median': 0.0053336285054683685, 'V_after_1s_median': 0.014913871884346008, 'V_min_median': -0.024389561265707016}

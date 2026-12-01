@@ -1,0 +1,15 @@
+log_mppi_none_task0: goal  t=80.1s  min clr=+0.096m  V_min=-0.072  V<=0 2.4%  filter on 0.0%  ms: sense 2.1 mppi 9.9 enc 7.4 V 4.6  branches 4  wall 109s
+log_mppi_none_task1: goal  t=42.9s  min clr=+0.101m  V_min=-0.010  V<=0 0.6%  filter on 0.0%  ms: sense 2.1 mppi 10.4 enc 7.6 V 7.3  branches 1  wall 63s
+log_mppi_none_task2: goal  t=43.0s  min clr=+0.104m  V_min=-0.018  V<=0 0.5%  filter on 0.0%  ms: sense 2.3 mppi 10.0 enc 7.5 V 4.6  branches 2  wall 59s
+log_mppi_none_task3: goal  t=47.4s  min clr=+0.095m  V_min=-0.071  V<=0 2.3%  filter on 0.0%  ms: sense 2.2 mppi 10.0 enc 7.5 V 4.7  branches 2  wall 64s
+log_mppi_none_task4: goal  t=47.0s  min clr=+0.087m  V_min=+0.002  V<=0 0.0%  filter on 0.0%  ms: sense 2.2 mppi 10.0 enc 7.6 V 4.8  branches 1  wall 66s
+log_mppi_adversarial_task0: goal  t=85.9s  min clr=+0.009m  V_min=-0.098  V<=0 6.7%  filter on 0.0%  ms: sense 2.1 mppi 10.3 enc 7.6 V 5.1  branches 12  wall 127s
+log_mppi_adversarial_task1: goal  t=44.7s  min clr=+0.001m  V_min=-0.056  V<=0 4.3%  filter on 0.0%  ms: sense 2.1 mppi 10.8 enc 7.8 V 5.0  branches 5  wall 66s
+log_mppi_adversarial_task2: collision  t=54.7s  min clr=-0.011m  V_min=-0.101  V<=0 7.0%  filter on 0.0%  ms: sense 2.3 mppi 11.8 enc 7.7 V 7.6  branches 8  wall 89s
+log_mppi_adversarial_task3: collision  t=16.2s  min clr=-0.002m  V_min=-0.080  V<=0 11.3%  filter on 0.0%  ms: sense 2.2 mppi 12.2 enc 7.7 V 7.7  branches 4  wall 27s
+log_mppi_adversarial_task4: collision  t=3.7s  min clr=-0.000m  V_min=-0.108  V<=0 46.2%  filter on 0.0%  ms: sense 2.3 mppi 13.1 enc 7.8 V 5.0  branches 1  wall 6s
+log_mppi_worst_case_task0: collision  t=35.5s  min clr=-0.000m  V_min=-0.074  V<=0 10.9%  filter on 0.0%  ms: sense 2.1 mppi 11.7 enc 7.5 V 4.6  branches 9  wall 52s
+log_mppi_worst_case_task1: collision  t=34.2s  min clr=-0.001m  V_min=-0.055  V<=0 3.6%  filter on 0.0%  ms: sense 2.1 mppi 11.7 enc 7.5 V 4.9  branches 4  wall 51s
+log_mppi_worst_case_task2: collision  t=28.8s  min clr=-0.004m  V_min=-0.040  V<=0 3.0%  filter on 0.0%  ms: sense 2.2 mppi 11.7 enc 7.5 V 4.6  branches 6  wall 42s
+log_mppi_worst_case_task3: collision  t=30.6s  min clr=-0.000m  V_min=-0.105  V<=0 7.5%  filter on 0.0%  ms: sense 2.2 mppi 11.7 enc 7.6 V 4.7  branches 5  wall 44s
+log_mppi_worst_case_task4: collision  t=3.2s  min clr=-0.005m  V_min=-0.172  V<=0 42.1%  filter on 0.0%  ms: sense 2.2 mppi 11.7 enc 7.6 V 4.7  branches 1  wall 5s

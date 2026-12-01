@@ -1,0 +1,23 @@
+{
+ "n_obstacles": 700,
+ "density_per_m2": 0.28,
+ "occupied_fraction": 0.101052,
+ "min_gap": 0.5,
+ "connected": true,
+ "free_clearance_m": {
+  "p10": -0.09999999999999998,
+  "p50": 0.25,
+  "p90": 0.70524865872714
+ },
+ "share_free_space_with_clearance_ge_0p5": 0.23787026613330248,
+ "dense": {
+  "n_obstacles": 900,
+  "occupied_fraction": 0.13407,
+  "free_clearance_m": {
+   "p10": -0.1381966011250105,
+   "p50": 0.17720018726587655,
+   "p90": 0.644427190999916
+  },
+  "share_free_space_with_clearance_ge_0p5": 0.18038178605660965
+ }
+}

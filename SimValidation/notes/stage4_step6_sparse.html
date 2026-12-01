@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Sparse Forest</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 · Step 6: both margins kept, sparser forest</h1>
+<p class="sub">Finished 2026-11-30 14:10 · your decision: keep the margins for the safety guarantee and widen the obstacle spacing · previous: <a href="stage4_step5_trial.html">Step 5 trial</a></p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<p><span class="tag ok">done</span> New world <code>forest_sparse_seed0</code> (230 obstacles, minimum gap 2.0 m) and 18 runs on 3 tasks. The margins are unchanged: obstacle thickening read online, threshold 0.03 + 0.05 = 0.08 m.</p>
+<ul>
+<li><span class="tag ok">works</span> <b>With LRSF and the margins, both controllers reach the goal on 3/3 tasks under the worst-case disturbance, without collision,</b> keeping at least 0.124 m above the collision level. The filter is on for only 1–5 % of the steps (Table 1).</li>
+<li><span class="tag ok">filter needed</span> <b>The nominal MPPI alone collides on 1 of 3 tasks under d*</b> (task 1, at 18.8 s) and comes within 0.049 m on another. With LRSF: no collision, closest 0.126 m.</li>
+<li><span class="tag warn">not shown here</span> <b>log-MPPI alone does not collide under d* on these 3 tasks.</b> Its closest approaches are 0.049, 0.079 and 0.130 m. So your point that log-MPPI can be unsafe under d* in a sparse forest is not demonstrated by this sample; it gets close but gets through. With LRSF its closest approach becomes 0.124–0.137 m.</li>
+<li><b>No cost when it is not needed:</b> without disturbance the filter never acts on log-MPPI (0.0 % on all 3 tasks).</li>
+<li><b>Nominal + LRSF against log-MPPI + LRSF:</b> equally safe; log-MPPI is 4–5 s faster to the goal; the nominal MPPI is about 5 ms faster per step (Tables 2 and 3).</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> Nothing is committed.</p>
+</div>
+<div class="q"><b class="n">Q1. Is this spacing what you want to keep?</b> Minimum gap 2.0 m between obstacles, 0.092 obstacles per m² (the original log-MPPI demo used 0.1 and 0.2). I chose 2.0 m because the Step 5 data showed V clear of the threshold once the robot has about 0.5 m of real clearance.</div>
+<div class="q"><b class="n">Q2. Do you want a case where log-MPPI alone collides under d*?</b> Options: (a) run all 5 tasks, or more seeds, on this forest; (b) a slightly denser forest (for example a 1.5 m gap), where log-MPPI has less room; (c) accept the nominal MPPI as the unsafe baseline. I have not run any of these.</div>
+<div class="q"><b class="n">Q3. Next?</b> If the spacing is fine: complete the set on this forest (all 5 tasks, both controllers, with and without d* and the filter: 40 runs, about 1 hour) and write the Stage 4 summary. Or fewer runs if you prefer.</div>
+
+<h2 id="world">1 · The sparse forest</h2>
+<p id="tab4" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> The two worlds</p>
+<div class="tw"><table>
+<tr><th></th><th>forest_seed0 (dense, used so far)</th><th>forest_sparse_seed0 (new)</th></tr>
+<tr><td>Obstacles in 50 m × 50 m</td><td>900</td><td>230 (0.092 per m²)</td></tr>
+<tr><td>Minimum gap between obstacles</td><td>0.15 m</td><td>2.0 m</td></tr>
+<tr><td>Occupied area</td><td>13.4 %</td><td>3.4 %</td></tr>
+<tr><td>Clearance in free space (true SDF − 0.25 m), median</td><td>0.18 m</td><td>0.80 m</td></tr>
+<tr><td>Free space with at least 0.5 m of clearance</td><td>18 %</td><td>71 %</td></tr>
+</table></div>
+<p>Same generator, same mix of shapes (trunks, rocks, bushes, logs, boxes), same seed; only the number of obstacles and the minimum gap differ. Tasks: the world's own start and goal (task 0) and two random pairs at least 30 m apart.</p>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step6/worlds.png"><img class="fig" src="../results/stage4/step6/worlds.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> The dense forest used so far (left) and the new sparse forest (right), both 50 m × 50 m. <b>Conclusion:</b> the sparse forest keeps the same kinds of obstacles but leaves gaps of at least 2 m, so most of the free space has more clearance than the two margins together take away.</figcaption></figure>
+
+<h2 id="results">2 · Results</h2>
+<p id="tab1" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Sparse forest, 3 tasks per row; margins: online obstacle thickening, threshold 0.08 m</p>
+<div class="tw"><table>
+<tr><th>Controller</th><th>Disturbance</th><th>Reached goal</th><th>Collisions</th><th>Not arrived</th><th>Smallest true SDF − 0.25 m</th><th>LRSF on (tasks 0, 1, 2)</th><th>Time (tasks 0, 1, 2)</th><th>Switches</th></tr>
+<tr><td>nominal MPPI alone</td><td>worst case d*</td><td><span class='tag ok'>2</span></td><td><span class='tag bad'>1</span></td><td>0</td><td>-0.001</td><td>0.0, 0.0, 0.0 %</td><td>79, 19, 53 s</td><td>0, 0, 0</td></tr><tr><td>nominal MPPI + LRSF with margins</td><td>worst case d*</td><td><span class='tag ok'>3</span></td><td>0</td><td>0</td><td>+0.126</td><td>1.2, 5.4, 2.3 %</td><td>80, 58, 53 s</td><td>16, 62, 28</td></tr><tr><td>log-MPPI alone</td><td>worst case d*</td><td><span class='tag ok'>3</span></td><td>0</td><td>0</td><td>+0.049</td><td>0.0, 0.0, 0.0 %</td><td>75, 51, 49 s</td><td>0, 0, 0</td></tr><tr><td>log-MPPI + LRSF with margins</td><td>worst case d*</td><td><span class='tag ok'>3</span></td><td>0</td><td>0</td><td>+0.124</td><td>0.8, 5.1, 2.3 %</td><td>76, 53, 49 s</td><td>26, 32, 38</td></tr><tr><td>nominal MPPI alone</td><td>none</td><td><span class='tag ok'>3</span></td><td>0</td><td>0</td><td>+0.208</td><td>0.0, 0.0, 0.0 %</td><td>76, 55, 47 s</td><td>0, 0, 0</td></tr><tr><td>log-MPPI + LRSF with margins</td><td>none</td><td><span class='tag ok'>3</span></td><td>0</td><td>0</td><td>+0.193</td><td>0.0, 0.0, 0.0 %</td><td>70, 51, 43 s</td><td>0, 0, 0</td></tr></table></div>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step6/maps.png"><img class="fig" src="../results/stage4/step6/maps.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> Paths on the sparse forest, one panel per row of Table 1 (top: nominal MPPI alone and with LRSF under d*; middle: log-MPPI alone and with LRSF under d*; bottom: nominal MPPI alone and log-MPPI + LRSF without disturbance). Dotted = global route, x = collision, green dots = LRSF on. <b>Conclusion:</b> with LRSF and both margins every run reaches its goal; the filter acts only at a few short stretches next to obstacles, and the one collision in the figure is the nominal MPPI without the filter.</figcaption></figure>
+<figure id="fig3" style="margin:14px 0"><a href="../results/stage4/step6/signals.png"><img class="fig" src="../results/stage4/step6/signals.png" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 3.</b> V at the robot (purple) and true SDF − 0.25 m (magenta) along every run; green shading = LRSF on, green dotted = the 0.08 m threshold. Rows as in Figure 2, columns = tasks 0, 1, 2. <b>Conclusion:</b> in the filtered runs V touches the threshold only briefly and the true clearance never goes below 0.12 m, while in the unfiltered runs under d* the clearance dips to 0.05 m and, for the nominal MPPI on task 1, to contact.</figcaption></figure>
+
+<h2 id="compare">3 · Nominal MPPI + LRSF against log-MPPI + LRSF, under d*</h2>
+<p id="tab2" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> Per task, both with LRSF and the margins, worst case d*</p>
+<div class="tw"><table>
+<tr><th rowspan="2">Task</th><th colspan="5">Nominal MPPI + LRSF</th><th colspan="5">log-MPPI + LRSF</th></tr>
+<tr><th>Time to goal</th><th>Smallest SDF − 0.25</th><th>LRSF on</th><th>Switches</th><th>Path</th><th>Time to goal</th><th>Smallest SDF − 0.25</th><th>LRSF on</th><th>Switches</th><th>Path</th></tr>
+<tr><td>0</td><td>79.8 s</td><td>+0.129</td><td>1.2 %</td><td>16</td><td>64.1 m</td><td>75.5 s</td><td>+0.137</td><td>0.8 %</td><td>26</td><td>64.1 m</td></tr><tr><td>1</td><td>58.0 s</td><td>+0.126</td><td>5.4 %</td><td>62</td><td>46.5 m</td><td>53.3 s</td><td>+0.131</td><td>5.1 %</td><td>32</td><td>46.4 m</td></tr><tr><td>2</td><td>53.1 s</td><td>+0.137</td><td>2.3 %</td><td>28</td><td>39.9 m</td><td>49.3 s</td><td>+0.124</td><td>2.3 %</td><td>38</td><td>39.8 m</td></tr></table></div>
+<ul>
+<li><b>Safety:</b> the same. Both keep 0.12–0.14 m.</li>
+<li><b>How often the filter acts:</b> about the same share of steps (1–5 %). On task 1 the nominal MPPI switches more often (62 against 32).</li>
+<li><b>Time to goal:</b> log-MPPI + LRSF is 4–5 s faster on each task.</li>
+</ul>
+<p id="tab3" style="margin:12px 0 2px;font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> Median time per control step in ms, task 0 under d* (no budget enforced)</p>
+<div class="tw"><table><tr><th>Controller</th><th>Window</th><th>MPPI</th><th>Encode with the online check</th><th>V and ∇V</th><th>Total</th></tr><tr><td>nominal MPPI + LRSF with margins, worst case d*</td><td>0.8</td><td>8.2</td><td>16.2</td><td>4.8</td><td><b>30</b></td></tr><tr><td>log-MPPI + LRSF with margins, worst case d*</td><td>1.9</td><td>11.5</td><td>16.3</td><td>5.2</td><td><b>35</b></td></tr></table></div>
+<p>The nominal MPPI is faster per step, as you expected, because it has no obstacle cost. The value-function part (about 21 ms with the online check) is now the larger share for both.</p>
+
+<h2 id="videos">4 · Videos</h2>
+<figure id="fig4" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step6/videos/nominal_worst_case_task1__vs__nominal_lrsf_m_worst_case_task1.mp4"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 4.</b> Video, task 1 under d*: nominal MPPI alone (left) and with LRSF and the margins (right). Purple = region with V &lt; 0 for the robot’s heading after thickening; the robot and trail are green while LRSF applies the safe control. Right panel: V and true SDF − 0.25 m of both runs. <b>Conclusion:</b> without the filter d* pushes the nominal MPPI into an obstacle at 18.8 s; with the filter it turns away briefly at the same places and reaches the goal.</figcaption></figure>
+<figure id="fig5" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step6/videos/nominal_lrsf_m_worst_case_task1__vs__log_mppi_lrsf_m_worst_case_task1.mp4"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 5.</b> Video, task 1 under d*: nominal MPPI + LRSF (left) and log-MPPI + LRSF (right), both with the margins. <b>Conclusion:</b> both arrive safely with short filter interventions; log-MPPI steers around obstacles earlier on its own and arrives about 5 s sooner.</figcaption></figure>
+
+<h2 id="limits">5 · What this does and does not show</h2>
+<ul>
+<li><b>It shows</b> that the margin design (thickening by the VAE's own online error, threshold for value and time-step error) gives safe runs under d* <i>and</i> progress, once the environment leaves more room than the margins take.</li>
+<li><b>Small sample:</b> 3 tasks, one seed. “No collision in 9 filtered runs” is encouraging, not a guarantee.</li>
+<li><b>log-MPPI alone was not shown to be unsafe here</b> (Q2).</li>
+<li><b>The dense forest result stands:</b> there the same margins stop the robot (<a href="stage4_step5_trial.html">Step 5</a>).</li>
+<li><b>Not changed:</b> grid rounding (left to δ<sub>S</sub>), no release rule. No stand-still occurred on this forest.</li>
+</ul>
+
+<h2>6 · Files and how to re-run</h2>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+$PY scripts/s4_make_sparse_world.py --min-gap 2.0 --n 250          # worlds/forest_sparse_seed0.json
+$PY scripts/s3_make_tasks.py --world worlds/forest_sparse_seed0.json --n 5
+W="--world worlds/forest_sparse_seed0.json --out step6 --tasks 0,1,2 --log-every 10 --log-samples 16"
+M="--filter lrsf --threshold 0.08 --thicken online --tag _m"
+$PY scripts/s4_runs.py --controller log_mppi --disturbance worst_case $W        # and: nominal; --disturbance none
+$PY scripts/s4_runs.py --controller log_mppi --disturbance worst_case $W $M     # and: nominal; --disturbance none
+$PY scripts/s4_step6_sparse.py                                                   # Tables, Figures 2-3</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>

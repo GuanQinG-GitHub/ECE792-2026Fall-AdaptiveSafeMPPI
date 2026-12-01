@@ -1,0 +1,35 @@
+65 boundary states saved; using 30
+[ 0] task 0 t=  4.2s V0=+0.010 | log_m+none: time 6.0s V1=+0.003 | log_m+adver: time 6.0s V1=+0.005 | log_m+worst: time 6.0s V1=+0.005 | u_saf+worst: time 6.0s V1=+0.002
+[ 1] task 0 t= 10.7s V0=+0.002 | log_m+none: time 6.0s V1=+0.003 | log_m+adver: time 6.0s V1=+0.000 | log_m+worst: time 6.0s V1=+0.001 | u_saf+worst: time 6.0s V1=-0.000
+[ 2] task 0 t= 24.7s V0=+0.007 | log_m+none: time 6.0s V1=+0.004 | log_m+adver: time 6.0s V1=+0.001 | log_m+worst: time 6.0s V1=+0.001 | u_saf+worst: time 6.0s V1=+0.006
+[ 3] task 0 t= 39.2s V0=-0.000 | log_m+none: time 6.0s V1=+0.010 | log_m+adver: time 6.0s V1=+0.012 | log_m+worst: time 6.0s V1=+0.014 | u_saf+worst: time 6.0s V1=+0.017
+[ 4] task 0 t= 56.9s V0=+0.006 | log_m+none: time 6.0s V1=+0.010 | log_m+adver: time 6.0s V1=+0.011 | log_m+worst: time 6.0s V1=+0.011 | u_saf+worst: time 6.0s V1=+0.002
+[ 5] task 0 t= 73.7s V0=+0.007 | log_m+none: time 6.0s V1=+0.005 | log_m+adver: time 6.0s V1=+0.002 | log_m+worst: time 6.0s V1=+0.002 | u_saf+worst: time 6.0s V1=+0.008
+[ 6] task 0 t= 24.4s V0=+0.004 | log_m+none: time 6.0s V1=-0.000 | log_m+adver: time 6.0s V1=-0.001 | log_m+worst: time 6.0s V1=-0.001 | u_saf+worst: time 6.0s V1=+0.006
+[ 7] task 0 t= 70.0s V0=+0.009 | log_m+none: time 6.0s V1=+0.020 | log_m+adver: time 6.0s V1=+0.006 | log_m+worst: time 6.0s V1=+0.006 | u_saf+worst: time 6.0s V1=+0.024
+[ 8] task 0 t= 10.6s V0=+0.001 | log_m+none: time 6.0s V1=-0.000 | log_m+adver: time 6.0s V1=+0.002 | log_m+worst: time 6.0s V1=-0.005 | u_saf+worst: time 6.0s V1=+0.001
+[ 9] task 0 t= 16.0s V0=+0.009 | log_m+none: time 6.0s V1=+0.002 | log_m+adver: time 6.0s V1=-0.002 | log_m+worst: time 6.0s V1=-0.002 | u_saf+worst: time 6.0s V1=+0.002
+[10] task 0 t= 24.5s V0=+0.006 | log_m+none: time 6.0s V1=+0.005 | log_m+adver: time 6.0s V1=+0.001 | log_m+worst: time 6.0s V1=+0.001 | u_saf+worst: time 6.0s V1=+0.007
+[11] task 0 t= 35.1s V0=-0.004 | log_m+none: time 6.0s V1=-0.007 | log_m+adver: coll 0.4s V1=-0.017 | log_m+worst: coll 0.4s V1=-0.017 | u_saf+worst: time 6.0s V1=-0.002
+[12] task 1 t= 19.7s V0=+0.008 | log_m+none: time 6.0s V1=+0.006 | log_m+adver: time 6.0s V1=+0.008 | log_m+worst: time 6.0s V1=+0.008 | u_saf+worst: time 6.0s V1=+0.016
+[13] task 1 t= 36.2s V0=+0.005 | log_m+none: time 6.0s V1=+0.010 | log_m+adver: time 6.0s V1=+0.006 | log_m+worst: time 6.0s V1=+0.006 | u_saf+worst: time 6.0s V1=+0.012
+[14] task 1 t= 13.0s V0=-0.002 | log_m+none: time 6.0s V1=+0.003 | log_m+adver: time 6.0s V1=-0.003 | log_m+worst: time 6.0s V1=-0.003 | u_saf+worst: time 6.0s V1=+0.010
+[15] task 1 t= 21.7s V0=+0.007 | log_m+none: time 6.0s V1=-0.003 | log_m+adver: time 6.0s V1=-0.004 | log_m+worst: time 6.0s V1=-0.003 | u_saf+worst: time 6.0s V1=+0.011
+[16] task 2 t=  7.4s V0=+0.009 | log_m+none: time 6.0s V1=+0.004 | log_m+adver: time 6.0s V1=+0.003 | log_m+worst: time 6.0s V1=+0.003 | u_saf+worst: time 6.0s V1=+0.006
+[17] task 2 t= 28.9s V0=+0.006 | log_m+none: time 6.0s V1=+0.007 | log_m+adver: time 6.0s V1=+0.002 | log_m+worst: time 6.0s V1=+0.003 | u_saf+worst: time 6.0s V1=+0.012
+[18] task 2 t= 42.9s V0=+0.005 | log_m+none: goal 1.9s V1=+0.015 | log_m+adver: goal 3.3s V1=+0.017 | log_m+worst: goal 2.9s V1=+0.017 | u_saf+worst: goal 0.7s V1=+0.024
+[19] task 2 t= 53.0s V0=+0.010 | log_m+none: goal 2.2s V1=+0.014 | log_m+adver: time 6.0s V1=+0.011 | log_m+worst: goal 4.6s V1=+0.011 | u_saf+worst: time 6.0s V1=+0.018
+[20] task 2 t= 41.1s V0=+0.003 | log_m+none: goal 1.9s V1=+0.012 | log_m+adver: time 6.0s V1=+0.006 | log_m+worst: time 6.0s V1=+0.001 | u_saf+worst: goal 0.8s V1=-0.000
+[21] task 2 t=  4.9s V0=+0.009 | log_m+none: time 6.0s V1=+0.017 | log_m+adver: time 6.0s V1=+0.016 | log_m+worst: time 6.0s V1=+0.016 | u_saf+worst: time 6.0s V1=+0.014
+[22] task 2 t= 25.7s V0=+0.007 | log_m+none: time 6.0s V1=+0.010 | log_m+adver: time 6.0s V1=+0.008 | log_m+worst: coll 3.1s V1=+0.011 | u_saf+worst: time 6.0s V1=+0.013
+[23] task 3 t=  5.1s V0=+0.003 | log_m+none: time 6.0s V1=+0.014 | log_m+adver: time 6.0s V1=+0.009 | log_m+worst: time 6.0s V1=+0.009 | u_saf+worst: time 6.0s V1=+0.010
+[24] task 3 t= 10.1s V0=+0.001 | log_m+none: time 6.0s V1=+0.004 | log_m+adver: time 6.0s V1=+0.001 | log_m+worst: time 6.0s V1=+0.005 | u_saf+worst: time 6.0s V1=+0.003
+[25] task 3 t=  5.0s V0=+0.009 | log_m+none: time 6.0s V1=+0.000 | log_m+adver: time 6.0s V1=-0.000 | log_m+worst: time 6.0s V1=+0.000 | u_saf+worst: time 6.0s V1=+0.005
+[26] task 3 t=  4.9s V0=+0.003 | log_m+none: time 6.0s V1=-0.002 | log_m+adver: time 6.0s V1=-0.003 | log_m+worst: time 6.0s V1=-0.003 | u_saf+worst: time 6.0s V1=+0.007
+[27] task 3 t= 19.2s V0=+0.008 | log_m+none: time 6.0s V1=+0.013 | log_m+adver: time 6.0s V1=+0.013 | log_m+worst: time 6.0s V1=+0.015 | u_saf+worst: time 6.0s V1=+0.012
+[28] task 4 t=  2.0s V0=+0.005 | log_m+none: time 6.0s V1=+0.002 | log_m+adver: coll 1.8s V1=-0.001 | log_m+worst: coll 1.8s V1=+0.003 | u_saf+worst: time 6.0s V1=+0.019
+[29] task 4 t=  1.8s V0=-0.008 | log_m+none: coll 2.8s V1=-0.009 | log_m+adver: coll 1.3s V1=-0.007 | log_m+worst: coll 1.4s V1=-0.006 | u_saf+worst: time 6.0s V1=-0.007
+log-MPPI, no disturbance                   {'n': 30, 'collisions': 1, 'collision_rate': 0.03333333333333333, 'time_to_collision_median': 2.7600000000000002, 'V1_below_0': 6, 'V1_minus_V0_median': -0.00022108480334281921, 'V_after_1s_median': 0.14535702019929886, 'V_min_median': -0.01902524009346962}
+log-MPPI + empirical adversarial           {'n': 30, 'collisions': 3, 'collision_rate': 0.1, 'time_to_collision_median': 1.28, 'V1_below_0': 9, 'V1_minus_V0_median': -0.001118972897529602, 'V_after_1s_median': 0.102377038449049, 'V_min_median': -0.04934637248516083}
+log-MPPI + worst case d*                   {'n': 30, 'collisions': 4, 'collision_rate': 0.13333333333333333, 'time_to_collision_median': 1.62, 'V1_below_0': 8, 'V1_minus_V0_median': -0.0021979548037052155, 'V_after_1s_median': 0.09445356577634811, 'V_min_median': -0.04813256114721298}
+safe control u_safe + worst case d*        {'n': 30, 'collisions': 0, 'collision_rate': 0.0, 'time_to_collision_median': None, 'V1_below_0': 4, 'V1_minus_V0_median': 0.0030496716499328613, 'V_after_1s_median': 0.13111522421240807, 'V_min_median': -0.012020319700241089}

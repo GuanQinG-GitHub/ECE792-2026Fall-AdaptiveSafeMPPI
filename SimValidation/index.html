@@ -105,7 +105,7 @@ ol.q li, ul.tight li { margin-bottom: 6px; }
   <button class="themebtn" onclick="toggleTheme()">Light / dark</button>
   <h1>Adaptive safety filter: simulation validation</h1>
   <p>Hub for the multi-session validation of the latent-conditioned HJ safety filter in <code>AdaptiveSF/</code>.
-     Last updated 2026-11-28.</p>
+     Last updated 2026-11-29.</p>
 </header>
 
 <p>Goal: build simulated environments, run the trained adaptive safety filter (SDF → VAE latent <i>z</i> → value network
@@ -115,8 +115,8 @@ metrics, and render animations. Method: <code>AdaptiveSF/document/method.tex</co
 
 <div class="card" id="status" style="margin:14px 0">
 <b>Current status (2026-11-28).</b> Stage 1 is done. Stage 3 steps 1–3 are done: log-MPPI runs on the Jetson GPU and drives through the forest (5/5 goals, 0 collisions with no disturbance). 
-<p style="margin:8px 0 0"><b>Stage 3 result accepted by the user on 2026-11-28</b> (D1 answered: yes). <b>Committed on 2026-11-28; push to GitHub pending</b> (this machine has no GitHub login). Videos and run logs are kept out of git. Open: the top-level <code>README.md</code> is not updated yet.</p>
-<p style="margin:8px 0 0"><b>Next:</b> Stage 4, the closed-loop safety filter around the controller.</p>
+<p style="margin:8px 0 0"><b>Stage 3 result accepted by the user on 2026-11-28</b> (D1 answered: yes). <b>Committed and pushed to GitHub (2026-11-28 21:03, commit <code>821b8e3</code>).</b> Videos and run logs are kept out of git. Open: the top-level <code>README.md</code> is not updated yet.</p>
+<p style="margin:8px 0 0"><b>Now (2026-12-01 16:00):</b> Stage 4 Step 9, the density sweep, is done: <a href="notes/stage4_step9_density_sweep.html"><b>Step 9 report</b></a>. No filtered run collides down to a 0.2 m gap; the filtered controllers arrive down to 0.4 m and stop arriving below; one near miss at 0.2 m. Decisions T1–T4 on that page wait for the user. Nothing from Stage 4 is committed.</p>
 </div>
 
 <div class="stages">
@@ -129,7 +129,7 @@ metrics, and render animations. Method: <code>AdaptiveSF/document/method.tex</co
   <a class="stage" href="#s3"><div class="n">Stage 3 <span class="pill done">steps 1–3 done</span></div>
     <div class="h">Nominal MPPI + log-MPPI baseline</div>
     <div class="d">log-MPPI on PyCUDA (Jetson GPU) with a global route, plus the nominal MPPI that ignores obstacles. 5 forest tasks, with mp4s.</div></a>
-  <a class="stage" href="#s4"><div class="n">Stage 4 <span class="pill review">next</span></div>
+  <a class="stage" href="#s4"><div class="n">Stage 4 <span class="pill review">steps 1–8 done, final report in review</span></div>
     <div class="h">Closed-loop safety filter</div>
     <div class="d">Least-restrictive / QP filter using V and ∇V at the ego state each tick.</div></a>
   <a class="stage" href="#s4"><div class="n">Stage 5 <span class="pill todo">planned</span></div>
@@ -164,12 +164,23 @@ metrics, and render animations. Method: <code>AdaptiveSF/document/method.tex</co
 <tr><td>3 · Forest runs</td><td>Global route + carrot added; 5 tasks under three disturbance settings; maps and videos</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 18:24</div></td><td><a href="notes/stage3_report.html#design">Design changes</a> · <a href="notes/stage3_report.html#step3">results</a> · <a href="notes/stage3_report.html#videos">videos</a></td></tr>
 <tr><td>3b · Carrot rule</td><td>Checked how log-MPPI_ros handles long trips; line-of-sight check removed, lookahead L = 2 m; runs redone</td><td><span class="pill done">done</span><div class="when-done">2026-11-19 22:03</div></td><td><a href="notes/global_planner_qa.html#repo">log-MPPI_ros planner</a> · <a href="notes/global_planner_qa.html#carrot">carrot rule</a> · <a href="notes/global_planner_qa.html#cost">MPPI cost</a></td></tr>
 <tr><td>4 · Hub and README</td><td>Hub page brought up to date; top-level <code>README.md</code> still to update</td><td><span class="pill review">hub done, README open</span><div class="when-done">hub: 2026-11-28</div></td><td>This page</td></tr>
-<tr><td>Commit and push</td><td>Steps 1–3b committed locally. <b>Push pending</b>: this machine has no GitHub login. Videos (about 60 MB) and run logs (304 MB) are kept out of git</td><td><span class="pill review">committed, push pending</span><div class="when-done">committed 2026-11-28 20:59</div></td><td><a href="notes/stage3_report.html">Stage 3 report</a></td></tr>
+<tr><td>Commit and push</td><td>Steps 1–3b committed (<code>821b8e3</code>) and pushed to GitHub over SSH. Videos (about 60 MB) and run logs (304 MB) are kept out of git</td><td><span class="pill done">done</span><div class="when-done">pushed 2026-11-28 21:03</div><div class="when-done">committed 2026-11-28 20:59</div></td><td><a href="notes/stage3_report.html">Stage 3 report</a></td></tr>
 </table></div>
-<h3>Stage 4 · Closed-loop safety filter <span class="pill review">next</span></h3>
+<h3>Stage 4 · LRSF, the least-restrictive safety filter <span class="pill review">all steps done; final report in review</span></h3>
 <div class="tablewrap"><table>
 <tr><th style="width:17%">Step</th><th>What it does</th><th style="width:15%">Status</th><th style="width:24%">Detailed report</th></tr>
-<tr><td>Not broken into steps yet</td><td>Wrap the controller with the value-function safety filter; test with the worst-case disturbance from the value function</td><td><span class="pill review">next</span></td><td><a href="#s4">On this page: outline</a></td></tr>
+<tr><td>Plan v2</td><td>Revised after the user's comments: LRSF with threshold V ≤ +0.005 m, collision at true SDF ≤ 0.25 m (both changed 2026-11-29), robot-frame disturbances, no time budget enforced</td><td><span class="pill done">approved</span><div class="when-done">approved 2026-11-28 21:43</div></td><td><a href="notes/stage4_plan.html"><b>Stage 4 plan</b></a> · <a href="notes/stage4_plan.html#check">open check</a></td></tr>
+<tr><td>1 · Worst-case disturbance</td><td>d* = −0.1·sign(∇V) from the re-sensed window. Recounted with collision at 0.25 m: log-MPPI alone 0/5 collisions without disturbance, 5/5 with d*. From the boundary state before each collision: log-MPPI + d* 5/5 (median 0.24 s), u_safe + d* 1/5 (by 0.3 mm). V is solved for the VAE-decoded obstacles, 6–15 cm fatter than the real ones in places</td><td><span class="pill done">done</span><div class="when-done">2026-11-29 15:19</div><div class="when-done">recounted 2026-11-29 17:31</div></td><td><a href="notes/stage4_step1_report.html"><b>Step 1 report</b></a> · <a href="notes/stage4_step1_report.html#rules">counting rules</a> · <a href="notes/stage4_step1_report.html#boundary">boundary test</a> · <a href="notes/stage4_step1_report.html#why">why V rises again (videos)</a></td></tr>
+<tr><td>2 · LRSF in the loop</td><td>LRSF between controller and robot, tested on one obstacle and in open space. <b>Problem found:</b> with threshold +0.005 m the nominal MPPI + LRSF collides under d* (by 1 mm), because V drops up to 4 cm in one 20 ms step and the filter switches one step late. With +0.05 m (extra variant) all runs are safe. Open space: no intervention</td><td><span class="pill done">done</span><div class="when-done">2026-11-29 17:44</div></td><td><a href="notes/stage4_step2_report.html"><b>Step 2 report</b></a> · <a href="notes/stage4_step2_report.html#why">why it collides</a> · <a href="notes/stage4_step2_report.html#extra">extra variant</a></td></tr>
+<tr><td>3 · Forest comparison</td><td>60 runs: both controllers, alone and with LRSF, without disturbance and under d*. <b>Negative result:</b> under d*, nominal MPPI + LRSF collides 5/5 and log-MPPI + LRSF 2/5 (log-MPPI alone 4/5). Without disturbance LRSF prevents almost all collisions but 2 of 5 tasks end in a stand-still. Causes: late switch, filter on but pushed in, V too optimistic, and a deadlock of the switch rule. Threshold +0.05 m (extra) does not fix it</td><td><span class="pill done">done</span><div class="when-done">2026-11-29 19:20</div></td><td><a href="notes/stage4_step3_report.html"><b>Steps 3–4 report</b></a> · <a href="notes/stage4_step3_report.html#results">results</a> · <a href="notes/stage4_step3_report.html#compare">nominal vs log-MPPI</a> · <a href="notes/stage4_step3_report.html#failures">why it fails</a> · <a href="notes/stage4_step3_report.html#check">reasons checked</a></td></tr>
+<tr><td>4 · Videos and report</td><td>7 side-by-side videos with the live V &lt; 0 region and the LRSF state; combined report for Steps 3 and 4</td><td><span class="pill done">done</span><div class="when-done">2026-11-29 19:20</div></td><td><a href="notes/stage4_step3_report.html#videos">Steps 3–4 report · videos</a></td></tr>
+<tr><td>Margin design</td><td>Errors split by cause with one compensation point each: sensing grid (any-hit occupancy), VAE (thicken the sensed obstacles by δ<sub>S</sub>, fixed or read online from the decode), value network and time step (threshold ε on V). Evaluated offline on 477 forest windows; nothing implemented. The 34 cm error is a sensing error, not the VAE</td><td><span class="pill review">evaluated, waiting for decisions N1–N4</span><div class="when-done">2026-11-30 12:47</div></td><td><a href="notes/stage4_margin_evaluation.html"><b>Margin design</b></a></td></tr>
+<tr><td>5 · Margin trial (3 runs)</td><td>Online obstacle thickening (worst thin error of the window, cap 0.10 m) and threshold ε = 0.03 + 0.05 = 0.08 m. No collision in the 3 runs, but none arrives: LRSF on 56–77 % of the steps, the margins add up to about 15 cm</td><td><span class="pill done">done</span><div class="when-done">2026-11-30 13:29</div></td><td><a href="notes/stage4_step5_trial.html"><b>Step 5 trial</b></a></td></tr>
+<tr><td>6 · Sparse forest</td><td>User decision: keep both margins, widen the obstacle spacing. New world <code>forest_sparse_seed0</code> (230 obstacles, 2 m minimum gap). 3 tasks: with LRSF and the margins both controllers reach the goal 3/3 under d* with ≥ 0.124 m clearance, filter on 1–5 %. Nominal MPPI alone collides 1/3 under d*; log-MPPI alone does not collide (closest 0.049 m)</td><td><span class="pill done">done</span><div class="when-done">2026-11-30 14:10</div></td><td><a href="notes/stage4_step6_sparse.html"><b>Step 6 sparse forest</b></a></td></tr>
+<tr><td>7 · Density scan</td><td>Why log-MPPI + d* did not collide on the sparse forest (it never entered V &lt; 0: it passes obstacles with 19–27 cm to spare and d* takes 11–15 cm). Scan over minimum gaps 0.75 / 1.0 / 1.5 / 2.0 m: at 0.75 m the nominal MPPI collides 3/3 and log-MPPI 1/3 under d*, both with LRSF and the margins arrive 3/3 with no collision</td><td><span class="pill done">done</span><div class="when-done">2026-11-30 15:47</div></td><td><a href="notes/stage4_step7_density.html"><b>Step 7 density scan</b></a></td></tr>
+<tr><td>8 · Full run set</td><td>3 forests (0.75 m minimum gap, seeds 0–2) × 5 tasks × 6 variants = 90 runs with every intermediate quantity stored per step. Result under d*: nominal MPPI alone 15/15 collisions, log-MPPI alone 3/15; with LRSF and margins both controllers 15/15 goals, 0 collisions (closest 0.066 m). One slow filtered run. Step time with filter 31–36 ms median</td><td><span class="pill done">done, in review</span><div class="when-done">done 2026-12-01 00:10</div></td><td><a href="notes/stage4_report.html"><b>Stage 4 final report</b></a> · <a href="notes/stage4_step8_plan.html">Step 8 plan</a></td></tr>
+<tr><td>9 · Density sweep</td><td>Forests with minimum gap 0.6 / 0.5 / 0.4 / 0.3 / 0.2 m, 3 tasks × 4 variants each = 60 runs, same margins and d*. No filtered collision at any level (30/30). Filtered controllers arrive 3/3 down to 0.4 m, 1/3 at 0.3 m, 0/3 at 0.2 m. One near miss at 0.2 m (0.041 m, filter on, robot commanded to stand but moved by d*)</td><td><span class="pill done">done, in review</span><div class="when-done">done 2026-12-01 16:00</div></td><td><a href="notes/stage4_step9_density_sweep.html"><b>Step 9 density sweep</b></a> · <a href="notes/stage4_step9_plan.html">plan</a></td></tr>
+<tr><td>Notes for later</td><td>User: verify the worst-case disturbance in training; retrain with a disc disturbance bound. Revisit: threshold, real-time budget</td><td><span class="pill todo">open</span></td><td><a href="notes/stage4_plan.html#notes">Plan · Notes</a></td></tr>
 </table></div>
 <h3>Stage 5 · Batch experiments and metrics <span class="pill todo">planned</span> &nbsp; Stage 6 · Animation <span class="pill todo">planned</span></h3>
 <div class="tablewrap"><table>
@@ -369,7 +380,8 @@ straight lines and random walks crossing the route; a few moving discs added to 
   <li>The value network uses a closed window border (outside = obstacle); MPPI uses an open border (outside = free). Stage 4 has to handle both views of the same window.</li>
 </ul>
 
-<h2 id="s4">Stages 4–6 · Closed loop, experiments, animation <span class="pill review">Stage 4 is next</span></h2>
+<h2 id="s4">Stages 4–6 · Closed loop, experiments, animation <span class="pill review">Stage 4 final report in review</span></h2>
+<p><b>Stage 4 final report:</b> <a href="notes/stage4_report.html">notes/stage4_report.html</a> · <b>plan:</b> <a href="notes/stage4_plan.html">notes/stage4_plan.html</a> (steps and status in the <a href="#reports">Workflow</a> table).</p>
 <p>Not started. Available from Stage 3: the nominal MPPI and log-MPPI controllers (<code>mppi/configs.py</code>), the simulator with disturbances (<code>mppi/sim.py</code>), 5 saved tasks, and the video renderer. The VAE and value network already run on the Jetson GPU.</p>
 <ul>
   <li><b>Stage 4, filter:</b> re-sense and re-encode <i>z</i> at a sensing rate; each control tick, evaluate V and ∇V at the ego state
@@ -389,6 +401,7 @@ straight lines and random walks crossing the route; a few moving discs added to 
 <tr><td><code>scripts/s1_generate_forest.py</code></td><td>Generate and plot a forest world</td></tr>
 <tr><td><code>scripts/s1_check_value_function.py</code></td><td>Random-pose SF check, figures 2–4, <code>vf_metrics.json</code></td></tr>
 <tr><td><code>scripts/s1_inspect_pose.py</code></td><td>Detailed view of one pose (figure 5)</td></tr>
+<tr><td><code>worlds/forest_sparse_seed0.json</code>, <code>scripts/s4_make_sparse_world.py</code></td><td>Sparse forest for Stage 4 step 6 (230 obstacles, 2 m minimum gap) and its 5 tasks</td></tr>
 <tr><td><code>worlds/forest_seed0.json</code></td><td>Saved world (shapes, start, goal, meta)</td></tr>
 <tr><td><code>mppi/mppi.py</code></td><td>PyCUDA MPPI controller (from zsgMPPI; extended with log-MPPI noise, control limits, GPU weighting). Origin: <code>mppi/PROVENANCE.md</code></td></tr>
 <tr><td><code>mppi/unicycle.py</code></td><td>Unicycle model, CUDA state cost with the window obstacle cost, numpy step and rollout</td></tr>
@@ -402,6 +415,11 @@ straight lines and random walks crossing the route; a few moving discs added to 
 <tr><td><code>scripts/s3_summary.py</code>, <code>s3_render_video.py</code>, <code>s3_check_raster_sensor.py</code></td><td>Maps and summary table; mp4 from a run log; check of the fast sensing</td></tr>
 <tr><td><code>results/stage3/step1/</code>, <code>step2/</code></td><td>Self-test results and figures</td></tr>
 <tr><td><code>results/stage3/step3/</code></td><td><code>runs/</code> (one JSON per run), <code>videos/</code>, <code>maps.png</code>, <code>summary.json</code>, <code>tuning/</code>; <code>logs/</code> is large and not in git</td></tr>
+<tr><td><code>safety/value_fn.py</code>, <code>safety/lrsf.py</code></td><td>Stage 4: V and ∇V at the robot, safe control, worst-case disturbance; LRSF</td></tr>
+<tr><td><code>scripts/s4_runs.py</code>, <code>scripts/s4_worst_case.py</code></td><td>Stage 4 forest runs with V in the loop; boundary-state test and plots</td></tr>
+<tr><td><code>results/stage4/step1/</code></td><td>Step 1 runs, boundary tests, figures</td></tr>
+<tr><td><code>scripts/s4_step2_one_obstacle.py</code>, <code>results/stage4/step2/</code></td><td>Step 2: LRSF on one obstacle and in open space</td></tr>
+<tr><td><code>scripts/s4_step3_summary.py</code>, <code>s4_step3_failures.py</code>, <code>s4_render_video.py</code>, <code>results/stage4/step3/</code></td><td>Steps 3–4: forest comparison, failure classification, side-by-side videos</td></tr>
 <tr><td><code>notes/</code></td><td>Detailed reports, linked per step under <a href="#reports">Workflow</a></td></tr>
 <tr><td><code>external/log-MPPI_ros/</code></td><td>Reference clone of the original repo; not in git, never run</td></tr>
 <tr><td><code>results/stage1/</code></td><td>Figures, <code>forest_seed0_stats.json</code>, <code>vf_metrics.json</code> (per-pose numbers and poses)</td></tr>
@@ -409,8 +427,44 @@ straight lines and random walks crossing the route; a few moving discs added to 
 
 <h2 id="log">Session log</h2>
 <div class="log">
-  <div class="e"><div class="when">2026-11-28 · stage 3 accepted and committed</div>
-    The user accepted the Stage 3 result and design (global route, 2 m carrot). Wording fixed to “empirical adversarial” in all pages. Steps 1–3b committed; the push failed because this machine has no GitHub login; videos and run logs are kept out of git.</div>
+  <div class="e"><div class="when">2026-12-01 16:00 · stage 4 · step 9 density sweep done</div>
+    60 runs (12:57–15:57) on 5 new forests, gap 0.6 to 0.2 m. Filtered runs: 0 collisions in 30; arrive 3/3 at 0.5 and 0.4 m, 1/3 at 0.3 m, 0/3 at 0.2 m. log-MPPI alone under d*: 7 collisions in 15. The “not arrived” at 0.6 m is goal-circling. Near miss at 0.2 m inspected (filter on, v = 0 commanded, robot moved by d* to 0.041 m). <a href="notes/stage4_step9_density_sweep.html">Step 9 report</a>. Not committed.</div>
+  <div class="e"><div class="when">2026-12-01 12:53 · stage 4 · step 9 plan</div>
+    User: Step 8 results acceptable as preliminary; run another sweep that gradually increases the obstacle density. Plan written, waiting for go: <a href="notes/stage4_step9_plan.html">Step 9 plan</a>. Page server moved to port 8768.</div>
+  <div class="e"><div class="when">2026-12-01 00:10 · stage 4 · step 8 done, final report</div>
+    90 of 90 runs finished (21:13–00:05). Under d*: nominal MPPI alone 15/15 collisions, log-MPPI alone 3/15; with LRSF and margins 30/30 filtered runs reach the goal, closest approach 0.066 m. One slow run (log-MPPI + LRSF, forest seed 1, task 0: 182 s, circled 93 s before a narrow passage). Summary script <code>scripts/s4_step8_summary.py</code>, report builder <code>scripts/s4_step8_report.py</code>, 6 videos. <a href="notes/stage4_report.html">Stage 4 final report</a>. Not committed.</div>
+  <div class="e"><div class="when">2026-11-30 21:14 · stage 4 · step 8 runs started</div>
+    User: no filter-without-disturbance runs; 3 different forests; record as many intermediate numbers as possible. Full per-step logging added (<code>--log-full</code>); forests <code>forest_gap075_seed1</code> and <code>seed2</code> generated; 90 runs launched.</div>
+  <div class="e"><div class="when">2026-11-30 21:05 · stage 4 · step 8 plan</div>
+    User satisfied with the margins and the density (0.75 m gap) and with the videos (control plots added). Plan for the full run set written: <a href="notes/stage4_step8_plan.html">Step 8 plan</a>.</div>
+  <div class="e"><div class="when">2026-11-30 15:47 · stage 4 · step 7 density scan</div>
+    Checked why log-MPPI + d* did not collide on the sparse forest (V stayed positive). Forests with minimum gaps 0.75, 1.0 and 1.5 m generated; 45 runs. With LRSF and the margins: no collision in 24 runs under d*, 23 arrive. Proposed test world: 0.75 m gap. Report: <a href="notes/stage4_step7_density.html">Step 7 density scan</a>.</div>
+  <div class="e"><div class="when">2026-11-30 14:10 · stage 4 · step 6 sparse forest</div>
+    User: keep the margins for the safety guarantee, widen the obstacle spacing. New world with a 2 m minimum gap. 18 runs on 3 tasks: both filtered controllers 3/3 goals under d*, no collision; nominal MPPI alone 1/3 collisions under d*; log-MPPI alone none. Report: <a href="notes/stage4_step6_sparse.html">Step 6 sparse forest</a>.</div>
+  <div class="e"><div class="when">2026-11-30 13:29 · stage 4 · step 5 margin trial</div>
+    User choices: online obstacle thickening, δ<sub>V</sub> = 0.03 m, three runs only. Result: no collisions (0.10 m kept under d*), no arrivals; about 39 ms per step with log-MPPI. Report: <a href="notes/stage4_step5_trial.html">Step 5 trial</a>.</div>
+  <div class="e"><div class="when">2026-11-30 13:04 · simulator fix: map edge</div>
+    The “34 cm sensing error” was a simulator inconsistency: forest obstacles overhang the 50 m map edge; the exact geometry (collisions) includes them, the 1 cm raster used to fill the window did not. The raster now extends 5 m past the map (<code>mppi/sim.py</code>, <code>RasterSensor</code>). No Stage 4 collision was within 3.6 m of an edge, so earlier runs were not repeated. Details: <a href="notes/stage4_margin_evaluation.html#mask">margin design, section 5</a>.</div>
+  <div class="e"><div class="when">2026-11-30 12:47 · stage 4 · margin design</div>
+    User proposal: split the margins by cause (thicken sensed obstacles for the VAE error, threshold for value and time-step error, VAE error read online). Offline tests: thickening works almost one-to-one; the online rule is feasible (about 8 ms) but thickens nearly every window by about 6 cm; the 34 cm error is a missed obstacle in the 5 cm sensing grid. Page: <a href="notes/stage4_margin_evaluation.html">margin design</a>.</div>
+  <div class="e"><div class="when">2026-11-30 12:32 · stage 4 · failure reasons checked, margin plan evaluated</div>
+    User agreed: A is a time-step effect (tune the threshold), B and C are the same model error, to be mitigated later. Stand-still re-explained: the VAE closes the route ahead. Margin plan evaluated with error distributions from the 5 example environments and from the forest: <a href="notes/stage4_margin_evaluation.html">margin evaluation</a>. No fix implemented.</div>
+  <div class="e"><div class="when">2026-11-29 19:20 · stage 4 · steps 3 and 4 done</div>
+    60 forest runs with collision at 0.25 m and LRSF at V ≤ +0.005 m (plus +0.05 m as an extra). LRSF does not make the controllers safe under d* and deadlocks without disturbance. 13 filtered collisions classified (late switch 4, filter on but pushed in 7, filter off 2); 10 of 13 non-arrivals are stand-stills. 7 comparison videos. Report: <a href="notes/stage4_step3_report.html">Stage 4 Steps 3–4 report</a>. Not committed.</div>
+  <div class="e"><div class="when">2026-11-29 17:44 · stage 4 · step 2 done</div>
+    User: Step 1 accepted in part, continue, no commits, drop the empirical adversarial disturbance. LRSF tested on one obstacle: with threshold +0.005 m the nominal MPPI + LRSF collides under d* because V changes by up to 4 cm per 20 ms step; with +0.05 m it is safe. Report: <a href="notes/stage4_step2_report.html">Stage 4 Step 2 report</a>. Step 3 forest runs started.</div>
+  <div class="e"><div class="when">2026-11-29 17:31 · stage 4 · step 1 analysis and new thresholds</div>
+    Step 1 report extended at the user's request: definition of d* (re-sensed window), HJI-VI explanation, videos of single cases, decoded-SDF collisions. Finding: the value function is solved for the VAE-decoded obstacles, which are fatter than the real ones. User decisions: collision at true SDF ≤ 0.25 m (was 0.24 m), LRSF threshold V ≤ +0.005 m (was −0.005 m). All Step 1 runs recounted and all figures redrawn.</div>
+  <div class="e"><div class="when">2026-11-29 15:16 · stage 4 · step 1 done</div>
+    Worst-case disturbance from the value function verified empirically. log-MPPI alone collides on 5/5 tasks under it (0/5 with no disturbance). Boundary states before a collision: 5/5 collide again with log-MPPI + d* within about 0.3 s, 0/5 with the safe control. Empirical adversarial results were removed from the Step 1 report at the user's request. Measured about 26 ms per step with the value function in the loop. Report: <a href="notes/stage4_step1_report.html">Stage 4 Step 1 report</a>.</div>
+  <div class="e"><div class="when">2026-11-28 21:53 · stage 4 · step 1 started, then paused</div>
+    Plan v2 approved (test criterion: V below 0 after one step and a collision within 6 s). Code for the value function at the robot, the worst-case disturbance, LRSF and the Stage 4 run scripts written; smoke test OK. Runs were stopped because the machine is being switched off; 1 of 15 log-MPPI runs finished. Nothing from Stage 4 is committed.</div>
+  <div class="e"><div class="when">2026-11-28 · stage 4 · plan v2</div>
+    User comments applied: LRSF only, threshold −0.005 m, simulated radius 0.24 m, both controllers, route for the nominal MPPI, robot-frame disturbances, no time budget. Flagged: the trained V is the undiscounted 6 s value (positive in the safe region), so a boundary state does not collide at the next step; a revised test criterion is proposed.</div>
+  <div class="e"><div class="when">2026-11-28 · stage 4 · plan</div>
+    Stage 3 commit pushed to GitHub over SSH. Stage 4 plan written: worst-case disturbance from the value function, switch filter, forest runs, margin study, smooth filter and videos. Waiting for review of decisions P1–P6. Report: <a href="notes/stage4_plan.html">Stage 4 plan</a>.</div>
+  <div class="e"><div class="when">2026-11-28 · stage 3 accepted, committed and pushed</div>
+    The user accepted the Stage 3 result and design (global route, 2 m carrot). Wording fixed to “empirical adversarial” in all pages. Steps 1–3b committed and pushed (the Jetson SSH key was added to GitHub; the remote now uses SSH); videos and run logs are kept out of git.</div>
   <div class="e"><div class="when">2026-11-28 · hub maintenance</div>
     Hub brought up to date: status card, links to all detailed reports, Stage 3 step tracker, file index. Wording rule recorded:
     “worst case” only for the disturbance verified from the value function. The page server was restarted on port 8767.</div>

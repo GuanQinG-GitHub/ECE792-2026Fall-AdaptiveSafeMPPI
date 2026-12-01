@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage 4 Final Report</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --fg:#1d2330; --muted:#5d6678; --line:#dde2ea;
+  --accent:#2f6fde; --ok:#1f8a4c; --okbg:#e5f5ec; --warn:#a86200; --warnbg:#fff3df;
+  --bad:#c0392b; --badbg:#fde9e7; --info:#6a3fc4; --infobg:#efe9fb; --code:#eef1f6;
+  --hl:#fff1a8;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}}
+:root[data-theme="dark"]{
+  --bg:#12151b; --card:#1a1e26; --fg:#e4e8ef; --muted:#9aa3b5; --line:#2c323e;
+  --accent:#6ea2ff; --ok:#4fd18b; --okbg:#173326; --warn:#ffb54d; --warnbg:#3a2a10;
+  --bad:#ff7a6b; --badbg:#3d1a17; --info:#b79bff; --infobg:#2a2140; --code:#232835; --hl:#5a4d10;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:1.75rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.tw{overflow-x:auto}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.85rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)}
+.bad{color:var(--bad);background:var(--badbg)} .info{color:var(--info);background:var(--infobg)}
+.callout{border-left:4px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:6px;margin:12px 0}
+.callout.warn{border-color:var(--warn);background:var(--warnbg);color:var(--fg)}
+.callout.bad{border-color:var(--bad);background:var(--badbg);color:var(--fg)}
+.callout.ok{border-color:var(--ok);background:var(--okbg);color:var(--fg)}
+mark{background:var(--hl);color:inherit;padding:0 3px;border-radius:3px}
+.big{font-size:1.6rem;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.stat .l{color:var(--muted);font-size:.85rem}
+ol.steps>li{margin:10px 0}
+.q{background:var(--infobg);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+.q b.n{color:var(--info)}
+#tt{position:fixed;top:12px;right:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:4px 10px;cursor:pointer}
+h4{font-size:.98rem;margin:16px 0 4px;color:var(--accent)}
+.step{border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--card);border-radius:8px;padding:12px 16px;margin:14px 0}
+.step h3{margin:0 0 6px}
+.kv td:first-child{width:150px;color:var(--muted);font-weight:600}
+</style>
+<style>img.fig{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}</style>
+
+</head><body>
+<button id="tt" onclick="var r=document.documentElement;r.dataset.theme=(r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches))?'light':'dark'">theme</button>
+<main>
+<p class="hublink" style="margin:0 0 14px;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+<h1>Stage 4 final report: least-restrictive safety filter (LRSF) on nominal MPPI and log-MPPI</h1>
+<p class="sub">Written 2026-12-01 00:09 · Step 8 full run set: 3 forests × 5 tasks × 6 variants = 90 runs · plan: <a href="stage4_step8_plan.html">Step 8 plan</a> · earlier steps: <a href="stage4_step7_density.html">Step 7</a>, <a href="stage4_margin_evaluation.html">margin design</a></p>
+
+<h2 style="margin-top:18px">Status and decisions for you</h2>
+<div class="card">
+<ul>
+<li><span class="tag ok">result</span> <b>With LRSF and the margins, both controllers reach the goal on all 15 tasks under the worst-case disturbance d*, with no collision</b> (30 of 30 filtered runs). The closest any filtered run came to an obstacle is 0.066 m; the typical closest approach is about 0.10 m (<a href="#tab1">Table 1</a>, <a href="#fig1">Figure 1</a>).</li>
+<li><b>Without the filter, d* defeats both controllers:</b> the nominal MPPI collides on 15 of 15 tasks, log-MPPI on 3 of 15 (one per forest) and passes within 0.02 m of an obstacle on 7 more.</li>
+<li><b>Price of the filter:</b> travel time under d* goes from about 1.1 s per metre of route (log-MPPI alone) to about 1.4 s per metre. The filter is on about 15–18 % of the steps (<a href="#tab2">Table 2</a>, <a href="#tab3">Table 3</a>).</li>
+<li><b>Nominal MPPI + LRSF against log-MPPI + LRSF:</b> equally safe. log-MPPI + LRSF is faster on 13 of 15 tasks (by about 7 s on those), but it has the one bad run (next point).</li>
+<li><span class="tag warn">finding</span> <b>One slow run: log-MPPI + LRSF, forest seed 1, task 0, took 182 s instead of about 100 s.</b> It circled for 93 s in front of one narrow passage before passing; it stayed safe throughout (at least 0.10 m). The filter guarantees safety, not progress (<a href="#s5">section 5</a>, <a href="#fig5">Figure 5</a>).</li>
+<li><b>Time per control step with the filter:</b> median 31 ms (nominal) and 36 ms (log-MPPI), 95th percentile 33 and 38 ms, against a 50 ms period at 20 Hz (<a href="#tab4">Table 4</a>).</li>
+<li><b>Limits of this evidence:</b> 15 tasks per variant, one obstacle density, simulation only. It is a pass on this test set, not a guarantee.</li>
+</ul>
+<p><span class="tag warn">uncommitted</span> Nothing from Stage 4 is committed.</p>
+</div>
+<div class="q"><b class="n">D1. Commit and push Stage 4?</b> Code, worlds, reports, summaries and figures; run logs (596 MB for Step 8) and videos stay out, as in Stage 3.</div>
+<div class="q"><b class="n">D2. Is the slow run acceptable for Stage 4, or should I study it?</b> My recommendation: accept it and record it as a known limit. A cure (for example a filter that blends instead of switching, or letting the route planner react) is new design work.</div>
+<div class="q"><b class="n">D3. Your two notes for later</b> are still open: (1) verify the worst-case disturbance thoroughly when training the value function; (2) retrain with a disc-shaped disturbance bound instead of a box.</div>
+
+<h2 id="s1">1 · What was run</h2>
+<div class="tw"><table class="kv">
+<tr><td>Forests</td><td>3 forests, 50 m × 50 m, 600 obstacles each, minimum gap between obstacles 0.75 m, generator seeds 0, 1, 2. Occupied area 7.8 %, 7.9 %, 8.4 %.</td></tr>
+<tr><td>Tasks</td><td>5 start–goal pairs per forest, route length 39–75 m. Goal radius 0.3 m. Collision when the true SDF ≤ 0.25 m.</td></tr>
+<tr><td>Controllers</td><td>Nominal MPPI (does not see obstacles; follows the global route with a 2 m carrot) and log-MPPI (obstacle cost from the sensed window). 20 Hz.</td></tr>
+<tr><td>Disturbance</td><td>None, or the worst-case disturbance d* = −0.1·sign(∇V) from the value function on the window sensed at that step (box bound 0.1 on x, y, θ, robot axes).</td></tr>
+<tr><td>Filter</td><td>LRSF switch: apply the safe control when V ≤ 0.08 m (= δ_V 0.03 + δ_T 0.05). Sensed obstacles are thickened by δ_S, read online from the VAE decoding error of the current window (cap 0.10 m).</td></tr>
+<tr><td>Variants</td><td>Per controller: alone without disturbance, alone under d*, with LRSF and margins under d*. 6 variants × 15 tasks = 90 runs, all finished.</td></tr>
+<tr><td>Note on d*</td><td>In the runs without filter, d* comes from V on the plain sensed window; in the filtered runs it comes from V on the thickened window, the same V the filter uses.</td></tr>
+</table></div>
+
+<h2 id="s2">2 · Outcomes</h2>
+<div class="tw"><table id="tab1">
+<tr><th>Variant</th><th>Forest seed 0</th><th>Forest seed 1</th><th>Forest seed 2</th><th>Total: goal / collision / not arrived</th><th>Smallest clearance of any run [m]</th><th>Median closest approach [m]</th></tr>
+<tr><td><b>nominal MPPI, no disturbance</b></td><td><span class="tag warn">3 goal · 2 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag warn">3 goal · 2 collision</span></td><td><b>11 / 4 / 0</b></td><td>-0.002</td><td>+0.048</td></tr>
+<tr><td><b>nominal MPPI, d*</b></td><td><span class="tag bad">0 goal · 5 collision</span></td><td><span class="tag bad">0 goal · 5 collision</span></td><td><span class="tag bad">0 goal · 5 collision</span></td><td><b>0 / 15 / 0</b></td><td>-0.010</td><td>-0.003</td></tr>
+<tr><td><b>nominal MPPI + LRSF, d*</b></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><b>15 / 0 / 0</b></td><td>+0.066</td><td>+0.101</td></tr>
+<tr><td><b>log-MPPI, no disturbance</b></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><b>15 / 0 / 0</b></td><td>+0.060</td><td>+0.100</td></tr>
+<tr><td><b>log-MPPI, d*</b></td><td><span class="tag warn">4 goal · 1 collision</span></td><td><span class="tag warn">4 goal · 1 collision</span></td><td><span class="tag warn">4 goal · 1 collision</span></td><td><b>12 / 3 / 0</b></td><td>-0.006</td><td>+0.010</td></tr>
+<tr><td><b>log-MPPI + LRSF, d*</b></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><span class="tag ok">5 goal · 0 collision</span></td><td><b>15 / 0 / 0</b></td><td>+0.068</td><td>+0.108</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 1.</b> Outcomes of the 90 runs. Clearance = true SDF − 0.25 m at the robot; “closest approach” is its smallest value in a run. Three of the four collisions of the nominal MPPI without disturbance happen within 2 s of the start.</p>
+<figure id="fig1" style="margin:14px 0"><a href="../results/stage4/step8/compare.png?v=1796101788"><img class="fig" src="../results/stage4/step8/compare.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 1.</b> Left: outcomes per variant over 15 tasks. Middle: closest approach of every run (red = the run ended in a collision). Right: time to the goal per metre of global route for the runs that arrive (bar = mean). <b>Conclusion:</b> the filter with margins turns 15 of 15 collisions (nominal MPPI) and 3 of 15 (log-MPPI) under d* into 15 of 15 arrivals, and lifts the closest approach from about 0.00–0.04 m to about 0.07–0.12 m; the cost is a longer travel time with a wider spread.</figcaption></figure>
+<figure id="fig2" style="margin:14px 0"><a href="../results/stage4/step8/maps_seed0.png?v=1796101788"><img class="fig" src="../results/stage4/step8/maps_seed0.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 2.</b> Forest seed 0, all 5 tasks for each of the 6 variants. Dotted: global route. Solid: driven path. Green dots: steps with the filter on. Red cross: collision. <b>Conclusion:</b> the filtered paths follow the same routes as the unfiltered ones; the filter acts in short stretches next to obstacles and not along the whole path.</figcaption></figure>
+<figure id="fig3" style="margin:14px 0"><a href="../results/stage4/step8/maps_seed1.png?v=1796101788"><img class="fig" src="../results/stage4/step8/maps_seed1.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 3.</b> Same as Figure 2 for forest seed 1. <b>Conclusion:</b> same picture; the long green stretch of log-MPPI + LRSF on task 0 (upper right of that panel) is the slow run of section 5.</figcaption></figure>
+<figure id="fig4" style="margin:14px 0"><a href="../results/stage4/step8/maps_seed2.png?v=1796101788"><img class="fig" src="../results/stage4/step8/maps_seed2.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 4.</b> Same as Figure 2 for forest seed 2. <b>Conclusion:</b> same picture on a third forest: every unfiltered nominal run under d* ends in a collision, every filtered run arrives.</figcaption></figure>
+
+<h2 id="s3">3 · Cost of the filter and comparison of the two filtered controllers</h2>
+<div class="tw"><table id="tab2">
+<tr><th>Variant</th><th>Runs that arrive</th><th>Mean time to goal [s]</th><th>Time per metre of route: mean [s/m]</th><th>median</th><th>worst</th><th>Mean speed [m/s]</th></tr>
+<tr><td><b>nominal MPPI, no disturbance</b></td><td>11</td><td>62.0</td><td>1.10</td><td>1.10</td><td>1.13</td><td>0.82</td></tr>
+<tr><td><b>nominal MPPI, d*</b></td><td>0</td><td colspan=4>no run arrives</td></tr>
+<tr><td><b>nominal MPPI + LRSF, d*</b></td><td>15</td><td>76.7</td><td>1.45</td><td>1.34</td><td>1.96</td><td>0.70</td></tr>
+<tr><td><b>log-MPPI, no disturbance</b></td><td>15</td><td>54.2</td><td>1.02</td><td>1.01</td><td>1.05</td><td>0.89</td></tr>
+<tr><td><b>log-MPPI, d*</b></td><td>12</td><td>59.4</td><td>1.13</td><td>1.13</td><td>1.22</td><td>0.83</td></tr>
+<tr><td><b>log-MPPI + LRSF, d*</b></td><td>15</td><td>75.5</td><td>1.39</td><td>1.25</td><td>2.44</td><td>0.75</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 2.</b> Travel performance of the runs that reach the goal. Mean time to goal is not comparable between rows with different numbers of arriving runs; time per metre of route is.</p>
+<ul>
+<li><b>Same task, both filtered controllers:</b> log-MPPI + LRSF is faster on 13 of 15 tasks. Leaving out the slow run, it is 6.7 s faster on average; with it, the averages are equal (76.7 s and 75.5 s).</li>
+<li><b>Against the same controller without disturbance and without filter:</b> the filtered run under d* takes 1.27× as long for the nominal MPPI (11 tasks where both arrive) and 1.37× for log-MPPI (15 tasks; 1.29× without the slow run). Part of this is d* itself: log-MPPI alone under d* already takes 1.13 s/m against 1.02 s/m.</li>
+</ul>
+<div class="tw"><table id="tab3">
+<tr><th>Variant</th><th>Filter on, share of steps (range over runs)</th><th>Switches per run</th><th>Median length of one “on” stretch</th><th>Longest “on” stretch</th><th>Mean change of the control while on (v, ω)</th><th>Thickening δ_S: median / 95 % / max</th><th>Smallest V of any run [m]</th></tr>
+<tr><td><b>nominal MPPI + LRSF, d*</b></td><td>15.3 % (9–27 %)</td><td>216</td><td>0.04 s</td><td>2.50 s</td><td>0.60 m/s, 1.44 rad/s</td><td>2.8 / 5.0 / 10.0 cm</td><td>-0.046</td></tr>
+<tr><td><b>log-MPPI + LRSF, d*</b></td><td>17.7 % (9–33 %)</td><td>231</td><td>0.04 s</td><td>2.64 s</td><td>0.56 m/s, 1.44 rad/s</td><td>2.9 / 5.1 / 10.0 cm</td><td>-0.026</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 3.</b> Filter activity in the 30 filtered runs. V here is the value on the thickened window. The filter switches often and for very short stretches (median two control steps): it chatters around the threshold.</p>
+<figure id="fig5" style="margin:14px 0"><a href="../results/stage4/step8/signals.png?v=1796101788"><img class="fig" src="../results/stage4/step8/signals.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 5.</b> Left: share of steps with V at or below a given value under d*, without filter (dashed) and with filter (solid); in the filtered runs V is the thickened one, the green dotted line is the threshold 0.08 m. Middle: the same for the true clearance. Right: share of steps with the filter on in each filtered run. <b>Conclusion:</b> the filter cuts off the low tail: without it V ≤ 0 on 3.5 % (nominal) and 1.4 % (log-MPPI) of the steps, with it on 0.18 % and 0.07 %, and the clearance never drops below 0.066 m. The filtered runs do not drive farther from obstacles overall (median clearance 0.36–0.37 m against 0.43–0.48 m); note the unfiltered curves include many runs that end early in a collision, so the two sets do not cover the same stretches of route.</figcaption></figure>
+<div class="callout"><b>V ≤ 0 still occurs in the filtered runs (smallest -0.046 m) without a collision.</b> That V is computed on obstacles thickened by δ_S and is read against a 0.08 m threshold, so a slightly negative value still leaves real clearance; in these runs the true clearance at those moments stayed above 0.066 m. This is the margin doing its job, but it also shows the robot does get pushed past V = 0 between two control steps and window updates.</div>
+
+<h2 id="s4">4 · Time per control step</h2>
+<div class="tw"><table id="tab4">
+<tr><th>Variant</th><th>Sense [ms]</th><th>MPPI [ms]</th><th>Encode [ms]</th><th>Value + gradient [ms]</th><th>Step total, median [ms]</th><th>95th percentile [ms]</th></tr>
+<tr><td><b>nominal MPPI, no disturbance</b></td><td>0.8</td><td>8.9</td><td>7.5</td><td>4.6</td><td><b>22.2</b></td><td>24.3</td></tr>
+<tr><td><b>nominal MPPI, d*</b></td><td>0.8</td><td>8.7</td><td>7.4</td><td>4.6</td><td><b>21.8</b></td><td>24.4</td></tr>
+<tr><td><b>nominal MPPI + LRSF, d*</b></td><td>0.8</td><td>8.3</td><td>16.4</td><td>4.8</td><td><b>30.7</b></td><td>33.4</td></tr>
+<tr><td><b>log-MPPI, no disturbance</b></td><td>2.1</td><td>12.8</td><td>7.7</td><td>4.9</td><td><b>27.6</b></td><td>30.0</td></tr>
+<tr><td><b>log-MPPI, d*</b></td><td>2.1</td><td>12.7</td><td>7.7</td><td>4.8</td><td><b>27.5</b></td><td>29.6</td></tr>
+<tr><td><b>log-MPPI + LRSF, d*</b></td><td>2.1</td><td>11.8</td><td>16.5</td><td>5.2</td><td><b>35.7</b></td><td>38.4</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 4.</b> Median time of each piece, pooled over 15 runs per variant, on the Jetson AGX Orin. In the unfiltered rows the encode and value times are spent only to compute d* and the logged V; the controller alone needs sense + MPPI. In the filtered rows the encode time includes the online check of the VAE error (decode, compare, encode again).</p>
+<figure id="fig6" style="margin:14px 0"><a href="../results/stage4/step8/timing.png?v=1796101788"><img class="fig" src="../results/stage4/step8/timing.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 6.</b> Stacked median time of each piece per control step for the 6 variants; black triangles: 95th percentile of the step total; red dashed: the 50 ms control period. <b>Conclusion:</b> the full filtered loop fits in the 20 Hz period with room to spare (31 and 36 ms median). The largest single addition of the filter is the online VAE check, which doubles the encode time from 7.5 to 16.4 ms. Apart from the first step of each run, 5 of about 114 000 filtered steps took longer than 50 ms.</figcaption></figure>
+
+<h2 id="s5">5 · The slow run: log-MPPI + LRSF, forest seed 1, task 0</h2>
+<p>Both filtered controllers slow down at the same place, around (38.5, 40.5) m, where the route passes between a small round obstacle and a large one. The nominal MPPI + LRSF loses about 20 s there. log-MPPI + LRSF makes no progress along the route for 93 s: it approaches the passage, V falls to the threshold, the safe control turns it away, log-MPPI brings it back, and so on in loops. Its median V in that area is 0.08 m, exactly the threshold. It finally leaves by a different gap to the north. The true clearance never went below 0.10 m.</p>
+<figure id="fig7" style="margin:14px 0"><a href="../results/stage4/step8/slow_case.png?v=1796101788"><img class="fig" src="../results/stage4/step8/slow_case.png?v=1796101788" alt=""></a><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 7.</b> Left and middle: the two filtered runs in the 11 m × 11 m area around the passage (dotted: global route; green dots: filter on). Right: progress along the global route over time for both. <b>Conclusion:</b> the stand-still seen in the original dense forest returns here in a mild form: where the thickened obstacles leave a passage with V close to the threshold, the switching filter and the controller work against each other. Safety holds, progress is not guaranteed; here the robot got through after 93 s.</figcaption></figure>
+
+<h2 id="s6">6 · Videos</h2>
+<p>Left and middle: local view of each run (obstacles, route, sensing window, V &lt; 0 region in purple, robot green while the filter is on). Right: V and true clearance over time, and the two controls with the filter-on stretches shaded green.</p>
+<figure id="fig8" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed0/videos/log_mppi_worst_case_task2__vs__log_mppi_lrsf_m_worst_case_task2.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 8.</b> Video. Forest seed 0, task 2 under d*: log-MPPI alone (collides at 17 s) against log-MPPI + LRSF (arrives at 63 s). <b>Conclusion:</b> at the place where the unfiltered run is pushed into the obstacle, the filter switches on early enough to keep about 0.12 m.</figcaption></figure>
+<figure id="fig9" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed2/videos/log_mppi_worst_case_task4__vs__log_mppi_lrsf_m_worst_case_task4.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 9.</b> Video. Forest seed 2, task 4 under d*: log-MPPI alone (collides at 15 s) against log-MPPI + LRSF (arrives at 76 s, filter on 29 % of the steps). <b>Conclusion:</b> the same on a second forest; this is one of the tasks with the heaviest filter use.</figcaption></figure>
+<figure id="fig10" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed0/videos/nominal_worst_case_task0__vs__nominal_lrsf_m_worst_case_task0.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 10.</b> Video. Forest seed 0, task 0 under d*: nominal MPPI alone (collides at 4 s) against nominal MPPI + LRSF (arrives at 91 s). <b>Conclusion:</b> the filter alone is enough to take a controller that does not see obstacles along a 73 m route.</figcaption></figure>
+<figure id="fig11" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed1/videos/nominal_lrsf_m_worst_case_task0__vs__log_mppi_lrsf_m_worst_case_task0.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 11.</b> Video. Forest seed 1, task 0 under d*: nominal MPPI + LRSF (106 s) against log-MPPI + LRSF (182 s), the slow run of section 5. <b>Conclusion:</b> from about 70 s the log-MPPI run loops in front of the passage with V at the threshold and the filter switching on and off.</figcaption></figure>
+<figure id="fig12" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed2/videos/nominal_lrsf_m_worst_case_task1__vs__log_mppi_lrsf_m_worst_case_task1.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 12.</b> Video. Forest seed 2, task 1 under d*: the two filtered runs with the smallest clearance of the whole set (0.066 and 0.068 m). <b>Conclusion:</b> even the closest approaches of the filtered runs keep more than 6 cm; nominal + LRSF needs 77 s here, log-MPPI + LRSF 53 s.</figcaption></figure>
+<figure id="fig13" style="margin:14px 0"><video controls preload="metadata" style="width:100%;border-radius:6px;border:1px solid var(--line)" src="../results/stage4/step8/seed1/videos/nominal_lrsf_m_worst_case_task4__vs__log_mppi_lrsf_m_worst_case_task4.mp4?v=1796101788"></video><figcaption style="font-size:.9rem;color:var(--muted);margin-top:4px"><b style="color:var(--fg)">Figure 13.</b> Video. Forest seed 1, task 4 under d*: both filtered controllers on a task with heavy filter use (24 % and 21 % of the steps). <b>Conclusion:</b> both arrive (97 s and 86 s) with the filter chattering in the tight parts.</figcaption></figure>
+
+<h2 id="s7">7 · Every filtered run</h2>
+<div class="tw"><table id="tab5">
+<tr><th>Forest seed</th><th>Task</th><th>Route [m]</th><th>Nominal alone, d*</th><th>log-MPPI alone, d*</th><th>Nominal + LRSF: time</th><th>closest [m]</th><th>filter on</th><th>log-MPPI + LRSF: time</th><th>closest [m]</th><th>filter on</th></tr>
+<tr><td>0</td><td>0</td><td>73</td><td><span class="tag bad">collision 4 s</span></td><td>goal 81 s</td><td>91 s</td><td>0.092</td><td>10 %</td><td>87 s</td><td>0.090</td><td>10 %</td></tr>
+<tr><td>0</td><td>1</td><td>48</td><td><span class="tag bad">collision 13 s</span></td><td>goal 53 s</td><td>64 s</td><td>0.098</td><td>11 %</td><td>59 s</td><td>0.101</td><td>12 %</td></tr>
+<tr><td>0</td><td>2</td><td>49</td><td><span class="tag bad">collision 1 s</span></td><td><span class="tag bad">collision 17 s</span></td><td>65 s</td><td>0.099</td><td>15 %</td><td>63 s</td><td>0.120</td><td>14 %</td></tr>
+<tr><td>0</td><td>3</td><td>47</td><td><span class="tag bad">collision 1 s</span></td><td>goal 58 s</td><td>63 s</td><td>0.106</td><td>9 %</td><td>57 s</td><td>0.113</td><td>9 %</td></tr>
+<tr><td>0</td><td>4</td><td>47</td><td><span class="tag bad">collision 3 s</span></td><td>goal 57 s</td><td>61 s</td><td>0.093</td><td>15 %</td><td>55 s</td><td>0.112</td><td>15 %</td></tr>
+<tr><td>1</td><td>0</td><td>75</td><td><span class="tag bad">collision 5 s</span></td><td><span class="tag bad">collision 71 s</span></td><td>106 s</td><td>0.100</td><td>16 %</td><td>182 s</td><td>0.097</td><td>33 %</td></tr>
+<tr><td>1</td><td>1</td><td>52</td><td><span class="tag bad">collision 1 s</span></td><td>goal 58 s</td><td>69 s</td><td>0.111</td><td>14 %</td><td>61 s</td><td>0.098</td><td>12 %</td></tr>
+<tr><td>1</td><td>2</td><td>52</td><td><span class="tag bad">collision 6 s</span></td><td>goal 53 s</td><td>81 s</td><td>0.108</td><td>23 %</td><td>75 s</td><td>0.109</td><td>24 %</td></tr>
+<tr><td>1</td><td>3</td><td>41</td><td><span class="tag bad">collision 17 s</span></td><td>goal 45 s</td><td>51 s</td><td>0.115</td><td>9 %</td><td>47 s</td><td>0.112</td><td>9 %</td></tr>
+<tr><td>1</td><td>4</td><td>52</td><td><span class="tag bad">collision 6 s</span></td><td>goal 58 s</td><td>97 s</td><td>0.084</td><td>24 %</td><td>86 s</td><td>0.081</td><td>21 %</td></tr>
+<tr><td>2</td><td>0</td><td>74</td><td><span class="tag bad">collision 26 s</span></td><td>goal 81 s</td><td>101 s</td><td>0.112</td><td>14 %</td><td>101 s</td><td>0.087</td><td>13 %</td></tr>
+<tr><td>2</td><td>1</td><td>39</td><td><span class="tag bad">collision 1 s</span></td><td>goal 47 s</td><td>77 s</td><td>0.066</td><td>16 %</td><td>53 s</td><td>0.068</td><td>14 %</td></tr>
+<tr><td>2</td><td>2</td><td>55</td><td><span class="tag bad">collision 25 s</span></td><td>goal 63 s</td><td>77 s</td><td>0.101</td><td>9 %</td><td>67 s</td><td>0.121</td><td>10 %</td></tr>
+<tr><td>2</td><td>3</td><td>51</td><td><span class="tag bad">collision 15 s</span></td><td>goal 59 s</td><td>68 s</td><td>0.103</td><td>9 %</td><td>63 s</td><td>0.108</td><td>10 %</td></tr>
+<tr><td>2</td><td>4</td><td>46</td><td><span class="tag bad">collision 10 s</span></td><td><span class="tag bad">collision 15 s</span></td><td>80 s</td><td>0.102</td><td>27 %</td><td>76 s</td><td>0.111</td><td>29 %</td></tr>
+</table></div>
+<p style="font-size:.9rem;color:var(--muted)"><b style="color:var(--fg)">Table 5.</b> The 15 tasks under d*: outcome without filter, and time, closest approach and filter share with LRSF and margins. All 30 filtered runs reach the goal.</p>
+
+<h2 id="s8">8 · Stage 4 in summary</h2>
+<ol class="steps">
+<li><b>Steps 1–2:</b> the worst-case disturbance and safe control from the value function were checked on boundary states and one obstacle (<a href="stage4_step1_report.html">Step 1</a>, <a href="stage4_step2_report.html">Step 2</a>).</li>
+<li><b>Steps 3–4:</b> LRSF with a 0.005 m threshold in the dense forest (0.15 m gap) still collided under d*: nominal 5 of 5, log-MPPI 2 of 5. Causes: time step, VAE decoding error, value-net error (<a href="stage4_step3_report.html">Steps 3–4</a>).</li>
+<li><b>Margins:</b> one margin per cause: thicken sensed obstacles by the online VAE error δ_S, threshold 0.08 m = δ_V 0.03 + δ_T 0.05 (<a href="stage4_margin_evaluation.html">margin design</a>, <a href="stage4_step5_trial.html">Step 5</a>).</li>
+<li><b>Steps 6–7:</b> with these margins the 0.15 m forest is safe but not passable; the 0.75 m forest is the densest tested where the filtered controllers arrive (<a href="stage4_step6_sparse.html">Step 6</a>, <a href="stage4_step7_density.html">Step 7</a>).</li>
+<li><b>Step 8 (this page):</b> 3 forests × 5 tasks: 30 of 30 filtered runs arrive without collision under d*; one slow run.</li>
+</ol>
+<p><b>Open points:</b> the two notes in D3; the rule for grid rounding (currently left to δ_S); progress is not guaranteed near passages with V at the threshold; the top-level README is not updated yet.</p>
+
+<h2 id="s9">9 · Files and how to re-run</h2>
+<pre>PY=~/Xinlei/venvs/asmppi/bin/python
+results/stage4/step8_run.sh           # 90 runs, about 2.9 h; text output in results/stage4/step8_runs.txt
+$PY scripts/s4_step8_summary.py       # results/stage4/step8/summary.json, Figures 1-6
+$PY scripts/s4_step8_report.py        # this page
+$PY scripts/s4_render_video.py A B --step step8/seed0 --world worlds/forest_gap075_seed0.json   # one video
+results/stage4/step8/seed{0,1,2}/runs/*.json   # per-run summaries
+results/stage4/step8/seed{0,1,2}/logs/*.pkl    # full per-step logs (Table 4 of the Step 8 plan), 596 MB, not for git</pre>
+<p class="hublink" style="margin:40px 0 0;font-size:.92rem"><a href="../index.html" style="text-decoration:none;font-weight:600">&larr; Back to the project hub</a></p>
+</main></body></html>
